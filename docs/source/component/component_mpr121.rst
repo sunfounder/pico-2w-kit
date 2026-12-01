@@ -1,66 +1,59 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_mpr121:
 
-MPR121 Module
+MPR121 模块
 ===========================
 
 |img_mpr121|
 
 
-* **3.3V**: Power supply
-* **IRQ**: Open Collector Interrupt Output Pin, active low
-* **SCL**: I2C Clock
-* **SDA**: I2C Data
-* **ADD**: I2C Address Select Input Pin. Connect the ADDR pin to the VSS, VDD, SDA or SCL line, the resulting I2C addresses are 0x5A, 0x5B, 0x5C and 0x5D respectively
-* **GND**: Ground
-* **0~11**: Electrode 0~11, electrode is a touch sensor. Typically, electrodes can just be some piece of metal, or a wire. But some times depending on the length of our wire, or the material the electrode is on, it can make triggering the sensor difficult. For this reason, the MPR121 allows you to configure what is needed to trigger and untrigger an electrode.
+* **3.3V**：电源
+* **IRQ**：开漏中断输出引脚，低电平有效
+* **SCL**：I2C 时钟
+* **SDA**：I2C 数据
+* **ADD**：I2C 地址选择输入引脚。将 ADDR 引脚连接到 VSS、VDD、SDA 或 SCL 线，得到的 I2C 地址分别为 0x5A、0x5B、0x5C 和 0x5D
+* **GND**：接地
+* **0~11**：电极 0~11，电极即触摸传感器。通常，电极可以只是一些金属片或一根导线。但有时由于导线的长度或电极所在的材料，可能会使传感器难以触发。因此，MPR121 允许你配置触发和取消触发电极所需的参数。
 
-**MPR121 OVERVIEW**
+**MPR121 概述**
 
-The MPR121 is a second-generation capacitive touch sensor controller, succeeding the MPR03x series. It offers enhanced internal functionality and significant new features, including:
+MPR121 是第二代电容式触摸传感器控制器，是 MPR03x 系列的后续产品。它提供了增强的内部功能和重要的新特性，包括：
 
-- Support for a higher number of electrodes
-- A hardware-configurable I2C address
-- An improved filtering system with built-in debounce functionality
-- Fully independent electrodes with automatic configuration capabilities
+- 支持更多数量的电极
+- 可通过硬件配置的 I2C 地址
+- 改进的滤波系统，内置去抖功能
+- 完全独立的电极，具备自动配置能力
 
-Additionally, the MPR121 includes a 13th simulated sensing channel specifically designed for near-proximity detection, utilizing the multiplexed sensing inputs.
+此外，MPR121 还包含第 13 个模拟感应通道，专门用于接近检测，利用复用的感应输入。
 
-* `MPR121 Datasheet <https://cdn-shop.adafruit.com/datasheets/MPR121.pdf>`_
+* `MPR121 数据手册 <https://cdn-shop.adafruit.com/datasheets/MPR121.pdf>`_
 
-**Features**
+**特性**
 
-* Low power operation
-    • 1.71 V to 3.6 V supply operation
-    • 29 μA supply current at 16 ms sampling interval period
-    • 3 μA Stop mode current
-* 12 capacitance sensing inputs
-    • 8 inputs are multifunctional for LED driver and GPIO
-* Complete touch detection
-    • Auto-configuration for each sensing input
-    • Auto-calibration for each sensing input
-    • Touch/release threshold and debounce for touch detection
-* I2C interface, with Interrupt output
-* 3 mm x 3 mm x 0.65 mm 20 lead QFN package
-* -40°C to +85°C operating temperature range
+* 低功耗运行 • 1.71 V 至 3.6 V 供电运行 • 16 ms 采样间隔时供电电流为 29 μA • 停止模式电流为 3 μA
+* 12 路电容感应输入 • 其中 8 路输入具有多功能，可用作 LED 驱动和 GPIO
+* 完整的触摸检测 • 每个感应输入的自动配置 • 每个感应输入的自动校准 • 触摸检测的触摸/释放阈值和去抖
+* I2C 接口，带中断输出
+* 3 mm x 3 mm x 0.65 mm 20 引脚 QFN 封装
+* -40°C 至 +85°C 工作温度范围
 
 
 
-**Example**
+**示例**
 
-* :ref:`py_mpr121` (For MicroPython User)
-* :ref:`py_fruit_piano` (For MicroPython User)
-* :ref:`ar_mpr121` (For Arduino User)
+* :ref:`py_mpr121` （适用于 MicroPython 用户）
+* :ref:`py_fruit_piano` （适用于 MicroPython 用户）
+* :ref:`ar_mpr121` （适用于 Arduino 用户）

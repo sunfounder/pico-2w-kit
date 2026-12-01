@@ -1,28 +1,28 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 45: Calculating Height from a Dropped Object in Freefall
+第45课：由自由落体物体计算高度
 =============================================================================
-This tutorial covers using the MPU6050 sensor with the Raspberry Pi Pico W to measure vertical distances:
+本教程介绍如何使用 MPU6050 传感器配合 Raspberry Pi Pico W 测量垂直距离：
 
-* **Setup**: Connect the MPU6050 and OLED 1306 to the Raspberry Pi Pico W, ensuring secure connections to reduce noise.
-* **Concept**: Measure vertical distance by calculating the time (T_drop) in freefall and use it to determine the height dropped.
-* **Equation**: Calculate height (H) with \( H = 16 \times (T_{drop})^2 \), converting time from milliseconds to seconds.
-* **Code Implementation**: Set up libraries, measure Z-axis acceleration to detect 0G, start a timer during freefall, and display height and drop time on the OLED.
-* **Practical Demonstration**: Test by dropping the sensor from known heights and adjust for accuracy as needed.
+* **设置**：将 MPU6050 和 OLED 1306 连接到 Raspberry Pi Pico W，确保连接牢固以减少噪声。
+* **概念**：通过计算自由落体时间（T_drop）来测量垂直距离，并用它确定跌落高度。
+* **公式**：用 \( H = 16 \times (T_{drop})^2 \) 计算高度（H），并将时间从毫秒转换为秒。
+* **代码实现**：设置库，测量 Z 轴加速度以检测 0G，在自由落体时启动计时器，并在 OLED 上显示高度和下落时间。
+* **实际操作演示**：从已知高度跌落传感器进行测试，并按需调整以提高准确性。
 
-**Video**
+**视频**
 
 .. raw:: html
 

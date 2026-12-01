@@ -1,25 +1,25 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_syntax_while:
 
-While Loops
+while 循环
 ====================
 
-The ``while`` statement is used to execute a program in a loop, that is, to execute a program in a loop under certain conditions to handle the same task that needs to be processed repeatedly. 
+``while`` 语句用于循环执行程序，即在特定条件下循环执行程序，以处理需要重复处理的同一任务。
 
-Its basic form is:
+其基本形式为：
 
 .. code-block:: python
 
@@ -27,15 +27,15 @@ Its basic form is:
         Body of while
 
 
-In the ``while`` loop, first check the ``test expression``. Only when ``test expression`` evaluates to ``True``, enter the body of the while. After one iteration, check the ``test expression`` again. This process continues until ``test expression`` evaluates to ``False``.
+在 ``while`` 循环中，首先检查 ``test expression``。只有当 ``test expression`` 的值为 ``True`` 时，才进入 while 的循环体。完成一次迭代后，再次检查 ``test expression``。此过程一直持续到 ``test expression`` 的值为 ``False`` 为止。
 
-In MicroPython, the body of the ``while`` loop is determined by indentation.
+在 MicroPython 中，``while`` 循环的循环体由缩进决定。
 
-The body starts with an indentation and ends with the first unindented line.
+循环体以缩进开始，以第一条未缩进的行结束。
 
-Python interprets any non-zero value as ``True``. None and 0 are interpreted as ``False``.
+Python 将任何非零值解释为 ``True``。None 和 0 被解释为 ``False``。
 
-**while Loop Flowchart**
+**while 循环流程图**
 
 .. image:: img/while_loop.png
 
@@ -49,23 +49,13 @@ Python interprets any non-zero value as ``True``. None and 0 are interpreted as 
         print(x)
         x -= 1
 
->>> %Run -c $EDITOR_CONTENT
-10
-9
-8
-7
-6
-5
-4
-3
-2
-1
+>>> %Run -c $EDITOR_CONTENT 10 9 8 7 6 5 4 3 2 1
 
 
-Break Statement
+break 语句
 --------------------
 
-With the break statement we can stop the loop even if the while condition is true:
+使用 break 语句，即使 while 条件为真，我们也可以停止循环：
 
 
 
@@ -79,18 +69,13 @@ With the break statement we can stop the loop even if the while condition is tru
             break
         x -= 1
 
->>> %Run -c $EDITOR_CONTENT
-10
-9
-8
-7
-6
+>>> %Run -c $EDITOR_CONTENT 10 9 8 7 6
 
-While Loop with Else
-----------------------
-Like the ``if`` loop, the ``while`` loop can also have an optional ``else`` block.
+带 else 的 while 循环
+-------------------------
+与 ``if`` 语句类似，``while`` 循环也可以有可选的 ``else`` 块。
 
-If the condition in the ``while`` loop is evaluated as ``False``, the ``else`` part is executed.
+如果 ``while`` 循环中的条件被求值为 ``False``，则执行 ``else`` 部分。
 
 
 
@@ -104,15 +89,4 @@ If the condition in the ``while`` loop is evaluated as ``False``, the ``else`` p
     else:
         print("Game Over")
 
->>> %Run -c $EDITOR_CONTENT
-10
-9
-8
-7
-6
-5
-4
-3
-2
-1
-Game Over
+>>> %Run -c $EDITOR_CONTENT 10 9 8 7 6 5 4 3 2 1 Game Over

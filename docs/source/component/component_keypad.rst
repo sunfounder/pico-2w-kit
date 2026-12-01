@@ -1,41 +1,38 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_keypad:
 
-4x4 Keypad
+4x4 矩阵键盘
 ========================
 
 
-In microcontroller systems, devices requiring multiple keys—such as electronic locks or telephone keypads—often use a matrix keypad, especially when 12 to 16 keys are needed.
+在微控制器系统中，需要多个按键的设备——例如电子锁或电话键盘——通常使用矩阵键盘，尤其是在需要 12 到 16 个按键时。
 
-A matrix keypad, also known as a row-column keypad, is designed with four I/O lines serving as rows and another four as columns. Each intersection of a row and a column corresponds to a key, resulting in a total of 4×4 keys. This structure efficiently optimizes the use of I/O ports in a microcontroller system.
+矩阵键盘也称为行列键盘，其设计将四条 I/O 线用作行、另四条用作列。每一行与每一列的交叉点对应一个按键，共 4×4 个按键。这种结构高效地优化了微控制器系统中 I/O 端口的使用。
 
-The keypad's contacts are typically accessible via a header, which can connect to a ribbon cable or be directly inserted into a printed circuit board. In some keypads, each button connects to an individual contact in the header, while all buttons share a common ground connection.
+键盘的触点通常通过排针引出，可连接排线或直接插入印刷电路板。在某些键盘中，每个按键都连接到排针上的独立触点，而所有按键共用同一个接地端。
 
 
 |img_keypad|
 
-More often, the buttons are matrix encoded, meaning that each of them bridges a unique pair of conductors in a matrix. 
-This configuration is suitable for polling by a microcontroller, which can be programmed to send an output pulse to each of the four horizontal wires in turn. 
-During each pulse, it checks the remaining four vertical wires in sequence, to determine which one, if any, is carrying a signal. 
-Pullup or pulldown resistors should be added to the input wires to prevent the inputs of the microcontroller from behaving unpredictably when no signal is present.
+更常见的情况是按键采用矩阵编码，即每个按键都跨接矩阵中一对唯一的导线。这种配置适合由微控制器轮询：可以编程让微控制器依次向四条横向导线发出输出脉冲，并在每个脉冲期间依次检测其余四条纵向导线，判断其中是否有信号。应在输入导线上添加上拉或下拉电阻，以免在没有信号时微控制器的输入出现不可预期的状态。
 
-* `Keypad - Wikipedia <https://en.wikipedia.org/wiki/Keypad>`_
+* `键盘 - 维基百科 <https://en.wikipedia.org/wiki/Keypad>`_
 
-**Example**
+**示例**
 
-* :ref:`py_keypad` (For MicroPython User)
-* :ref:`py_guess_number` (For MicroPython User)
-* :ref:`ar_keypad` (For Arduino User)
+* :ref:`py_keypad` （适用于 MicroPython 用户）
+* :ref:`py_guess_number` （适用于 MicroPython 用户）
+* :ref:`ar_keypad` （适用于 Arduino 用户）

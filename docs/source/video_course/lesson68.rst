@@ -1,28 +1,28 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 68:  MicroPython Multicore Threading Example with LEDs and Servo
+第 68 课：使用 LED 和舵机的 MicroPython 多核线程示例
 ===================================================================================
 
-This tutorial covers controlling a servo and LEDs with the Raspberry Pi Pico W using both cores:
+本教程介绍如何使用两个核心，通过 Raspberry Pi Pico W 控制舵机和 LED：
 
-* **Wiring Setup**: Connect red LED to GPIO 15, green LED to GPIO 14, servo to GPIO 17, power to pin 40, and ground to pin 38.
-* **Code Implementation**: Import ``machine``, ``time``, ``_thread``, and ``Servo``. Set up pins for LEDs and servo. Define ``other_core`` function to blink LEDs based on servo direction.
-* **Homework Assignment**: Modify code to blink red LED for clockwise and green LED for counterclockwise servo movement.
+* **接线准备**：将红色 LED 连接到 GPIO 15，绿色 LED 连接到 GPIO 14，舵机连接到 GPIO 17，电源连接到引脚 40，接地连接到引脚 38。
+* **代码实现**：导入 ``machine``、``time``、``_thread`` 和 ``Servo``。为 LED 和舵机设置引脚。定义 ``other_core`` 函数，根据舵机方向使 LED 闪烁。
+* **课后作业**：修改代码，使舵机顺时针转动时红色 LED 闪烁，逆时针转动时绿色 LED 闪烁。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

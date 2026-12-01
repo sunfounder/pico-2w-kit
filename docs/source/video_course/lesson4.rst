@@ -1,29 +1,29 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 4:  Create a Binary Counter Using the Pico W
+第4课：使用 Pico W 制作二进制计数器
 =================================================================
 
-This tutorial covers creating a 4-bit digital counter using the SunFounder Kepler Kit for Raspberry Pi Pico W:
+本教程介绍如何使用适用于 Raspberry Pi Pico W 的 SunFounder Kepler Kit 制作一个 4 位数字计数器：
 
-* **Homework Review**: Review of the 4-bit counter using LEDs.
-* **Schematic Setup**: Connect four LEDs with 220 Ohm resistors to the Pico W.
-* **Code**: Write Python code to create a 4-bit counter from 0 to 15 using LEDs.
-* **Demonstration**: Test the counter and verify functionality.
+* **作业回顾**：回顾用 LED 实现的 4 位计数器。
+* **原理图搭建**：将四个带 220 Ohm 电阻的 LED 连接到 Pico W。
+* **代码**：编写 Python 代码，用 LED 实现 0 到 15 的 4 位计数器。
+* **演示**：测试计数器并验证功能。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

@@ -1,60 +1,54 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_pico_2w:
 
-Getting to Know Pico 2 W
+认识 Pico 2 W
 =======================================
 
 |pico_2w_side|
 
-Raspberry Pi Pico 2 W features 2.4GHz 802.11n wireless LAN and Bluetooth 5.2, giving you even more flexibility in your IoT or smart product designs and expanding the possibilities for your projects.
-It is able to operate in both station andaccess-point modes. Full access to network functionality is available to both C andMicroPython developers.
-Raspberry Pi Pico 2 W pairs RP2350 with 4MB of flash memory, and a power supply chip
-supporting input voltages from 1.8–5.5V. It provides 26 GPIO pins, three of which can
-function as analogue inputs, on 0.1”-pitch through-hole pads with castellated edges.
-Raspberry Pi Pico 2 W is available as an individual unit, or in 480-unit reels for automated
-assembly.
+Raspberry Pi Pico 2 W 具备 2.4GHz 802.11n 无线局域网和 Bluetooth 5.2，让你在 IoT 或智能产品设计中拥有更大的灵活性，也为项目带来更多可能。它可以在 station 和 access-point 两种模式下工作。C 和 MicroPython 开发者都能完整使用其网络功能。Raspberry Pi Pico 2 W 将 RP2350 与 4MB 闪存搭配，并配有支持 1.8–5.5V 输入电压的电源芯片。它提供 26 个 GPIO 引脚，其中 3 个可用作模拟输入，引脚位于 0.1”间距的通孔焊盘上，并带半孔边缘。Raspberry Pi Pico 2 W 既可单独购买，也提供 480 片卷装，便于自动化装配。
 
-Features
+特性
 --------------
-* RP2350 microcontroller with 4 MB of flash memory.
-* On-board single-band 2.4GHz wireless interfaces. (802.11n, Bluetooth 5.2)
-  - Support for Bluetooth LE Central and Peripheral roles.
-  - Support for Bluetooth Classic.
-* Micro USB B port for power and data. (and for reprogramming the flash)
-* 40-pin 21mm×51mm 'DIP' style 1mm thick PCB with 0.1" through-hole pins also with edge castellations.
-  - Exposes 26 multi-function 3.3V general purpose I/O (GPIO)
-  - 23 GPIO are digital-only, with three also being ADC capable.
-  - Can be surface-mounted as a module.
-* 3-pin Arm serial wire debug (SWD) port.
-* Simple yet highly flexible power supply architecture.
-  - Various options for easily powering the unit from micro USB, external supplies or a Power Pack.
-* 1 × USB 1.1 controller and PHY, with host and device support.
-* 3 x Programmable I/O (PIO) blocks, 12 state machines in total.
-  - Flexible, user-programmable high-speed I/O.
-  - Can emulate interfaces such as SD card and VGA.
-* Supported input power 1.8-5.5V DC.
-* Operating temperature -20°C to +85°C.
-* Castellated module allows soldering direct to carrier boards.
-* Drag-and-drop programming using mass storage over USB.
-* Accurate on-chip clock.
-* Temperature sensor.
-* Accelerated integer and floating-point libraries on-chip.
+* RP2350 微控制器，带 4 MB 闪存。
+* 板载单频 2.4GHz 无线接口。（802.11n、Bluetooth 5.2）
+  - 支持 Bluetooth LE 的 Central 和 Peripheral 角色。
+  - 支持 Bluetooth Classic。
+* Micro USB B 端口，用于供电和数据传输。（也用于重新烧录闪存）
+* 40 引脚、21mm×51mm 的 'DIP' 式 1mm 厚 PCB，带 0.1" 通孔引脚和边缘半孔。
+  - 引出 26 个多功能 3.3V 通用 I/O（GPIO）
+  - 23 个 GPIO 仅支持数字功能，其中 3 个还支持 ADC。
+  - 可作为模块进行表面贴装。
+* 3 引脚 Arm 串行线调试（SWD）端口。
+* 简单而高度灵活的电源架构。
+  - 多种供电方式，可方便地通过 micro USB、外部电源或电池盒为该单元供电。
+* 1 × USB 1.1 控制器和 PHY，支持主机和设备模式。
+* 3 x 可编程 I/O（PIO）模块，共 12 个状态机。
+  - 灵活、可由用户编程的高速 I/O。
+  - 可模拟 SD 卡和 VGA 等接口。
+* 支持的输入电源为 1.8-5.5V DC。
+* 工作温度 -20°C 至 +85°C。
+* 半孔模块可直接焊接到载板上。
+* 通过 USB 大容量存储进行拖放式编程。
+* 精确的片上时钟。
+* 温度传感器。
+* 片上加速的整数与浮点运算库。
 
-Pico's Pins
-------------
+Pico 的引脚
+---------------
 
 |pico2w_pin|
 
@@ -63,51 +57,51 @@ Pico's Pins
     :widths: 3 5 10
     :header-rows: 1
 
-    *   - Name
-        - Description
-        - Function
+    *   - 名称
+        - 说明
+        - 功能
     *   - GP0-GP28
-        - General-purpose input/output pins
-        - Act as either input or output and have no fixed purpose of their own
+        - 通用输入/输出引脚
+        - 可作为输入或输出，本身没有固定用途
     *   - GND
-        - 0 volts ground
-        - Several GND pins around Pico 2 W to make wiring easier.
+        - 0 伏接地
+        - Pico 2 W 周围有多个 GND 引脚，便于接线。
     *   - RUN
-        - Enables or disables your Pico
-        - Start and stop your Pico 2 W from another microcontroller.
+        - 启用或禁用你的 Pico
+        - 从另一个微控制器启动或停止你的 Pico 2 W。
     *   - GPxx_ADCx
-        - General-purpose input/output or analog input
-        - Used as an analog input as well as a digital input or output – but not both at the same time.
+        - 通用输入/输出或模拟输入
+        - 既可用作模拟输入，也可用作数字输入或输出，但不能同时兼作两者。
     *   - ADC_VREF
-        - Analog-to-digital converter (ADC) voltage reference
-        - A special input pin which sets a reference voltage for any analog inputs.
+        - 模数转换器（ADC）电压基准
+        - 一个特殊的输入引脚，用于为所有模拟输入设置基准电压。
     *   - AGND
-        - Analog-to-digital converter (ADC) 0 volts ground
-        - A special ground connection for use with the ADC_VREF pin.
+        - 模数转换器（ADC）0 V 接地
+        - 与 ADC_VREF 引脚配合使用的专用接地端。
     *   - 3V3(O)
-        - 3.3 volts power
-        - A source of 3.3V power, the same voltage your Pico 2 W runs at internally, generated from the VSYS input.
+        - 3.3 V 电源
+        - 3.3V 电源输出，与 Pico 2 W 内部工作电压相同，由 VSYS 输入生成。
     *   - 3v3(E)
-        - Enables or disables the power
-        - Switch on or off the 3V3(O) power, can also switches your Pico 2 W off.
+        - 使能或禁用电源
+        - 开启或关闭 3V3(O) 电源，也可以关闭 Pico 2 W。
     *   - VSYS
-        - 2-5 volts power
-        - A pin directly connected to your Pico's internal power supply, which cannot be switched off without also switching Pico 2 W off.
+        - 2-5 V 电源
+        - 直接连接到 Pico 内部电源的引脚，关闭它也会同时关闭 Pico 2 W。
     *   - VBUS
-        - 5 volts power
-        - A source of 5 V power taken from your Pico's micro USB port, and used to power hardware which needs more than 3.3 V.
+        - 5 V 电源
+        - 从 Pico 的 Micro USB 端口取出的 5 V 电源，用于为需要高于 3.3 V 的硬件供电。
 
-The best place to find everything you need to get started with your Raspberry Pi Pico 2 W is `here <https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html>`_
+想获取 Raspberry Pi Pico 2 W 入门所需的全部资料，最好的去处是 `这里 <https://www.raspberrypi.com/documentation/microcontrollers/raspberry-pi-pico.html>`_
 
-Or you can click on the links below: 
+或者点击下方链接：
 
-* `Raspberry Pi Pico 2 product brief <https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf>`_
-* `Raspberry Pi Pico 2 W datasheet <https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf>`_
-* `Getting started with Raspberry Pi Pico: C/C++ development <https://datasheets.raspberrypi.org/pico/getting-started-with-pico.pdf>`_
+* `Raspberry Pi Pico 2 产品简介 <https://datasheets.raspberrypi.com/pico/pico-2-product-brief.pdf>`_
+* `Raspberry Pi Pico 2 W 数据手册 <https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf>`_
+* `Raspberry Pi Pico 入门：C/C++ 开发 <https://datasheets.raspberrypi.org/pico/getting-started-with-pico.pdf>`_
 * `Raspberry Pi Pico C/C++ SDK <https://datasheets.raspberrypi.com/pico/raspberry-pi-pico-c-sdk.pdf>`_
-* `API-level Doxygen documentation for the Raspberry Pi Pico C/C++ SDK <https://raspberrypi.github.io/pico-sdk-doxygen/>`_
+* `Raspberry Pi Pico C/C++ SDK 的 API 级 Doxygen 文档 <https://raspberrypi.github.io/pico-sdk-doxygen/>`_
 * `Raspberry Pi Pico Python SDK <https://datasheets.raspberrypi.com/pico/raspberry-pi-pico-python-sdk.pdf>`_
-* `Raspberry Pi RP2350 datasheet <https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf>`_
-* `Hardware design with RP2350 <https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf>`_
-* `Raspberry Pi Pico W design files <https://datasheets.raspberrypi.com/picow/RPi-PicoW-PUBLIC-20220607.zip>`_
-* `Raspberry Pi Pico W STEP file <https://datasheets.raspberrypi.com/picow/PicoW-step.zip>`_
+* `Raspberry Pi RP2350 数据手册 <https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf>`_
+* `RP2350 硬件设计 <https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf>`_
+* `Raspberry Pi Pico W 设计文件 <https://datasheets.raspberrypi.com/picow/RPi-PicoW-PUBLIC-20220607.zip>`_
+* `Raspberry Pi Pico W STEP 文件 <https://datasheets.raspberrypi.com/picow/PicoW-step.zip>`_

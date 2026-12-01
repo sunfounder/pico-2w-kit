@@ -1,31 +1,31 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 22:  Using an LCD Display with the Pico W
+第 22 课：在 Pico W 上使用 LCD 显示屏
 =============================================================================
 
-This tutorial covers connecting and using an LCD 1602 display with the Raspberry Pi Pico W:
+本教程介绍将 LCD 1602 显示屏与 Raspberry Pi Pico W 连接并使用：
 
-* **Component Introduction and Setup**: Describes connecting the LCD 1602 display to the Raspberry Pi Pico W.
-* **Library Installation**: Guides on downloading and installing the LCD library from toptechboy.com.
-* **Code Explanation**: Explains creating an LCD object, writing text, and using ``LCD.clear()`` to avoid text overlap.
-* **Practical Demonstration**: Shows the program displaying names on the LCD and adjusting contrast with a potentiometer.
-* **Homework Assignment**: Integrate the LCD with the DHT11 project to display temperature and humidity based on a toggle button.
+* **器件介绍与设置**：说明如何将 LCD 1602 显示屏连接到 Raspberry Pi Pico W。
+* **库安装**：指导从 toptechboy.com 下载并安装 LCD 库。
+* **代码解析**：讲解创建 LCD 对象、写入文本，以及使用 ``LCD.clear()`` 避免文字重叠。
+* **实际演示**：演示程序在 LCD 上显示名称，并用电位器调节对比度。
+* **课后作业**：将 LCD 与 DHT11 项目结合，根据切换按键显示温度和湿度。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

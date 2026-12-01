@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_reed:
 
-2.9 Feel the Magnetism
+2.9 感知磁性
 ================================
 
-In this lesson, we'll explore how to use a **reed switch** with the Raspberry Pi Pico 2 W to detect the presence of a magnetic field. A reed switch is a simple electrical switch that operates using a magnetic field. When a magnet comes near the switch, its internal contacts close, completing an electrical circuit.
+本课中，我们将学习如何使用 **干簧管** 配合 Raspberry Pi Pico 2 W 检测磁场是否存在。干簧管是一种利用磁场工作的简单电气开关。当磁铁靠近开关时，其内部触点闭合，接通电路。
 * :ref:`cpn_reed`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -75,47 +75,47 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Reed Switch**
+**认识干簧管**
 
-A reed switch consists of two thin metal reeds sealed within a glass capsule. These reeds are made of ferromagnetic material and are positioned slightly apart. In the absence of a magnetic field, the reeds are separated, and the switch is **open**. When a magnet comes near the switch, the reeds become magnetized, attract each other, and close the circuit.
+干簧管由两片密封在玻璃管中的薄金属簧片组成。这两片簧片由铁磁材料制成，彼此间隔很小。在没有磁场时，簧片分开，开关处于 **断开** 状态。当磁铁靠近开关时，簧片被磁化，相互吸引，从而接通电路。
 
-* **No Magnet Nearby**: Switch is **open**; the circuit is incomplete.
-* **Magnet Nearby**: Switch is **closed**; the circuit is complete.
+* **附近无磁铁**：开关 **断开**，电路不导通。
+* **附近有磁铁**：开关 **闭合**，电路导通。
 
 |img_reed_sche|
 
-**Schematic**
+**原理图**
 
 |sch_reed|
 
-By default, GP14 is low; and will go high when the magnet is near the reed switch.
+默认情况下，GP14 为低电平；当磁铁靠近干簧管时，GP14 会变为高电平。
 
-The purpose of the 10K resistor is to keep the GP14 at a steady low level when no magnet is near.
+10K 电阻的作用是在没有磁铁靠近时让 GP14 保持稳定的低电平。
 
-* **No Magnet Nearby**:
+* **没有磁铁靠近**：
 
-  * The reed switch is **open**.
-  * **GP14** is connected to **GND** through the pull-down resistor.
-  * The GPIO pin reads **LOW** (0).
+  * 干簧管处于 **断开** 状态。
+  * **GP14** 通过下拉电阻连接到 **GND**。
+  * GPIO 引脚读取到 **低电平** （0）。
 
-* **Magnet Nearby**:
+* **磁铁靠近**：
 
-  * The reed switch is **closed**.
-  * **GP14** is connected to **3.3V** through the reed switch.
-  * The GPIO pin reads **HIGH** (1).
+  * 干簧管处于 **闭合** 状态。
+  * **GP14** 通过干簧管连接到 **3.3V**。
+  * GPIO 引脚读取到 **高电平** （1）。
 
-**Wiring**
+**接线**
 
 |wiring_reed|
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program that detects when a magnet is near the reed switch and prints a message accordingly.
+我们将编写一个 MicroPython 程序，检测磁铁靠近干簧管的情况并相应地打印消息。
 
 .. note::
 
-  * Open the ``2.9_feel_the_magnetism.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-  * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+  * 从 ``pico-2w-kit-main/micropython`` 打开 ``2.9_feel_the_magnetism.py``，或把代码复制到 Thonny 中，然后点击 "Run" 或按 F5 运行。
+  * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
   
 .. code-block:: python
 
@@ -130,37 +130,37 @@ We'll write a MicroPython program that detects when a magnet is near the reed sw
             print("Magnet detected!")
             utime.sleep(1)  # Delay to avoid multiple detections
 
-When the code is running, you will observe the following phenomenon:
+运行代码后，你将观察到以下现象：
 
-* **No Magnet Nearby**: No message should appear.
-* **Bring a Magnet Close**: "Magnet detected!" should appear in the console.
-* **Move Magnet Away**: The message stops appearing.
+* **附近没有磁铁**：不应出现任何消息。
+* **把磁铁靠近**：控制台应显示 "Magnet detected!"。
+* **移开磁铁**：消息不再出现。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``import machine``: Access to hardware functions.
-   * ``import utime``: Time-related functions.
+   * ``import machine``：访问硬件功能。
+   * ``import utime``：与时间相关的函数。
 
-#. Initialize the Reed Switch Pin:
+#. 初始化干簧管引脚：
 
-   * ``reed_switch = machine.Pin(14, machine.Pin.IN)``: Sets up GP14 as an input pin.
+   * ``reed_switch = machine.Pin(14, machine.Pin.IN)``：将 GP14 设置为输入引脚。
 
-#. Main Loop:
+#. 主循环：
 
-   * ``while True``: Starts an infinite loop.
-   * ``if reed_switch.value() == 1``: Checks if a magnet is near (GPIO pin reads HIGH).
-   * ``print("Magnet detected!")``: Outputs a message.
-   * ``utime.sleep(1)``: Adds a delay to prevent rapid repeated messages.
+   * ``while True``：开始一个无限循环。
+   * ``if reed_switch.value() == 1``：检查是否有磁铁靠近（GPIO 引脚读到高电平）。
+   * ``print("Magnet detected!")``：输出一条消息。
+   * ``utime.sleep(1)``：加入延时，避免消息被快速重复打印。
 
-**Using Interrupts for Efficient Detection**
+**使用中断实现高效检测**
 
-Instead of constantly polling the reed switch in a loop, we can use an interrupt to detect changes in the reed switch state more efficiently.
+与其在循环中不断轮询干簧管，不如使用中断来更高效地检测干簧管状态的变化。
 
-Using interrupts enhances efficiency by eliminating the need for continuous checking of the reed switch state and improves responsiveness by immediately calling the handler function when the event occurs.
+使用中断可以省去对干簧管状态的持续检查，从而提高效率；事件发生时立即调用处理函数，也提升了响应速度。
 
-Modified code using interrupts. When you bring a magnet close to the reed switch, "Magnet detected!" will appear. The main program remains free to perform other tasks.
+使用中断修改后的代码。把磁铁靠近干簧管时，会显示 "Magnet detected!"。主程序仍可自由执行其他任务。
 
 .. code-block:: python
 
@@ -175,26 +175,26 @@ Modified code using interrupts. When you bring a magnet close to the reed switch
     # Set up an interrupt on the rising edge (LOW to HIGH transition)
     reed_switch.irq(trigger=machine.Pin.IRQ_RISING, handler=magnet_detected)
 
-* ``def magnet_detected(pin)``: This function is called automatically when the interrupt is triggered.
+* ``def magnet_detected(pin)``：中断触发时会自动调用该函数。
     
-  * ``print("Magnet detected!")``: Outputs a message when a magnet is detected.
+  * ``print("Magnet detected!")``：检测到磁铁时输出一条消息。
 
-* ``reed_switch.irq(trigger=machine.Pin.IRQ_RISING, handler=magnet_detected)``: Configures an interrupt on the reed switch pin.
+* ``reed_switch.irq(trigger=machine.Pin.IRQ_RISING, handler=magnet_detected)``：在干簧管引脚上配置中断。
      
-  * ``trigger=machine.Pin.IRQ_RISING``: The interrupt triggers on a rising edge (when the pin value goes from LOW to HIGH).
-  * ``handler=magnet_detected``: Specifies the function to call when the interrupt occurs.
+  * ``trigger=machine.Pin.IRQ_RISING``：中断在上升沿触发（即引脚值从低电平变为高电平）。
+  * ``handler=magnet_detected``：指定中断发生时调用的函数。
 
-**Practical Applications**
+**实际应用**
 
-* **Security Systems**: Detect when a door or window is opened.
-* **Position Sensing**: Determine the position of moving parts in machinery.
-* **Proximity Detection**: Trigger events when a magnetic object comes near.
+* **安防系统**：检测门窗何时被打开。
+* **位置检测**：确定机械中运动部件的位置。
+* **接近检测**：当磁性物体靠近时触发事件。
 
-**Experimenting Further**
+**拓展实验**
 
-* Control an LED:
+* 控制一个 LED：
 
-  Connect an LED to another GPIO pin (e.g., GP15) with a suitable resistor. Modify the interrupt handler to turn the LED on when a magnet is detected.
+  用合适的电阻把 LED 连接到另一个 GPIO 引脚（如 GP15）。修改中断处理函数，在检测到磁铁时点亮 LED。
   
   .. code-block:: python
   
@@ -216,9 +216,9 @@ Modified code using interrupts. When you bring a magnet close to the reed switch
               led.value(0)
           machine.sleep(100)
         
-* Detect Magnet Removal:
+* 检测磁铁移开：
 
-  Set up another interrupt for the falling edge (when the magnet is moved away).
+  为下降沿（磁铁被移开时）设置另一个中断。
 
   .. code-block:: python
 
@@ -227,10 +227,10 @@ Modified code using interrupts. When you bring a magnet close to the reed switch
 
     reed_switch.irq(trigger=machine.Pin.IRQ_FALLING, handler=magnet_removed)
 
-**Conclusion**
+**小结**
 
-Using a reed switch with the Raspberry Pi Pico 2 W allows you to detect the presence of a magnetic field, enabling a wide range of applications from security systems to interactive projects. Understanding how to wire the reed switch and utilize interrupts enhances your ability to create efficient and responsive programs.
+把干簧管与 Raspberry Pi Pico 2 W 配合使用，可以检测磁场是否存在，从而实现从安防系统到互动项目等广泛的应用。掌握干簧管的接线方法和中断的使用，能提升你编写高效、响应及时的程序的能力。
 
-**References**
+**参考资料**
 
 * |link_mpython_irq|

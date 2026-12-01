@@ -1,53 +1,53 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_thermistor:
 
-Thermistor
+热敏电阻
 ===============
 
 |img_thermistor|
 
-A thermistor is a type of resistor whose resistance is strongly dependent on temperature, more so than in standard resistors. The word is a combination of thermal and resistor. Thermistors are widely used as inrush current limiters, temperature sensors (negative temperature coefficient or NTC type typically), self-resetting overcurrent protectors, and self-regulating heating elements (positive temperature coefficient or PTC type typically).
+热敏电阻是一种阻值强烈依赖温度的电阻，其温度依赖性比普通电阻强得多。该词由 thermal（热）和 resistor（电阻）组合而成。热敏电阻广泛用作浪涌电流限制器、温度传感器（通常是负温度系数即 NTC 型）、自恢复过流保护器以及自调节加热元件（通常是正温度系数即 PTC 型）。
 
-* `Thermistor - Wikipedia <https://en.wikipedia.org/wiki/Thermistor>`_
+* `热敏电阻 - 维基百科 <https://en.wikipedia.org/wiki/Thermistor>`_
 
-Here is the electronic symbol of thermistor.
+下面是热敏电阻的电子符号。
 
 |img_thermistor_symbol|
 
-Thermistors are of two opposite fundamental types:
+热敏电阻有两种特性相反的基本类型：
 
-* With NTC thermistors, resistance decreases as temperature rises usually due to an increase in conduction electrons bumped up by thermal agitation from valency band. An NTC is commonly used as a temperature sensor, or in series with a circuit as an inrush current limiter.
-* With PTC thermistors, resistance increases as temperature rises usually due to increased thermal lattice agitations particularly those of impurities and imperfections. PTC thermistors are commonly installed in series with a circuit, and used to protect against overcurrent conditions, as resettable fuses.
+* 对 NTC 热敏电阻而言，温度升高时阻值下降，这通常是因为热扰动把电子从价带激发上来，使导电电子增多。NTC 常用作温度传感器，或与电路串联作为浪涌电流限制器。
+* 对 PTC 热敏电阻而言，温度升高时阻值上升，这通常是因为晶格热振动加剧，尤其是杂质和缺陷处的振动。PTC 热敏电阻常与电路串联安装，用作可复位保险丝，防止过流。
 
-In this kit we use an NTC one. Each thermistor has a normal resistance. Here it is 10k ohm, which is measured under 25 degree Celsius.
+本套件使用 NTC 型热敏电阻。每个热敏电阻都有一个标称阻值，这里是 10k ohm，在 25 摄氏度下测得。
 
-Here is the relation between the resistance and temperature:
+阻值与温度的关系如下：
 
-    RT = RN * expB(1/TK - 1/TN)   
+    RT = RN * expB(1/TK - 1/TN)
 
-* **RT** is the resistance of the NTC thermistor when the temperature is TK. 
-* **RN** is the resistance of the NTC thermistor under the rated temperature TN. Here, the numerical value of RN is 10k.
-* **TK** is a Kelvin temperature and the unit is K. Here, the numerical value of TK is 273.15 + degree Celsius.
-* **TN** is a rated Kelvin temperature; the unit is K too. Here, the numerical value of TN is 273.15+25.
-* And **B(beta)**, the material constant of NTC thermistor, is also called heat sensitivity index with a numerical value 3950.      
-* **exp** is the abbreviation of exponential, and the base number e is a natural number and equals 2.7 approximately.  
+* **RT** 是温度为 TK 时 NTC 热敏电阻的阻值。
+* **RN** 是 NTC 热敏电阻在额定温度 TN 下的阻值。这里 RN 的数值为 10k。
+* **TK** 是开尔文温度，单位为 K。这里 TK 的数值为 273.15 + 摄氏度。
+* **TN** 是额定开尔文温度，单位也是 K。这里 TN 的数值为 273.15+25。
+* **B（beta）** 是 NTC 热敏电阻的材料常数，也称热敏指数，数值为 3950。
+* **exp** 是 exponential（指数）的缩写，底数 e 是自然常数，约等于 2.7。
 
-Convert this formula TK=1/(ln(RT/RN)/B+1/TN) to get Kelvin temperature that minus 273.15 equals degree Celsius.
+将该公式转换为 TK=1/(ln(RT/RN)/B+1/TN)，即可求出开尔文温度，再减去 273.15 便得到摄氏度。
 
-This relation is an empirical formula. It is accurate only when the temperature and resistance are within the effective range.
+该关系式是经验公式，只有在温度和阻值处于有效范围内时才准确。
 
 .. Example
 .. -------------------
@@ -55,8 +55,8 @@ This relation is an empirical formula. It is accurate only when the temperature 
 .. :ref:`Thermometer`
 
 
-**Example**
+**示例**
 
-* :ref:`py_temp` (For MicroPython User)
-* :ref:`py_room_temp` (For MicroPython User)
-* :ref:`ar_temp` (For Arduino User)
+* :ref:`py_temp` （适用于 MicroPython 用户）
+* :ref:`py_room_temp` （适用于 MicroPython 用户）
+* :ref:`ar_temp` （适用于 Arduino 用户）

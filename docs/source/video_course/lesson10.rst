@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 10:  Controlling a Dimmable LED with a Potentiometer
+第 10 课：用电位器控制可调光 LED
 ==========================================================================
 
-This tutorial covers controlling LED brightness using PWM on the Raspberry Pi Pico W:
+本教程介绍在 Raspberry Pi Pico W 上使用 PWM 控制 LED 亮度：
 
-* **LED Brightness Control**: Explains how PWM controls LED brightness by varying duty cycles.
-* **Wiring Diagram and Setup**: Detailed diagram for connecting an LED with a 220 Ohm resistor to the Pico W.
-* **Code Explanation**: Code setup for PWM, converting user input to the corresponding duty cycle.
-* **Practical Demonstration**: Visualizing PWM signals using an oscilloscope to show different duty cycles.
-* **Homework Assignment**: Create a circuit to control LED brightness using a potentiometer and PWM.
+* **LED 亮度控制**：讲解 PWM 如何通过改变占空比来控制 LED 亮度。
+* **接线图与设置**：详细图示如何将 LED 与 220 Ohm 电阻连接到 Pico W。
+* **代码解析**：PWM 的代码设置，将用户输入转换为相应的占空比。
+* **实际演示**：使用示波器观察 PWM 信号，展示不同的占空比。
+* **课后作业**：搭建电路，使用电位器和 PWM 控制 LED 亮度。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

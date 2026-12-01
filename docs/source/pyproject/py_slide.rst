@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_slide:
 
-2.7 Toggle Left and Right
+2.7 左右拨动
 ====================================
 
 |img_slide|
 
-In this lesson, we'll learn how to use a **slide switch** with the Raspberry Pi Pico 2 W to detect its position (left or right) and perform actions based on that. A slide switch is a simple mechanical device that connects the common (middle) pin to one of the two outer pins depending on its position.
+本课中，我们将学习如何使用 **拨动开关** 配合 Raspberry Pi Pico 2 W 检测其位置（左或右），并据此执行相应动作。拨动开关是一种简单的机械器件，它会根据位置将公共（中间）引脚连接到两个外侧引脚之一。
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,7 +65,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -80,58 +80,58 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Schematic**
+**原理图**
 
 |img_slide|
 
-A slide switch has three pins:
+拨动开关有三个引脚：
 
-- **Pin 1**: Connected when the switch is toggled to one side (e.g., left)
-- **Pin 2**: Common pin (middle pin)
-- **Pin 3**: Connected when the switch is toggled to the other side (e.g., right)
+- **引脚 1**：开关拨向一侧（例如左侧）时接通
+- **引脚 2**：公共引脚（中间引脚）
+- **引脚 3**：开关拨向另一侧（例如右侧）时接通
 
-By reading the voltage on the common pin, we can determine the position of the switch.
+通过读取公共引脚上的电压，我们可以判断开关的位置。
 
-**Circuit Diagram**
+**电路图**
 
 |sch_slide|
 
-GP14 will get a different level, when you toggle the slide switch to the right or left.
+当你将拨动开关拨到右侧或左侧时，GP14 会得到不同的电平。
 
-The purpose of the 10K resistor is to keep the GP14 low during toggling (not toggling to the far left and not toggling to the far right).
+10K 电阻的作用是在拨动过程中（未拨到最左端也未拨到最右端时）让 GP14 保持低电平。
 
-When you toggle the switch, the mechanical contacts can cause rapid, noisy signals known as "bounce." The capacitor connected between GP14 and GND helps to filter out these rapid fluctuations, providing a cleaner signal.
+拨动开关时，机械触点会产生快速抖动的噪声信号，称为“抖动”。连接在 GP14 与 GND 之间的电容有助于滤除这些快速波动，提供更干净的电平信号。
 
-* Switch Toggled to the Right:
+* 开关拨到右侧：
 
-  * Pin 2 (GP14) is connected to **3.3V** through Pin 1.
-  * The GPIO pin reads **HIGH** (1).
+  * 引脚 2（GP14）通过引脚 1 连接到 **3.3V**。
+  * GPIO 引脚读取到 **高电平** （1）。
 
-* Switch Toggled to the Left:
+* 开关拨到左侧：
 
-  * Pin 2 (GP14) is connected to **GND** through Pin 3.
-  * The GPIO pin reads **LOW** (0).
+  * 引脚 2（GP14）通过引脚 3 连接到 **GND**。
+  * GPIO 引脚读取到 **低电平** （0）。
 
-* Switch in the Middle Position:
+* 开关处于中间位置：
 
-  * Pin 2 (GP14) is not connected to either **3.3V** or **GND**.
-  * The pull-down resistor keeps the GPIO pin at **LOW** (0).
-  * The capacitor helps to reduce switch bounce (noise due to mechanical movement).
+  * 引脚 2（GP14）既未连接 **3.3V**，也未连接 **GND**。
+  * 下拉电阻使 GPIO 引脚保持 **低电平** （0）。
+  * 电容有助于减少开关抖动（机械动作引起的噪声）。
 
 
-**Wiring**
+**接线**
 
 |wiring_slide|
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program that detects the position of the slide switch and prints a message accordingly.
+我们将编写一个 MicroPython 程序，检测拨动开关的位置并据此打印相应信息。
 
 .. note::
 
-  * Open the ``2.7_slide_switch.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+  * 从 ``pico-2w-kit-main/micropython`` 打开 ``2.7_slide_switch.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
 
-  * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+  * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
   
 
@@ -151,43 +151,43 @@ We'll write a MicroPython program that detects the position of the slide switch 
           print("Switch is toggled to the RIGHT!")
       utime.sleep(0.5)
 
-When the code is running, you will observe the following phenomenon:
+运行代码后，你将观察到以下现象：
 
-* **Toggle to the Right**: You should see "Switch is toggled to the RIGHT!" in the console.
-* **Toggle to the Left**: You should see "Switch is toggled to the LEFT!" in the console.
-
-
-**Understanding the Code**
-
-#. Import Modules:
-
-   * ``import machine``: Access hardware functions.
-   * ``import utime``: Use time-related functions.
-
-#. Initialize the Slide Switch Pin:
-
-   * ``slide_switch = machine.Pin(14, machine.Pin.IN)``: Sets up GP14 as an input pin.
-
-#. Main Loop:
-
-   * ``while True``: Creates an infinite loop to continuously check the switch state.
-   * ``switch_state = slide_switch.value()``: Reads the current state of the switch.
-   * ``if switch_state == 1``: Checks if the GPIO pin is HIGH (switch toggled to the left).
-   * ``print("Switch is toggled to the RIGHT!")``: Prints a message.
-   * ``else``: If the GPIO pin is LOW (switch toggled to the right or in the middle).
-   * ``print("Switch is toggled to the LEFT!")``: Prints a message.
-   * ``utime.sleep(0.5)``: Adds a short delay to debounce the switch and avoid flooding the console.
+* **拨到右边**：控制台中应显示“Switch is toggled to the RIGHT!”。
+* **拨到左边**：控制台中应显示“Switch is toggled to the LEFT!”。
 
 
-**Alternative: Using an internal pull-down resistor**
+**代码解析**
 
-The Raspberry Pi Pico 2 W allows us to enable internal pull-down resistors, eliminating the need for an external resistor.
+#. 导入模块：
 
-* Modify the Circuit:
+   * ``import machine``：访问硬件功能。
+   * ``import utime``：使用与时间相关的函数。
 
-  Remove the external 10 kΩ resistor and 0.1 µF capacitor.
+#. 初始化拨动开关引脚：
 
-* Modified Code:
+   * ``slide_switch = machine.Pin(14, machine.Pin.IN)``：将 GP14 设为输入引脚。
+
+#. 主循环：
+
+   * ``while True``：创建无限循环，持续检测开关状态。
+   * ``switch_state = slide_switch.value()``：读取开关当前状态。
+   * ``if switch_state == 1``：检查 GPIO 引脚是否为高电平（开关拨到左边）。
+   * ``print("Switch is toggled to the RIGHT!")``：打印一条信息。
+   * ``else``：如果 GPIO 引脚为低电平（开关拨到右边或位于中间）。
+   * ``print("Switch is toggled to the LEFT!")``：打印一条信息。
+   * ``utime.sleep(0.5)``：加入短暂延时，为开关消抖，避免控制台被刷屏。
+
+
+**另一种方案：使用内部下拉电阻**
+
+Raspberry Pi Pico 2 W 允许启用内部下拉电阻，从而省去外部电阻。
+
+* 修改电路：
+
+  移除外部的 10 kΩ 电阻和 0.1 µF 电容。
+
+* 修改后的代码：
 
   .. code-block:: python
 
@@ -205,17 +205,17 @@ The Raspberry Pi Pico 2 W allows us to enable internal pull-down resistors, elim
             print("Switch is toggled to the RIGHT!")
         utime.sleep(0.5)
   
-**Practical Applications**
+**实际应用**
 
-* **Mode Selection**: Use the switch to toggle between different modes in your program.
-* **Power Control**: Control power to certain parts of your circuit.
-* **User Input**: Provide simple user controls for your projects.
+* **模式选择**：用开关在程序的不同模式之间切换。
+* **电源控制**：控制电路中某些部分的供电。
+* **用户输入**：为你的项目提供简单的用户控制。
 
-**Experimenting Further**
+**拓展实验**
 
-* Add an LED Indicator:
+* 添加 LED 指示：
 
-  Connect an LED to another GPIO pin (e.g., GP15) with a suitable resistor.Modify the code to turn the LED on or off based on the switch position.
+  用合适的电阻将一个 LED 连接到另一个 GPIO 引脚（例如 GP15）。修改代码，根据开关位置点亮或熄灭该 LED。
 
   .. code-block:: python
 
@@ -232,11 +232,11 @@ The Raspberry Pi Pico 2 W allows us to enable internal pull-down resistors, elim
             led.value(0)  # Turn off the LED
         utime.sleep(0.1)
 
-* Detect Middle Position:
+* 检测中间位置：
 
-  To detect when the switch is in the middle (neither left nor right), you'll need to modify the wiring and code to read all three states.
+  要检测开关是否位于中间（既不在左也不在右），你需要修改接线和代码，以读取全部三种状态。
 
-**Conclusion**
+**小结**
 
-Using a slide switch with the Raspberry Pi Pico 2 W allows you to add physical input controls to your projects. By understanding how to read the switch's state and handle potential issues like switch bounce, you can create more interactive and user-friendly applications.
+在 Raspberry Pi Pico 2 W 上使用拨动开关，可为你的项目添加物理输入控制。只要了解如何读取开关状态并处理开关抖动等问题，你就能做出互动性更强、更易用的应用。
 

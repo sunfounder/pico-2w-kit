@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_tilt:
 
-2.6 Tilt It!
+2.6 倾斜它！
 =======================
 
-In this lesson, we'll learn how to use a tilt switch with the Raspberry Pi Pico 2 W to detect changes in orientation. A tilt switch is a simple device that can sense whether it is upright or tilted, making it useful for applications like motion detection, orientation sensing, or as a trigger based on position.
+本课中，我们将学习如何使用倾斜开关配合 Raspberry Pi Pico 2 W 检测方向变化。倾斜开关是一种简单的器件，可以感知自身是直立还是倾斜，因此适用于运动检测、方向感应，或作为基于位置的触发装置。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -75,32 +75,32 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Schematic**
+**原理图**
 
 |sch_tilt|
 
-* **When Upright (Switch Closed)**:
+* **直立时（开关闭合）**：
 
-  * The tilt switch connects **3.3V** directly to **GP14**.
-  * The GPIO pin reads **HIGH** (1).
+  * 倾斜开关将 **3.3V** 直接连接到 **GP14**。
+  * GPIO 引脚读取到 **高电平** （1）。
 
-* **When Tilted (Switch Open)**:
+* **倾斜时（开关断开）**：
 
-  * The tilt switch disconnects **3.3V** from **GP14**.
-  * The pull-down resistor pulls **GP14** to **GND**.
-  * The GPIO pin reads **LOW** (0).
+  * 倾斜开关将 **3.3V** 与 **GP14** 断开。
+  * 下拉电阻将 **GP14** 拉向 **GND**。
+  * GPIO 引脚读取到 **低电平** （0）。
 
-**Wiring**
+**接线**
 
 |wiring_tilt|
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * You can open the file ``2.6_tilt_it.ino`` under the path of ``pico-2w-kit-main/arduino/2.4_colorful_light``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/2.4_colorful_light`` 下的文件 ``2.6_tilt_it.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 
@@ -122,39 +122,38 @@ You can also buy them separately from the links below.
      delay(100);  // Small delay to avoid flooding the Serial Monitor
    }
 
-When the code is running, and the Serial Monitor is open, tilt the breadboard or the tilt switch.
-Each time you tilt the switch to the upright position, "The switch works!" should appear in the Serial Monitor.
+运行代码并打开串口监视器后，倾斜面包板或倾斜开关。每次将开关倾斜到直立位置时，串口监视器都应显示 “The switch works!”。
 
-**Understanding the Code**
+**代码解析**
 
-#. Initializing Serial Communication:
+#. 初始化串口通信：
 
-   Starts serial communication at a baud rate of 115200. This allows us to print messages to the Serial Monitor.
+   以 115200 的波特率启动串口通信。这样我们就能向串口监视器打印信息。
 
    .. code-block:: Arduino
 
         Serial.begin(115200);
 
-#. Setting Up the Tilt Pin:
+#. 设置倾斜开关引脚：
 
-   Configures ``tiltPin`` (GP14) as an input to read the state of the tilt switch.
+   将 ``tiltPin`` （GP14）配置为输入，以读取倾斜开关的状态。
 
    .. code-block:: Arduino
 
         pinMode(tiltPin, INPUT);
 
 
-#. Reading the Tilt Switch State:
+#. 读取倾斜开关状态：
 
-   Reads the current state of the tilt switch. It will be ``HIGH`` when upright and ``LOW`` when tilted.
+   读取倾斜开关的当前状态。直立时为 ``HIGH``，倾斜时为 ``LOW``。
 
    .. code-block:: Arduino
 
         int tiltState = digitalRead(tiltPin);
 
-#. Responding to Tilt:
+#. 响应倾斜：
 
-   If the tilt switch is upright (closed), print a message to the Serial Monitor.
+   如果倾斜开关处于直立（闭合）状态，就向串口监视器打印一条信息。
 
    .. code-block:: Arduino
 
@@ -162,9 +161,9 @@ Each time you tilt the switch to the upright position, "The switch works!" shoul
           Serial.println("The switch works!");
         }
 
-**Experimenting Further**
+**拓展实验**
 
-* **Control an LED**: Modify the code to turn an LED on when the tilt switch is upright and off when tilted.
+* **控制 LED**：修改代码，使倾斜开关直立时 LED 点亮，倾斜时熄灭。
 
   .. code-block:: Arduino
 
@@ -189,9 +188,9 @@ Each time you tilt the switch to the upright position, "The switch works!" shoul
           delay(100);
         }
 
-* **Adjust Sensitivity**: Some tilt switches have different sensitivity levels. Experiment by adjusting the orientation to see at what angle the switch activates.
+* **调整灵敏度**：有些倾斜开关具有不同的灵敏度。试着改变方向，观察开关在多大幅度时触发。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use a tilt switch with the Raspberry Pi Pico to detect changes in orientation. This fundamental skill allows you to create projects that respond to movement or position, such as alarms, automatic lighting, or interactive devices.
+本课中，你学习了如何使用倾斜开关配合 Raspberry Pi Pico 检测方向变化。这项基础技能让你能够制作对运动或位置作出响应的项目，例如报警器、自动照明或互动装置。
 

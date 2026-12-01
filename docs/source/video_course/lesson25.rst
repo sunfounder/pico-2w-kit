@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 25:  Getting Started with OLED 1306 in Micropython
+第 25 课：MicroPython 中 OLED 1306 入门
 =============================================================================
 
-This tutorial covers using the Raspberry Pi Pico W and an OLED display for portable projects:
+本教程介绍使用 Raspberry Pi Pico W 和 OLED 显示屏制作便携项目：
 
-* **Introduction**: Focuses on making projects more portable and power-efficient.
-* **Introducing the OLED Display**: Suggests using a low-power OLED display, connected via I2C to GPIO pins 2 and 3.
-* **Library Installation and Initial Setup**: Installs the SSD1306 library and sets up the I2C and display objects.
-* **Displaying Text and Graphics**: Provides code to display text, draw lines, and create shapes on the OLED.
-* **Power Management**: Explains turning the display on and off to save power.
-* **Practical Demonstration**: Shows text and graphics on the OLED, highlighting its benefits over LCD.
-* **Homework Assignment**: Task to display "My Circle" and draw a circle on the OLED, encouraging sharing the results online.
+* **简介**：重点介绍如何让项目更便携、更省电。
+* **OLED 显示屏介绍**：建议使用低功耗 OLED 显示屏，通过 I2C 连接到 GPIO 引脚 2 和 3。
+* **库安装与初始设置**：安装 SSD1306 库，并设置 I2C 和显示对象。
+* **显示文本和图形**：提供在 OLED 上显示文本、绘制线条和创建图形的代码。
+* **电源管理**：讲解通过打开和关闭显示屏来节省电量。
+* **实际演示**：在 OLED 上显示文本和图形，突出其相比 LCD 的优势。
+* **课后作业**：在 OLED 上显示 "My Circle" 并绘制一个圆，鼓励在网上分享结果。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

@@ -1,47 +1,47 @@
 
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _add_libraries_py:
 
-1.4 Upload the Libraries to Pico
+1.4 将库上传到 Pico
 ===================================
 
-In some projects, you will need additional libraries. So here we upload these libraries to Raspberry Pi Pico 2 W first, and then we can run the code directly later.
+在有些项目中，你会需要额外的库。因此这里我们先把这些库上传到 Raspberry Pi Pico 2 W，之后就可以直接运行代码了。
 
-#. Download the relevant code from the link below.
+#. 从下方链接下载相关代码。
 
 
    * :download:`SunFounder Pico 2 W Starter Kit <https://github.com/sunfounder/pico-2w-kit/archive/refs/heads/main.zip>`
 
 
-#. Open Thonny IDE and plug the Pico into your computer with a micro USB cable and click on the "MicroPython (Raspberry Pi Pico).COMXX" interpreter in the bottom right corner.
+#. 打开 Thonny IDE，用 micro USB 线将 Pico 连接到电脑，然后点击右下角的 "MicroPython (Raspberry Pi Pico).COMXX" 解释器。
 
     .. image:: img/sec_inter.png
 
-#. In the top navigation bar, click **View** -> **Files**.
+#. 在顶部导航栏中，点击 **View** -> **Files**。
 
     .. image:: img/th_files.png
 
-#. Switch the path to the folder where you downloaded the `code package <https://github.com/sunfounder/pico-2w-kit/archive/refs/heads/main.zip>`_ before, and then go to the ``pico-2w-kit-main/micropython/libs`` folder.
+#. 将路径切换到之前下载 `代码包 <https://github.com/sunfounder/pico-2w-kit/archive/refs/heads/main.zip>`_ 的文件夹，然后进入 ``pico-2w-kit-main/micropython/libs`` 文件夹。
 
     .. image:: img/th_path.png
 
-#. Select all the files or folders in the ``libs/`` folder, right-click and click **Upload to**, it will take a while to upload.
+#. 选中 ``libs/`` 文件夹中的所有文件或文件夹，右键点击并选择 **Upload to**，上传需要一些时间。
 
     .. image:: img/th_upload.png
 
-#. Now you will see the files you just uploaded inside your drive ``Raspberry Pi Pico``.
+#. 现在你会在驱动器 ``Raspberry Pi Pico`` 中看到刚刚上传的文件。
 
     .. image:: img/th_done.png

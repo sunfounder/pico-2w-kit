@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_irremote:
 
 
-6.4 Using an Infrared Remote Control
+6.4 使用红外遥控器
 ==========================================================
 
-In this lesson, we'll learn how to use an **infrared (IR) remote control** and an **IR receiver** with the Raspberry Pi Pico 2 W. This will allow us to receive and decode signals from an IR remote, enabling us to control our projects wirelessly.
+本课中，我们将学习如何配合 Raspberry Pi Pico 2 W 使用 **红外遥控器** 和 **红外接收头**。这样我们就能接收并解码红外遥控器发出的信号，从而实现无线控制项目。
 
 * :ref:`cpn_ir_receiver`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,7 +65,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_ir_receiver`
@@ -73,33 +73,33 @@ You can also buy them separately from the links below.
         - |link_receiver_buy|
 
 
-**Understanding Infrared Communication**
+**了解红外通信**
 
-Infrared communication involves transmitting data wirelessly using infrared light. Common household devices like TVs and DVD players use IR remote controls for operation.
+红外通信是通过红外光无线传输数据的方式。电视机、DVD 播放器等常见的家用设备都使用红外遥控器进行操作。
 
-* **IR Transmitter (Remote Control):** Emits modulated infrared light when a button is pressed.
-* **IR Receiver:** Detects the modulated IR light and converts it into electrical signals that can be decoded.
+* **红外发射器（遥控器）**：按下按键时发出经过调制的红外光。
+* **红外接收头**：检测经过调制的红外光，并将其转换为可解码的电信号。
 
-**Schematic**
+**原理图**
 
 |sch_irrecv|
 
-**Wiring**
+**接线**
 
 |wiring_irrecv|
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a program that initializes the IR receiver, listens for incoming IR signals, decodes them, and prints the corresponding button presses to the Serial Monitor.
+我们将编写一个程序，初始化红外接收头，监听接收到的红外信号，对其进行解码，并把对应的按键按下情况打印到串口监视器。
 
 
 .. note::
 
-    * You can open the file ``6.4_ir_remote_control.ino`` under the path of ``pico-2w-kit-main/arduino/6.4_ir_remote_control``. 
-    * Or copy this code into **Arduino IDE**.
-    * Then select the Raspberry Pi Pico board and the correct port before clicking the Upload button.
-    * The ``IRremote`` library is used here, you can install it from the **Library Manager**.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/6.4_ir_remote_control`` 下的文件 ``6.4_ir_remote_control.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 然后选择 Raspberry Pi Pico 开发板和正确的端口，再点击“上传”按钮。
+    * 这里使用了 ``IRremote`` 库，可以在 **库管理器** 中安装。
 
       .. image:: img/lib_ir.png
 
@@ -159,7 +159,7 @@ We'll write a program that initializes the IR receiver, listens for incoming IR 
       }
     }
 
-After uploading the code, press buttons on the IR remote control. Observe the corresponding key labels printed in the Serial Monitor.
+上传代码后，按下红外遥控器上的按键。观察串口监视器中打印出的对应按键标签。
 
 .. code-block:: arduino
 
@@ -173,21 +173,21 @@ After uploading the code, press buttons on the IR remote control. Observe the co
 
 .. note::
 
-  The new remote control may have a plastic piece at the end to isolate the battery. Pull out this plastic piece to activate the remote.
+  新的遥控器末端可能有一片塑料片用于隔绝电池。拔出这片塑料片即可激活遥控器。
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Header and Constants:
+#. 头文件与常量：
 
-   * ``#define SEND_PWM_BY_TIMER``: This line appears to define a macro for sending PWM signals by using a timer. However, it is not used anywhere in the code, so it might be a leftover or a placeholder.
-   * ``#include <IRremote.hpp>``: Includes the ``IRremote`` library, which provides functionalities for sending and receiving IR signals.
-   * ``const int receiverPin = 17;``: Defines the pin (17) that the IR receiver module is connected to on the Arduino.
+   * ``#define SEND_PWM_BY_TIMER``：这一行看起来定义了一个通过定时器发送 PWM 信号的宏。不过它在代码中并未被使用，可能是遗留内容或占位符。
+   * ``#include <IRremote.hpp>``：包含 ``IRremote`` 库，该库提供发送和接收红外信号的功能。
+   * ``const int receiverPin = 17;``：定义红外接收头模块在 Arduino 上连接的引脚（17）。
 
-#. Setup Function:
+#. Setup 函数：
 
-   * ``Serial.begin(115200);``: Initializes serial communication at a baud rate of 115200, which allows the Arduino to communicate with a computer for debugging purposes.
-   * ``IrReceiver.begin(receiverPin, ENABLE_LED_FEEDBACK);``: Initializes the IR receiver on ``receiverPin`` and enables LED feedback, which will light up an LED when the IR receiver gets a signal.
+   * ``Serial.begin(115200);``：以 115200 的波特率初始化串口通信，使 Arduino 能与计算机通信以便调试。
+   * ``IrReceiver.begin(receiverPin, ENABLE_LED_FEEDBACK);``：在 ``receiverPin`` 上初始化红外接收头并启用 LED 反馈，红外接收头收到信号时会点亮一个 LED。
 
    .. code-block:: arduino
 
@@ -196,13 +196,13 @@ After uploading the code, press buttons on the IR remote control. Observe the co
         IrReceiver.begin(receiverPin, ENABLE_LED_FEEDBACK);
       }
 
-#. Loop Function: 
+#. Loop 函数：
 
-   * ``if (IrReceiver.decode())``: Checks if the IR receiver has received a valid IR signal. If it has, the function proceeds to decode it.
-   * ``decodeKeyValue(IrReceiver.decodedIRData.command)``: Calls a function to convert the received IR command into a more human-readable key (like "POWER" or "MUTE").
-   * ``Serial.println(key);``: Prints the decoded key to the serial monitor.
-   * ``delay(100);``: Adds a short delay to avoid printing the same signal multiple times.
-   * ``IrReceiver.resume();``: Prepares the IR receiver to receive the next signal by clearing the previous one.
+   * ``if (IrReceiver.decode())``：检查红外接收头是否收到有效的红外信号。如果收到，程序将继续对其进行解码。
+   * ``decodeKeyValue(IrReceiver.decodedIRData.command)``：调用函数把收到的红外指令转换为更易读的按键名称（如 "POWER" 或 "MUTE"）。
+   * ``Serial.println(key);``：把解码后的按键打印到串口监视器。
+   * ``delay(100);``：加入短暂延时，避免同一信号被重复打印多次。
+   * ``IrReceiver.resume();``：清除上一个信号，让红外接收头准备接收下一个信号。
 
    .. code-block:: arduino
 
@@ -218,11 +218,11 @@ After uploading the code, press buttons on the IR remote control. Observe the co
         }
       }
 
-#. ``decodeKeyValue`` Function:
+#. ``decodeKeyValue`` 函数：
 
-   * This function takes a long value result (the raw IR command) and uses a switch statement to map it to a specific key name. Each case corresponds to a different button on the remote.
-   * For example, 0x45 maps to "POWER," and 0x47 maps to "MUTE."
-   * If the command does not match any known key, the function returns "ERROR."
+   * 该函数接收一个 long 型的结果值（原始红外指令），并用 switch 语句将其映射为具体的按键名称。每个 case 对应遥控器上不同的按键。
+   * 例如，0x45 映射为 "POWER"，0x47 映射为 "MUTE"。
+   * 如果指令与任何已知按键都不匹配，函数返回 "ERROR"。
 
    .. code-block:: arduino
 
@@ -238,45 +238,45 @@ After uploading the code, press buttons on the IR remote control. Observe the co
         }
       }
 
-**Troubleshooting**
+**故障排除**
 
-* No Readings Displayed:
+* 不显示读数：
 
-  * Ensure the IR receiver is properly connected to GPIO 17.
-  * Verify that the IR receiver is receiving power (VCC and GND connections).
-  * Check that the correct GPIO pin is defined in the code (``receiverPin``).
+  * 确保红外接收头正确连接到 GPIO 17。
+  * 确认红外接收头已正常供电（VCC 与 GND 连接正确）。
+  * 检查代码中定义的 GPIO 引脚是否正确（``receiverPin``）。
 
-* Incorrect Readings:
+* 读数不正确：
 
-  * Confirm that the remote control is compatible with the IR receiver.
-  * Check that the ``decodeKeyValue`` function correctly maps the IR codes from your specific remote.
-  * Use a universal remote to ensure compatibility.
+  * 确认遥控器与红外接收头兼容。
+  * 检查 ``decodeKeyValue`` 函数是否正确映射了你所用遥控器的红外编码。
+  * 可使用通用遥控器以确保兼容性。
 
-* Unknown Commands:
+* 未知指令：
 
-  * Update the ``decodeKeyValue`` function to include the IR codes specific to your remote control.
-  * Use an IR decoding tool or reference to find the correct codes emitted by your remote.
+  * 更新 ``decodeKeyValue`` 函数，加入你所用遥控器的专用红外编码。
+  * 使用红外解码工具或参考资料，找出遥控器实际发出的正确编码。
 
-* Signal Interference:
+* 信号干扰：
 
-  * Ensure there are no obstructions between the remote and the IR receiver.
-  * Avoid placing the sensor near other IR-emitting devices that might cause interference.
+  * 确保遥控器与红外接收头之间没有遮挡。
+  * 避免把传感器放在其他可能产生干扰的红外发射设备附近。
 
-**Further Exploration**
+**进一步探索**
 
-* Controlling Devices with IR Signals:
+* 用红外信号控制设备：
 
-  Use decoded IR signals to control LEDs, motors, servos, or other actuators based on remote inputs.
+  根据遥控器的输入，用解码后的红外信号控制 LED、电机、舵机或其他执行器。
 
-* Creating a Universal Remote:
+* 制作通用遥控器：
 
-  Expand the ``decodeKeyValue()`` function to support multiple remotes by mapping a broader range of IR codes.
+  扩展 ``decodeKeyValue()`` 函数，映射更广范围的红外编码，从而支持多种遥控器。
 
-* Adding Feedback Mechanisms:
+* 增加反馈机制：
 
-  Implement LCD or OLED displays to show the current state or received commands.
+  使用 LCD 或 OLED 显示屏显示当前状态或接收到的指令。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use an infrared (IR) remote control and an IR receiver with the Raspberry Pi Pico to receive and decode IR signals. By integrating the IRremote library, you can easily interpret remote control inputs and use them to interact with your projects wirelessly. This setup is foundational for creating remote-controlled devices, automated systems, and user-friendly interfaces in various applications.
+本课中，你学会了如何使用红外（IR）遥控器和红外接收头配合 Raspberry Pi Pico 接收并解码红外信号。通过集成 IRremote 库，你可以轻松解析遥控器输入，并用它无线地与自己的项目交互。这一方案是制作遥控设备、自动化系统以及各种应用中易用界面的基础。
 

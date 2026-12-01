@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 59: Controlling a Servo with a Joystick
+第59课：用摇杆控制舵机
 =============================================================================
 
-This tutorial covers controlling a servo with a joystick using the Raspberry Pi Pico W:
+本教程介绍如何使用 Raspberry Pi Pico W 通过摇杆控制舵机：
 
 
-* **Wiring Setup**: Connect joystick ground to pin 38, 3.3V to pin 36, VRX to GPIO 27, VRY to GPIO 26. Connect servo 5V to pin 40, ground to pin 38, control to GPIO 15.
-* **Code Implementation**: Import ``machine``, ``time``, ``math``. Set up ADC for joystick and PWM for servo. Read and print joystick values.
-* **Calibration and Control**: Scale ADC values to -100 to +100. Calculate joystick angle. Map angle to PWM for servo.
-* **Homework Assignment**: Write code to control servo from joystick angle (0-180 degrees).
+* **接线设置**：摇杆接地接 38 号引脚，3.3V 接 36 号引脚，VRX 接 GPIO27，VRY 接 GPIO26。舵机 5V 接 40 号引脚，接地接 38 号引脚，控制信号接 GPIO15。
+* **代码实现**：导入 ``machine``、``time``、``math``。为摇杆设置 ADC，为舵机设置 PWM。读取并打印摇杆数值。
+* **校准与控制**：将 ADC 值缩放到 -100 到 +100。计算摇杆角度。将角度映射为舵机的 PWM 值。
+* **作业**：编写代码，根据摇杆角度（0-180 度）控制舵机。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

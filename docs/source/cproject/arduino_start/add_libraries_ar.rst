@@ -1,42 +1,42 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 
-1.4 Install libraries (Important)
+1.4 安装库（重要）
 ======================================
 
-Many libraries are available directly through the Arduino **Library Manager**. You can access the **Library Manager** by following these steps:
+许多库可以直接通过 Arduino 的 **库管理器** 获取。按以下步骤打开 **库管理器**：
 
-In the **Library Manager**, you can search for the desired library by name or browse through different categories.
+在 **库管理器** 中，你可以按名称搜索需要的库，也可以按不同分类浏览。
 
 .. note::
 
-   In projects where library installation is required, there will be prompts indicating which libraries to install. Follow the instructions provided, such as “The DHT sensor library library is used here, you can install it from the **Library Manager**.” Simply install the recommended libraries as prompted.
+   在需要安装库的项目中，会有提示说明要安装哪些库。按提示操作即可，例如“此处使用了 DHT sensor library 库，你可以在 **库管理器** 中安装它。”按提示安装推荐的库即可。
 
 .. image:: img/install_lib3.png
 
-Once you find the library you want to install, click on it and then click the **INSTALL** button.
+找到要安装的库后，点击它，然后点击 **INSTALL** 按钮。
 
 .. image:: img/install_lib2.png
 
-The Arduino IDE will automatically download and install the library for you.
+Arduino IDE 会自动为你下载并安装该库。
 
 
 .. note::
 
-   The libraries installed can be found in the default library directory of the Arduino IDE, which is usually located at ``C:\Users\xxx\Documents\Arduino\libraries``.
+   已安装的库可以在 Arduino IDE 的默认库目录中找到，该目录通常位于 ``C:\Users\xxx\Documents\Arduino\libraries``。
 
-   If your library directory is different, you can check it by going to **File** -> **Preferences**.
+   如果你的库目录不同，可以通过 **File** -> **Preferences** 查看。
 
       .. image:: img/install_lib1.png

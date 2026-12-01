@@ -1,54 +1,52 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_resistor:
 
-Resistor
+电阻
 ============
 
 |img_res|
 
-Resistor is an electronic element that can limit the branch current. 
-A fixed resistor is a kind of resistor whose resistance cannot be changed, while that of a potentiometer or a variable resistor can be adjusted. 
+电阻是一种可以限制支路电流的电子元件。固定电阻是一种阻值不能改变的电阻，而电位器或可变电阻的阻值可以调节。
 
-There are two commonly used circuit symbols for resistors, and the resistance value is typically indicated on the component. When you encounter these symbols in a circuit diagram, they represent a resistor.
+电阻有两种常用的电路符号，阻值通常标注在元件上。当你在电路图中遇到这些符号时，它们表示电阻。
 
 |img_res_symbol|
 
-**Ω** is the unit of resistance and the larger units include KΩ, MΩ, etc. 
-Their relationship can be shown as follows: 1 MΩ=1000 KΩ, 1 KΩ = 1000 Ω. Normally, the value of resistance is marked on it. 
+**Ω** 是电阻的单位，更大的单位包括 KΩ、MΩ 等。它们的关系如下：1 MΩ=1000 KΩ，1 KΩ = 1000 Ω。通常，电阻的阻值会标注在其上。
 
-When using a resistor, we need to know its resistance first. Here are two methods: you can observe the bands on the resistor, or use a multimeter to measure the resistance. You are recommended to use the first method as it is more convenient and faster. 
+使用电阻时，我们需要先知道它的阻值。这里有两种方法：你可以观察电阻上的色环，或使用万用表测量阻值。建议使用第一种方法，因为它更方便快捷。
 
 |img_res_card|
 
-As shown in the card, each color stands for a number. 
+如卡片所示，每种颜色代表一个数字。
 
 .. list-table::
 
-   * - Black
-     - Brown
-     - Red
-     - Orange
-     - Yellow
-     - Green
-     - Blue
-     - Violet
-     - Grey
-     - White
-     - Gold
-     - Silver
+   * - 黑
+     - 棕
+     - 红
+     - 橙
+     - 黄
+     - 绿
+     - 蓝
+     - 紫
+     - 灰
+     - 白
+     - 金
+     - 银
    * - 0
      - 1
      - 2
@@ -62,48 +60,43 @@ As shown in the card, each color stands for a number.
      - 0.1
      - 0.01
 
-The 4- and 5-band resistors are frequently used, on which there are 4 and 5 chromatic bands. 
+4 环和 5 环电阻较为常用，它们上面分别有 4 条和 5 条色环。
 
-Normally, when you get a resistor, you may find it hard to decide which end to start for reading the color. 
-The tip is that the gap between the 4th and 5th band will be comparatively larger.
+通常，当你拿到一个电阻时，可能很难确定从哪一端开始读取色环。一个小技巧是：第 4 条与第 5 条色环之间的间隙会相对较大。
 
-Therefore, you can observe the gap between the two chromatic bands at one end of the resistor; 
-if it's larger than any other band gaps, then you can read from the opposite side. 
+因此，你可以观察电阻一端两条色环之间的间隙；如果它比其他任何色环间隙都大，那么你就可以从相反的一侧开始读取。
 
-Let's see how to read the resistance value of a 5-band resistor as shown below.
+让我们看看如何读取如下图所示 5 环电阻的阻值。
 
 |img_220ohm|
 
-So for this resistor, the resistance should be read from left to right. 
-The value should be in this format: 1st Band 2nd Band 3rd Band x 10^Multiplier (Ω) and the permissible error is ±Tolerance%. 
-So the resistance value of this resistor is 2(red) 2(red) 0(black) x 10^0(black) Ω = 220 Ω, 
-and the permissible error is ± 1% (brown). 
+因此，对于这个电阻，应从左到右读取。阻值应按以下格式表示：第 1 环 第 2 环 第 3 环 x 10^倍率（Ω），允许误差为 ±容差%。所以这个电阻的阻值为 2(红) 2(红) 0(黑) x 10^0(黑) Ω = 220 Ω，允许误差为 ± 1%（棕）。
 
-.. list-table:: Common resistor color band
+.. list-table:: 常用电阻色环
     :header-rows: 1
 
     * - :ref:`cpn_resistor` 
-      - Color Band  
+      - 色环
     * - 10Ω   
-      - brown black black silver brown
+      - 棕 黑 黑 银 棕
     * - 100Ω   
-      - brown black black black brown
+      - 棕 黑 黑 黑 棕
     * - 220Ω 
-      - red red black black brown
+      - 红 红 黑 黑 棕
     * - 330Ω 
-      - orange orange black black brown
-    * - 1kΩ 
-      - brown black black brown brown
-    * - 2kΩ 
-      - red black black brown brown
-    * - 5.1kΩ 
-      - green brown black brown brown
-    * - 10kΩ 
-      - brown black black red brown 
-    * - 100kΩ 
-      - brown black black orange brown 
-    * - 1MΩ 
-      - brown black black green brown 
+      - 橙 橙 黑 黑 棕
+    * - 1kΩ
+      - 棕 黑 黑 棕 棕
+    * - 2kΩ
+      - 红 黑 黑 棕 棕
+    * - 5.1kΩ
+      - 绿 棕 黑 棕 棕
+    * - 10kΩ
+      - 棕 黑 黑 红 棕
+    * - 100kΩ
+      - 棕 黑 黑 橙 棕
+    * - 1MΩ
+      - 棕 黑 黑 绿 棕
 
-You can learn more about resistor from Wiki: `Resistor - Wikipedia <https://en.wikipedia.org/wiki/Resistor>`_.
+你可以从 Wiki 了解更多关于电阻的知识：`电阻 - 维基百科 <https://en.wikipedia.org/wiki/Resistor>`_。
 

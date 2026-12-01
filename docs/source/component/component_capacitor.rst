@@ -1,46 +1,45 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_capacitor:
 
 
-Capacitor
+电容
 =============
 
 |img_capacitor|
 
-Capacitance refers to the ability of a system to store electric charge under a given potential difference. It is denoted by C, and its unit in the International System of Units (SI) is the farad (F).
+电容是指系统在给定电位差下储存电荷的能力，用 C 表示，其国际单位制（SI）单位是法拉（F）。
 
-In general, electric charges move under the influence of an electric field. When a dielectric medium is placed between conductors, it impedes the movement of charges, causing them to accumulate on the conductor surfaces. This accumulation of electric charge is quantified as capacitance.
+一般来说，电荷在电场作用下移动。当在导体之间放入电介质时，会阻碍电荷的移动，使电荷积累在导体表面。这种电荷的积累量即用电容来量化。
 
-Capacitors, one of the most widely used electronic components, have diverse applications in electronic equipment. They are commonly employed in DC isolation, coupling, bypassing, filtering, tuning circuits, energy conversion, and control circuits. Capacitors can be categorized into various types, including electrolytic capacitors and solid capacitors.
+电容是最常用的电子元件之一，在电子设备中有着多样的应用，常见于直流隔离、耦合、旁路、滤波、调谐电路、能量转换和控制电路等场合。电容可分为多种类型，包括电解电容和固态电容。
 
-Based on material characteristics, capacitors can be further classified into:
-- Aluminum electrolytic capacitors
-- Film capacitors
-- Tantalum capacitors
-- Ceramic capacitors
-- Super capacitors
+按材料特性，电容还可进一步分为：
+- 铝电解电容
+- 薄膜电容
+- 钽电容
+- 陶瓷电容
+- 超级电容
 
-In this kit, ceramic capacitors and electrolytic capacitors are used. 
+本套件中使用了陶瓷电容和电解电容。
 
-* `Ceramic Capacitor - Wikipedia <https://en.wikipedia.org/wiki/Ceramic_capacitor>`_
+* `陶瓷电容 - 维基百科 <https://en.wikipedia.org/wiki/Ceramic_capacitor>`_
 
-* `Electrolytic Capacitor - Wikipedia <https://en.wikipedia.org/wiki/Electrolytic_capacitor>`_
+* `电解电容 - 维基百科 <https://en.wikipedia.org/wiki/Electrolytic_capacitor>`_
 
-There are 103 or 104 label on the ceramic capacitors, which represent the capacitance value, 103=10x10^3pF, 104=10x10^4pF
+陶瓷电容上标有 103 或 104，代表电容值，103=10x10^3pF，104=10x10^4pF
 
-**Unit Conversion**
-    1F=10^3mF=10^6uF=10^9nF=10^12pF
+**单位换算** 1F=10^3mF=10^6uF=10^9nF=10^12pF
 

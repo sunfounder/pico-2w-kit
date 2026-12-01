@@ -1,64 +1,64 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_led:
 
 
 
-2.1 - Hello, LED! 
+2.1 - 你好，LED！
 =======================================
 
-Welcome to your first hardware project with the Raspberry Pi Pico 2 W! In this lesson, we'll learn how to make an LED blink using MicroPython. This simple project is a great way to get started with physical computing and understand how to control hardware with code.
+欢迎来到你的第一个 Raspberry Pi Pico 2 W 硬件项目！本课中，我们将学习如何使用 MicroPython 让 LED 闪烁。这个简单的项目是入门物理计算、理解如何用代码控制硬件的绝佳起点。
 
 
 * :ref:`cpn_led`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -67,7 +67,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -78,24 +78,24 @@ You can also buy them separately from the links below.
         - 1
         - |link_led_buy|
 
-**Schematic**
+**原理图**
 
 |sch_led|
 
-By setting the GPIO pin high or low, you're controlling the voltage output of that pin. When the pin is high, current flows through the LED (limited by the resistor), causing it to light up. When the pin is low, no current flows, and the LED turns off.
+通过把 GPIO 引脚置为高电平或低电平，你就在控制该引脚的电压输出。引脚为高电平时，电流（经电阻限制后）流过 LED，使其点亮；引脚为低电平时，没有电流流过，LED 熄灭。
 
-**Wiring**
+**接线**
 
 |wiring_led|
 
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * You can open the file ``2.1_hello_led.ino`` under the path of ``pico-2w-kit-main/arduino/2.1_hello_led``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/2.1_hello_led`` 下的文件 ``2.1_hello_led.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 
@@ -114,21 +114,21 @@ By setting the GPIO pin high or low, you're controlling the voltage output of th
       delay(1000);                 // Wait for 1 second
     }
 
-After uploading the code, you should see the LED turn on for 1 second and turn off for 1 second.
+上传代码后，应能看到 LED 亮 1 秒、灭 1 秒。
 
-**Understanding the Code**
+**代码解析**
 
-#. Variable Declaration:
+#. 变量声明：
 
-   Declare a constant integer ``ledPin`` and assign it the value 15, which corresponds to GPIO pin 15 where the LED is connected.
+   声明一个整型常量 ``ledPin``，并将其赋值为 15，对应 LED 所连接的 GPIO 15 引脚。
 
    .. code-block:: Arduino
 
         const int ledPin = 15;
 
-#. Setup Function:
+#. Setup 函数：
 
-   The ``setup()`` function runs once when the board is powered on or reset. Here, we initialize ``ledPin`` as an output pin using ``pinMode()``.
+   ``setup()`` 函数在上电或复位时只运行一次。这里我们用 ``pinMode()`` 将 ``ledPin`` 初始化为输出引脚。
 
    .. code-block:: Arduino
 
@@ -136,11 +136,11 @@ After uploading the code, you should see the LED turn on for 1 second and turn o
           pinMode(ledPin, OUTPUT);
         }
 
-#. Loop Function:
+#. Loop 函数：
 
-   * The ``loop()`` function runs repeatedly after ``setup()``.
-   * Use ``digitalWrite()`` to set the voltage of ``ledPin``. Setting it to ``HIGH`` provides 3.3V, turning the LED on. Setting it to ``LOW`` drops the voltage to 0V, turning the LED off. 
-   * The ``delay(1000)`` function creates a 1-second pause between the on and off states.
+   * ``loop()`` 函数在 ``setup()`` 之后反复运行。
+   * 用 ``digitalWrite()`` 设置 ``ledPin`` 的电压。设为 ``HIGH`` 时输出 3.3V，LED 点亮；设为 ``LOW`` 时电压降为 0V，LED 熄灭。
+   * ``delay(1000)`` 函数在亮与灭两种状态之间产生 1 秒的暂停。
 
    .. code-block:: Arduino
 
@@ -151,12 +151,12 @@ After uploading the code, you should see the LED turn on for 1 second and turn o
           delay(1000);
         }
 
-**Additional Tips**
+**补充提示**
 
-* **Understanding the Resistor**: The 220Ω resistor limits the current flowing through the LED, preventing it from burning out.
-* **Polarity Matters**: Ensure the LED is connected correctly. The longer leg is the positive anode and should be connected to the resistor leading to the GPIO pin.
-* **Experiment**: Try changing the ``delay(1000)`` values to make the LED blink faster or slower.
+* **理解电阻的作用**：220Ω 电阻限制流过 LED 的电流，防止 LED 烧毁。
+* **注意极性**：确保 LED 连接正确。较长的一脚是正极（阳极），应连接到通往 GPIO 引脚的电阻上。
+* **试一试**：试着更改 ``delay(1000)`` 的数值，让 LED 闪得更快或更慢。
 
-**Conclusion**
+**小结**
 
-Congratulations! You've built your first hardware project with the Raspberry Pi Pico 2 W. This simple LED blinking project is a fundamental step into the world of physical computing. From here, you can explore more complex projects by adding buttons, sensors, and other components.
+恭喜！你已经完成了第一个 Raspberry Pi Pico 2 W 硬件项目。这个简单的 LED 闪烁项目是进入物理计算世界的基础一步。接下来，你可以通过添加按键、传感器和其他器件来探索更复杂的项目。

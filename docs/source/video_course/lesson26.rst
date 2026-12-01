@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 26:  Drawing a Circle on the OLED 1306 Display
+第 26 课：在 OLED 1306 显示屏上绘制圆形
 =============================================================================
 
-This tutorial covers drawing shapes on an OLED display using the Raspberry Pi Pico W:
+本教程介绍使用 Raspberry Pi Pico W 在 OLED 显示屏上绘制图形：
 
-* **Introduction**: Focuses on drawing a circle on an OLED display using the Raspberry Pi Pico W.
-* **Recap and Setup**: Reviews using the OLED display and setting up the SSD1306 library.
-* **Drawing a Circle**: Explains using trigonometric functions to calculate x and y positions, and provides a code example to draw a circle.
-* **Enhancing the Circle Drawing**: Demonstrates drawing a filled circle and an arc by adjusting radii and angles.
-* **Practical Demonstration**: Shows the circle and filled circle on the OLED, optimizing drawing speed.
-* **Homework Assignment**: Task to create a "floating potato chip" shape on the OLED display.
-
-
+* **简介**：重点介绍使用 Raspberry Pi Pico W 在 OLED 显示屏上绘制圆形。
+* **回顾与设置**：回顾 OLED 显示屏的使用，并设置 SSD1306 库。
+* **绘制圆形**：讲解使用三角函数计算 x 和 y 坐标，并提供绘制圆形的代码示例。
+* **改进圆形绘制**：演示通过调整半径和角度绘制实心圆和圆弧。
+* **实际演示**：在 OLED 上显示圆形和实心圆，并优化绘制速度。
+* **课后作业**：在 OLED 显示屏上绘制一个“漂浮的薯片”形状。
 
 
-**Video**
+
+
+**视频**
 
 .. raw:: html
 

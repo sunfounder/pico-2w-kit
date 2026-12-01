@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_servo:
 
-3.7 Swinging Servo
+3.7 摆动的舵机
 ===================
 
-In this lesson, we'll learn how to control a **servo motor** using the Raspberry Pi Pico 2 W. A servo motor is a device that can rotate to a specific angle between 0° and 180°. It's widely used in remote control toys, robots, and other applications that require precise position control.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 控制 **舵机**。舵机是一种可以旋转到 0° 到 180° 之间特定角度的器件。它广泛用于遥控玩具、机器人以及其他需要精确位置控制的应用中。
 
-Let's get started and make the servo swing back and forth!
+让我们开始，让舵机来回摆动吧！
 
 * :ref:`cpn_servo`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,7 +65,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_servo`
@@ -73,24 +73,24 @@ You can also buy them separately from the links below.
         - |link_servo_buy|
 
 
-**Schematic**
+**原理图**
 
 |sch_servo|
 
-**Wiring**
+**接线**
 
 |wiring_servo|
 
-* Orange wire is signal and connected to GP15.
-* Red wire is VCC and connected to VBUS(5V).
-* Brown wire is GND and connected to GND.
+* 橙色线为信号线，连接到 GP15。
+* 红色线为 VCC，连接到 VBUS（5V）。
+* 棕色线为 GND，连接到 GND。
 
-Servos can draw significant current, especially under load. Since we're using a small servo and not putting it under heavy load, powering it from the Pico's VBUS pin is acceptable for this simple experiment. For larger servos or multiple servos, use an external power supply.
+舵机可能消耗较大电流，尤其是在带负载时。由于我们使用的是小型舵机且负载不重，在这个简单实验中用 Pico 的 VBUS 引脚供电是可以接受的。对于较大的舵机或多个舵机，请使用外部电源。
 
-**Setting Up the Servo Arm**
+**安装舵机臂**
 
-* Attach the servo arm (also called a horn) to the servo's output shaft.
-* Secure it with the small screw provided with the servo if necessary.
+* 将舵机臂（也称舵盘）安装到舵机的输出轴上。
+* 如有需要，用舵机附带的小螺丝固定。
 
 
 .. 1. Press the Servo Arm into the Servo output shaft. If necessary, fix it with screws.
@@ -99,14 +99,14 @@ Servos can draw significant current, especially under load. Since we're using a 
 .. #. Connect the yellow lead of the servo to the GP15 pin with a jumper wire.
 .. #. Connect the brawn lead of the servo to the negative power bus with a jumper wire.
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program to make the servo sweep back and forth between 0° and 180°.
+我们将编写一个 MicroPython 程序，让舵机在 0° 到 180° 之间来回摆动。
 
 .. note::
 
-    * Open the ``3.7_swinging_servo.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``3.7_swinging_servo.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
     
 
 .. code-block:: python
@@ -135,31 +135,30 @@ We'll write a MicroPython program to make the servo sweep back and forth between
             servo.duty_u16(angle_to_duty(angle))
             utime.sleep_ms(20)
 
-When the code is running, the servo should smoothly sweep back and forth between 0° and 180°.
+代码运行后，舵机应在 0° 到 180° 之间平滑地来回摆动。
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to hardware-related functions.
-   * ``utime``: Contains time-related functions for delays.
+   * ``machine``：提供对硬件相关功能的访问。
+   * ``utime``：包含用于延时的与时间相关的函数。
 
-#. Initialize PWM:
+#. 初始化 PWM：
 
-   We set up PWM on GP15.
-   The frequency is set to 50Hz, which is standard for servos.
+   我们在 GP15 上设置 PWM，频率设为 50Hz，这是舵机的标准频率。
 
    .. code-block:: python
 
       servo = machine.PWM(machine.Pin(15))
       servo.freq(50)
 
-#. Define the ``angle_to_duty`` Function:
+#. 定义 ``angle_to_duty`` 函数：
 
-   * This function maps an angle (0° to 180°) to the corresponding duty cycle value for the servo.
-   * The ``min_duty`` and ``max_duty`` correspond to the minimum and maximum pulse widths for the servo control signal.
-   * The calculation scales the angle to the appropriate duty cycle.
+   * 该函数将角度（0° 到 180°）映射为舵机对应的占空比值。
+   * ``min_duty`` 和 ``max_duty`` 分别对应舵机控制信号的最小和最大脉宽。
+   * 该计算将角度按比例换算为合适的占空比。
 
    .. code-block:: python
 
@@ -169,11 +168,11 @@ When the code is running, the servo should smoothly sweep back and forth between
           duty = int(min_duty + (angle / 180) * (max_duty - min_duty))
           return duty
     
-#. Main Loop to Move the Servo:
+#. 驱动舵机的主循环：
 
-   * The servo moves from 0° to 180°, increasing the angle by 1° each time.
-   * Then it moves back from 180° to 0°.
-   * ``utime.sleep_ms(20)`` adds a small delay to smooth the movement.
+   * 舵机从 0° 转到 180°，每次将角度增加 1°。
+   * 然后从 180° 转回 0°。
+   * ``utime.sleep_ms(20)`` 加入一小段延时，使运动更平滑。
 
    .. code-block:: python
 
@@ -185,48 +184,45 @@ When the code is running, the servo should smoothly sweep back and forth between
               servo.duty_u16(angle_to_duty(angle))
               utime.sleep_ms(20)
 
-**More about the Code**
+**代码详解**
 
-Servos are controlled by sending a PWM signal with a specific pulse width.
-A 50Hz PWM signal (period of 20ms) is standard for servos.
-The pulse width within each period determines the servo's angle:
+舵机通过发送特定脉宽的 PWM 信号来控制。50Hz 的 PWM 信号（周期 20ms）是舵机的标准。每个周期内的脉宽决定舵机的角度：
 
-* 0.5ms pulse width corresponds to 0°.
-* 1.5ms pulse width corresponds to 90°.
-* 2.5ms pulse width corresponds to 180°.
+* 0.5ms 脉宽对应 0°。
+* 1.5ms 脉宽对应 90°。
+* 2.5ms 脉宽对应 180°。
 
-By adjusting the duty cycle of the PWM signal, we change the pulse width.
+通过调节 PWM 信号的占空比，就能改变脉宽。
 
-The ``duty_u16()`` function accepts values from 0 to 65535.
-To calculate the duty cycle corresponding to a pulse width:
+``duty_u16()`` 函数接受 0 到 65535 的取值。要计算某个脉宽对应的占空比：
 
 .. code-block::
 
   Duty cycle = (Pulse Width / Period) * 65535
 
-For example, for a 0.5ms pulse width:
+例如，对于 0.5ms 的脉宽：
 
 .. code-block::
 
   Duty cycle = (0.5ms / 20ms) * 65535 ≈ 1638
 
-**Experimenting Further**
+**拓展实验**
 
-* **Change the Speed**: Adjust the ``utime.sleep_ms(20)`` delay to make the servo move faster or slower.
-* **Set Specific Angles**: Modify the code to move the servo to specific angles.
+* **改变速度**：调整 ``utime.sleep_ms(20)`` 延时，让舵机转得更快或更慢。
+* **指定角度**：修改代码，让舵机转到指定角度。
 
   .. code-block:: python
 
     servo.duty_u16(angle_to_duty(90))  # Move to 90°
 
-* **Control with Input**: Connect a potentiometer or buttons to control the servo's angle interactively.
+* **用输入控制**：连接电位器或按键，交互式地控制舵机角度。
 
-**Important Notes**
+**注意事项**
 
-* **Power Supply**: Ensure the servo is powered adequately. If you notice jitter or erratic movement, consider using an external 5V power supply for the servo.
-* **Avoid Overloading**: Do not force the servo beyond its physical limits (usually 0° to 180°) to prevent damage.
+* **电源**：确保舵机供电充足。如果发现抖动或运动异常，可考虑为舵机使用外部 5V 电源。
+* **避免超负荷**：不要让舵机超出其物理限位（通常为 0° 到 180°），以免损坏。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control a servo motor using the Raspberry Pi Pico 2 W. You now understand how to generate PWM signals to set the servo's angle and make it move smoothly. This skill is fundamental for robotics and automation projects where precise movement is required.
+本课中，你学会了用 Raspberry Pi Pico 2 W 控制舵机。现在你已了解如何生成 PWM 信号来设定舵机角度并让它平滑运动。这项技能是机器人技术和自动化项目中需要精确运动的基础。
 

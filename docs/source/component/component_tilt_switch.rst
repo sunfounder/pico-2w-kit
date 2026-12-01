@@ -1,44 +1,43 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_tilt:
 
-Tilt Switch
+倾斜开关
 =============================
 
 |img_tilt| 
 
-The tilt switch used here is a ball-type switch containing a metal ball inside. It is designed to detect small angular inclinations.
+这里使用的倾斜开关是滚珠式开关，内部装有一颗金属球，用于检测微小的角度倾斜。
 
-**Working Principle**
+**工作原理**
 
-The operation of the tilt switch is straightforward:
-- When the switch is tilted at a certain angle, the metal ball inside rolls and makes contact with two terminals, completing the circuit and triggering the connected system.
-- When the switch is not tilted, the ball remains away from the contacts, breaking the circuit and leaving it inactive.
+倾斜开关的工作方式很简单：
+- 当开关倾斜到一定角度时，内部的金属球滚动并与两个端子接触，接通电路，触发相连的系统。
+- 当开关未倾斜时，金属球远离触点，电路断开，开关保持不动作。
 
-This simple yet effective mechanism makes the tilt switch ideal for detecting changes in orientation or inclination.
-|img_tilt_symbol|
+这种简单而有效的机制使倾斜开关非常适合检测方向或倾角的变化。 |img_tilt_symbol|
 
-* `SW520D Tilt Switch Datasheet <https://www.tme.com/Document/f1e6cedd8cb7feeb250b353b6213ec6c/SW-520D.pdf>`_
+* `SW520D 倾斜开关数据手册 <https://www.tme.com/Document/f1e6cedd8cb7feeb250b353b6213ec6c/SW-520D.pdf>`_
 
 .. * :ref:`Reading Button Value`
 
 
-**Example**
+**示例**
 
-* :ref:`py_tilt` (For MicroPython User)
-* :ref:`py_10_second` (For MicroPython User)
-* :ref:`ar_tilt` (For Arduino User)
+* :ref:`py_tilt` （适用于 MicroPython 用户）
+* :ref:`py_10_second` （适用于 MicroPython 用户）
+* :ref:`ar_tilt` （适用于 Arduino 用户）
 
 .. * :ref:`per_flowing_leds` (For Piper Make User)

@@ -1,86 +1,86 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_pot:
 
-2.11 Turn the Knob
+2.11 转动旋钮
 ==========================
 
-In this lesson, we'll explore how to read analog input using the Raspberry Pi Pico 2 W's built-in Analog-to-Digital Converter (ADC) and use that input to control the brightness of an LED. Specifically, we'll use a potentiometer—a variable resistor—as an analog input device. By turning the knob of the potentiometer, we'll adjust the voltage level read by the Pico, which we'll then use to control the LED's brightness via Pulse Width Modulation (PWM).
+本课中，我们将探索如何使用 Raspberry Pi Pico 2 W 内置的模数转换器（ADC）读取模拟输入，并用该输入控制 LED 的亮度。具体来说，我们使用电位器（一种可变电阻）作为模拟输入器件。转动电位器的旋钮，即可改变 Pico 读取到的电压电平，再通过脉宽调制（PWM）控制 LED 的亮度。
 
 
-**Understanding Analog Input**
+**认识模拟输入**
 
-So far, we've worked with digital inputs and outputs, which are either ON (high voltage) or OFF (low voltage). However, many real-world signals are analog, meaning they can vary continuously over a range of values. Examples include light intensity, temperature, and sound levels.
+到目前为止，我们使用的都是数字输入和输出，它们只有开（高电压）和关（低电压）两种状态。然而现实中的许多信号是模拟信号，即可以在一定范围内连续变化，例如光照强度、温度以及声音大小。
 
-The Raspberry Pi Pico 2 W has a built-in ADC that allows it to read analog voltages and convert them into digital values that can be processed in code.
+Raspberry Pi Pico 2 W 内置 ADC，可以读取模拟电压，并将其转换为可在代码中处理的数字值。
 
-The ADC converts the analog voltage from the potentiometer into a digital value using the formula:
+ADC 使用以下公式将电位器的模拟电压转换为数字值：
 
 .. code-block::
 
   Digital Value = (Analog Voltage/3.3V) * 1023
 
 
-**Pico's ADC Pins**
+**Pico 的 ADC 引脚**
 
 |pin_adc|
 
-The Pico has three GPIO pins that can be used for analog input:
+Pico 有三个可用于模拟输入的 GPIO 引脚：
 
-* **GP26** (ADC0)
-* **GP27** (ADC1)
-* **GP28** (ADC2)
+* **GP26** （ADC0）
+* **GP27** （ADC1）
+* **GP28** （ADC2）
 
-In addition, there's a fourth ADC channel connected internally to a temperature sensor (ADC4), which we'll explore in later lessons.
+此外还有第四个 ADC 通道，内部连接到温度传感器（ADC4），我们将在后续课程中探索。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -89,7 +89,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -104,23 +104,23 @@ You can also buy them separately from the links below.
         - 1
         - |link_potentiometer_buy|
 
-**Schematic**
+**原理图**
 
 |sch_pot|
 
 
-**Wiring**
+**接线**
 
 |wiring_pot|
 
-**Code**
+**代码**
 
 
 .. note::
 
-    * You can open the file ``2.11_turn_the_knob.ino`` under the path of ``pico-2w-kit-main/arduino/2.11_turn_the_knob``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 你可以在 ``pico-2w-kit-main/arduino/2.11_turn_the_knob`` 路径下打开文件 ``2.11_turn_the_knob.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 
@@ -152,73 +152,73 @@ You can also buy them separately from the links below.
      delay(10);
    }
 
-When the code is running and the Serial Monitor is open:
+运行代码并打开串口监视器后：
 
-* As you turn the potentiometer knob, the brightness of the LED should change smoothly from dim to bright.
-* You should see the analog values printed, ranging from approximately 0 to 1023 as you adjust the potentiometer.
+* 转动电位器旋钮时，LED 的亮度应从暗到亮平滑变化。
+* 应能看到打印的模拟值，调节电位器时数值大约在 0 到 1023 之间变化。
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining the Pins:
+#. 定义引脚：
 
-   Assigns the GPIO pins used for the potentiometer and the LED.
+   指定电位器和 LED 所使用的 GPIO 引脚。
 
    .. code-block:: Arduino
 
         const int potPin = 28;   // Potentiometer connected to GP28 (ADC2)
         const int ledPin = 15;   // LED connected to GP15 (PWM capable)
 
-#. Initializing Serial Communication:
+#. 初始化串口通信：
 
-   Starts serial communication, allowing you to print messages to the Serial Monitor.
+   启动串口通信，从而可以将信息打印到串口监视器。
 
    .. code-block:: Arduino
 
         Serial.begin(115200);
 
-#. Reading the Analog Value:
+#. 读取模拟值：
 
-   Reads the analog voltage on potPin (GP28) and returns a value between 0 and 1023.
+   读取 potPin（GP28）上的模拟电压，返回 0 到 1023 之间的数值。
 
    .. code-block:: Arduino
 
         int sensorValue = analogRead(potPin);
 
-#. Printing the Sensor Value:
+#. 打印传感器数值：
 
-   Prints the current sensor value to the Serial Monitor for debugging purposes.
+   将当前传感器数值打印到串口监视器，用于调试。
 
    .. code-block:: Arduino
 
         Serial.println(sensorValue);
 
-#. Mapping the Sensor Value:
+#. 映射传感器数值：
 
-   Converts the sensor value (0-1023) to a brightness value suitable for PWM output (0-255).
+   将传感器数值（0-1023）转换为适合 PWM 输出的亮度值（0-255）。
 
    .. code-block:: Arduino
 
         int brightness = map(sensorValue, 0, 1023, 0, 255);
 
-#. Setting the LED Brightness:
+#. 设置 LED 亮度：
 
-   Adjusts the brightness of the LED by setting the PWM duty cycle on ledPin (GP15).
+   通过设置 ledPin（GP15）上的 PWM 占空比来调节 LED 的亮度。
 
    .. code-block:: Arduino
 
         analogWrite(ledPin, brightness);
 
-#. Adding a Small Delay:
+#. 添加短暂延时：
 
-   A short delay to stabilize the readings and prevent the loop from running too fast.
+   短暂延时可以稳定读数，并避免循环运行过快。
 
    .. code-block:: Arduino
 
         delay(10);
 
-**Further Exploration**
+**进一步探索**
 
-* **Display Voltage**: Modify the code to calculate and display the actual voltage read from the potentiometer.
+* **显示电压**：修改代码，计算并显示从电位器读取到的实际电压。
 
   .. code-block:: Arduino
 
@@ -255,29 +255,29 @@ When the code is running and the Serial Monitor is open:
           delay(10);
         }
 
-* **Control Multiple LEDs**: Use multiple potentiometers to control different LEDs or colors in an RGB LED.
-* **Use with Other Sensors**: Replace the potentiometer with another analog sensor, such as a light-dependent resistor (LDR), to control the LED based on ambient light.
+* **控制多个 LED**：使用多个电位器分别控制不同的 LED，或控制 RGB LED 中的不同颜色。
+* **配合其他传感器**：用其他模拟传感器（例如光敏电阻 LDR）替换电位器，根据环境光控制 LED。
 
 
-**Explanation of Concepts**
+**概念解析**
 
-* Analog-to-Digital Conversion (ADC):
+* 模数转换（ADC）：
 
-  * The ADC on the Pico converts the analog voltage from the potentiometer into a digital value.
-  * The voltage range from 0V to 3.3V is converted into a numerical value between 0 and 1023.
+  * Pico 上的 ADC 将电位器的模拟电压转换为数字值。
+  * 0V 到 3.3V 的电压范围被转换为 0 到 1023 之间的数值。
 
-* Pulse Width Modulation (PWM):
+* 脉宽调制（PWM）：
 
-  * PWM is a technique used to simulate an analog voltage by rapidly switching a digital pin between HIGH and LOW states.
-  * By adjusting the proportion of time the signal is HIGH (duty cycle), we can control devices like LEDs and motors.
+  * PWM 是一种通过让数字引脚在高电平（HIGH）和低电平（LOW）之间快速切换来模拟模拟电压的技术。
+  * 通过调节信号处于高电平的时间比例（占空比），可以控制 LED、电机等设备。
 
-* Mapping Values:
+* 数值映射：
 
-  * The ``map()`` function scales one range of values to another.
-  * In this case, we map the potentiometer's 0-1023 range to the PWM's 0-255 range.
+  * ``map()`` 函数将一个数值范围缩放到另一个范围。
+  * 在本例中，我们将电位器的 0-1023 范围映射到 PWM 的 0-255 范围。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to read analog input from a potentiometer using the Raspberry Pi Pico's ADC and use that input to control the brightness of an LED via PWM. This fundamental skill allows you to interface with a variety of analog sensors and control outputs in a proportional manner.
+本课中，你学习了如何使用 Raspberry Pi Pico 的 ADC 读取电位器的模拟输入，并通过 PWM 用该输入控制 LED 的亮度。这项基础技能让你能够连接各种模拟传感器，并以成比例的方式控制输出。
 
 

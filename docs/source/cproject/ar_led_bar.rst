@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_led_bar:
 
-2.2 - Display the Level
+2.2 - 显示电平
 =============================
 
-In this lesson, we'll learn how to control an LED Bar Graph using the Raspberry Pi Pico 2 W. An LED Bar Graph consists of 10 LEDs arranged in a line, typically used to display levels such as volume, signal strength, or other measurements. We'll light up the LEDs sequentially to create a level display effect.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 控制 LED 光柱。LED 光柱由 10 个排成一列的 LED 组成，通常用于显示音量、信号强度或其他测量值的等级。我们将让 LED 依次点亮，形成电平显示效果。
 
 |img_led_bar_pin|
 
 * :ref:`cpn_led_bar`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -77,24 +77,24 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Schematic**
+**原理图**
 
 |sch_ledbar|
 
-The LED Bar Graph contains 10 LEDs, each of which is individually controllable. Here, the anode of each of the 10 LEDs is connected to GP6~GP15, and the cathode is connected to a 220ohm resistor, and then to GND.
+LED 光柱包含 10 个 LED，每个都可以单独控制。这里 10 个 LED 的正极（阳极）分别连接到 GP6~GP15，负极（阴极）连接到 220Ω 电阻，再接到 GND。
 
 
-**Wiring**
+**接线**
 
 |wiring_ledbar|
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * You can open the file ``2.2_display_the_level.ino`` under the path of ``pico-2w-kit-main/arduino/2.2_display_the_level``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/2.2_display_the_level`` 下的文件 ``2.2_display_the_level.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 
@@ -120,21 +120,21 @@ The LED Bar Graph contains 10 LEDs, each of which is individually controllable. 
       }
     }    
 
-After uploading the code, the LEDs on the bar graph should light up one after another, creating a level display effect. Each LED turns on for half a second and then turns off before the next one lights up.
+上传代码后，光柱上的 LED 应依次点亮，形成电平显示效果。每个 LED 点亮半秒后熄灭，然后下一个才点亮。
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining the LED Pins:
+#. 定义 LED 引脚：
 
-   Create an array ``ledPins`` that holds the GPIO pin numbers connected to each LED on the bar graph.
+   创建一个数组 ``ledPins``，保存光柱上每个 LED 所连接的 GPIO 引脚编号。
 
    .. code-block:: Arduino
 
       const int ledPins[] = {6, 7, 8, 9, 10, 11, 12, 13, 14, 15};
 
-#. Initializing the Pins:
+#. 初始化引脚：
 
-   In the ``setup()`` function, we set each pin in the ``ledPins`` array as an output.
+   在 ``setup()`` 函数中，我们把 ``ledPins`` 数组中的每个引脚都设为输出。
 
    .. code-block:: Arduino
 
@@ -144,9 +144,9 @@ After uploading the code, the LEDs on the bar graph should light up one after an
         }
       }
 
-#. Controlling the LEDs:
+#. 控制 LED：
 
-   In the ``loop()`` function, we use a ``for`` loop to iterate through each LED. We turn it on, wait for 500 milliseconds, turn it off, and then wait another 500 milliseconds before moving to the next LED.
+   在 ``loop()`` 函数中，我们用 ``for`` 循环遍历每个 LED：先点亮，等待 500 毫秒，再熄灭，然后等待 500 毫秒，再处理下一个 LED。
 
    .. code-block:: Arduino
 
@@ -159,11 +159,11 @@ After uploading the code, the LEDs on the bar graph should light up one after an
         }
       }
 
-**Experimenting Further**
+**拓展实验**
 
-* **Reverse the Order**: Modify the code to light up the LEDs in reverse order.
+* **颠倒顺序**：修改代码，让 LED 按相反的顺序点亮。
 
-* **Create a Bounce Effect**: After reaching the last LED, make the sequence reverse back to the first LED.
+* **制作往复效果**：到达最后一个 LED 后，让序列反向回到第一个 LED。
 
   .. code-block:: Arduino
     
@@ -182,8 +182,8 @@ After uploading the code, the LEDs on the bar graph should light up one after an
         }
       }
 
-* **Adjust the Speed**: Change the delay times to make the LEDs light up faster or slower.
+* **调节速度**：更改延时时间，让 LED 点亮得更快或更慢。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control multiple LEDs using the Raspberry Pi Pico and how to create visual effects using simple programming constructs like loops and delays. This foundational knowledge is essential for more advanced projects involving LED displays and indicators.
+本课中，你学会了如何使用 Raspberry Pi Pico 控制多个 LED，以及如何用循环和延时等简单编程结构制作视觉效果。这些基础知识对于涉及 LED 显示与指示的更进阶项目是必需的。

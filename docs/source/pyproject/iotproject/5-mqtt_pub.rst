@@ -1,68 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_iot_mqtt_publish:
 
-8.5 Cloud Calling System with @MQTT
+8.5 基于 @MQTT 的云端呼叫系统
 ============================================
 
-Message Queuing Telemetry Transport (MQTT) is a simple messaging protocol.
-It is also the most common messaging protocol for the Internet of Things (IoT).
+消息队列遥测传输（MQTT）是一种简单的消息传递协议。它也是物联网（IoT）中最常用的消息传递协议。
 
-MQTT protocols define the way IoT devices transfer data.
-They are event-driven and interconnected using the Pub/Sub model.
-The sender (Publisher) and the receiver (Subscriber) communicate via Topics.
-A device publishes a message on a specific topic, and all devices subscribed to that topic receive the message.
+MQTT 协议定义了 IoT 设备传输数据的方式。它们是事件驱动的，并使用发布/订阅（Pub/Sub）模型相互连接。发送方（Publisher）与接收方（Subscriber）通过主题（Topics）通信。设备在特定主题上发布消息，所有订阅该主题的设备都会收到该消息。
 
-In this section, a service bell system will be made using Pico 2 W, HiveMQ (a free public MQTT broker service), and four buttons.
-The four buttons mean four tables in the restaurant, and you will be able to see which table's guests need service on HiveMQ when the customer presses the button.
+本节将使用 Pico 2 W、HiveMQ（一个免费的公共 MQTT broker 服务）和四个按键制作一个服务铃系统。四个按键代表餐厅的四张桌子，当顾客按下按键时，你可以在 HiveMQ 上看到哪张桌子的客人需要服务。
 
-**1. Required Components**
+**1. 所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -71,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -86,85 +81,85 @@ You can also buy them separately from the links below.
         - 1
         -  
     *   - 8
-        - Power Pack
+        - 电池盒
         - 1
         -  
 
-**2. Build the Circuit**
+**2. 搭建电路**
 
     .. warning:: 
         
-        Make sure your Li-po Charger Module is connected as shown in the diagram. Otherwise, a short circuit will likely damage your Power Pack and circuitry.
+        确保锂电池充电模块按图示连接正确。否则很可能发生短路，损坏电池盒和电路。
 
 .. image:: img/wiring/5.mqtt_pub.png
     :width: 800
 
-**3. Visit HiveMQ**
+**3. 访问 HiveMQ**
 
-HiveMQ is an MQTT broker and client-based messaging platform that enables fast, efficient and reliable data transfer to IoT devices.。
+HiveMQ 是一个基于 MQTT broker 和客户端的消息传递平台，可为 IoT 设备提供快速、高效且可靠的数据传输。
 
-1. Open |link_hivemq| in your browser.
+1. 在浏览器中打开 |link_hivemq|。
 
-2. Connects the client to the default public proxy.
+2. 将客户端连接到默认的公共代理。
 
    .. image:: img/mqtt-1.png
 
 
-3. Click on **Add New Topic Subscription**.
+3. 点击 **Add New Topic Subscription**。
 
    .. image:: img/mqtt-2.png
 
 
-4. Fill in the topics you want to follow and click **Subscribe**. The topics set here should be more personal to avoid getting messages from other users, and pay attention to case sensitive.
+4. 填写你想关注的主题并点击 **Subscribe**。这里设置的主题应尽量个人化，以避免收到其他用户的消息，并注意区分大小写。
 
    .. image:: img/mqtt-3.png
 
 
 
-**4. Install the MQTT Module**
+**4. 安装 MQTT 模块**
 
-Before we can start the project, we need to install the MQTT module for Pico 2 W.
+在开始项目之前，我们需要为 Pico 2 W 安装 MQTT 模块。
 
-1. Connect to the network by running ``do_connect()`` in the Shell, which we wrote earlier.
+1. 在 Shell 中运行我们之前编写的 ``do_connect()`` 以连接网络。
 
     .. note::
-        * Type the following commands into the Shell and press ``Enter`` to run them.
-        * If you don't have ``do_connect.py`` and ``secrets.py`` scripts in your Pico 2 W, please refer to :ref:`py_iot_access` to create them.
+        * 在 Shell 中输入以下命令并按 ``Enter`` 运行。
+        * 如果你的 Pico 2 W 中没有 ``do_connect.py`` 和 ``secrets.py`` 脚本，请参考 :ref:`py_iot_access` 进行创建。
 
     .. code-block:: python
 
         from do_connect import *
         do_connect()
 
-2. After a successful network connection, import the ``mip`` module in the shell and use ``mip`` to install the ``umqtt.simple`` module, which is a simplified MQTT client for MicroPython.
+2. 网络连接成功后，在 shell 中导入 ``mip`` 模块，并使用 ``mip`` 安装 ``umqtt.simple`` 模块，这是一个用于 MicroPython 的简化 MQTT 客户端。
 
     .. code-block:: python
 
         import mip
         mip.install('umqtt.simple')
 
-3. You will see that the ``umqtt`` module is installed under the ``/micropython/libs/`` path of Pico 2 W after completion.
+3. 完成后你会看到 ``umqtt`` 模块已安装到 Pico 2 W 的 ``/micropython/libs/`` 路径下。
 
     .. image:: img/5_calling_system1.png
 
-**5. Run the Script**
+**5. 运行脚本**
 
-#. Open the ``8.5_mqtt_publish.py`` file under the path of ``pico-2w-kit-main/micropython/iot``.
+#. 打开 ``pico-2w-kit-main/micropython/iot`` 路径下的 ``8.5_mqtt_publish.py`` 文件。
 
-#. Click the **Run current script** button or press F5 to run it.
+#. 点击 **Run current script** 按钮或按 F5 运行。
 
     .. image:: img/5_calling_system2.png
 
-#. Go back to |link_hivemq| again and when you press one of the buttons on the breadboard, you will be able to see the Messages prompt on HiveMQ.
+#. 再次回到 |link_hivemq|，当你按下面包板上的某个按键时，就能在 HiveMQ 上看到 Messages 提示。
 
     .. image:: img/mqtt-4.png
   
 
-#. If you want this script to be able to boot up, you can save it to the Raspberry Pi Pico 2 W as ``main.py``.
+#. 如果你希望此脚本能够开机自动运行，可以将其保存为 ``main.py`` 到 Raspberry Pi Pico 2 W 中。
 
-**How it works?**
+**工作原理**
 
-This project requires a network connection,  use the  :ref:`py_iot_access` method to connect to the network. 
+本项目需要网络连接，请使用 :ref:`py_iot_access` 中的方法连接到网络。
 
 .. code-block:: python
 
@@ -172,11 +167,11 @@ This project requires a network connection,  use the  :ref:`py_iot_access` metho
     from do_connect import *
     do_connect()
     
-from do_connect import * : This imports the `do_connect()` function, which contains the logic for connecting to Wi-Fi using the `network` module. Once the `do_connect()` function is called, it will connect to the Wi-Fi network specified in `secrets.py`. If the connection fails, it will raise an exception; if successful, the next step will proceed.
+from do_connect import \*：这条语句导入 `do_connect()` 函数，其中包含使用 `network` 模块连接 Wi-Fi 的逻辑。调用 `do_connect()` 函数后，它会连接到 `secrets.py` 中指定的 Wi-Fi 网络。如果连接失败，会抛出异常；如果成功，则继续执行下一步。
 
-from secrets import * :  The `secrets.py` file is typically a separate file used to store your Wi-Fi SSID, password, and other sensitive information (such as API keys). This helps avoid embedding sensitive information directly in the main code file. 
+from secrets import \*：`secrets.py` 文件通常是一个单独的文件，用于存放 Wi-Fi SSID、密码以及其他敏感信息（例如 API Key）。这样可以避免将敏感信息直接嵌入主代码文件中。
 
-Initialize 4 button pins.
+初始化 4 个按键引脚。
 
 .. code-block:: python
 
@@ -185,15 +180,14 @@ Initialize 4 button pins.
     sensor3 = Pin(18, Pin.IN)
     sensor4 = Pin(19, Pin.IN)
 
-Create two variables to store the ``URL`` and ``client ID`` of the MQTT broker we will use to connect to it.
-Since we are using a public broker, our ``client ID`` will not be used, even if one is required.
+创建两个变量，用于存储我们将要连接的 MQTT broker 的 ``URL`` 和 ``client ID``。由于使用的是公共 broker，因此即使需要，我们的 ``client ID`` 也不会被使用。
 
 .. code-block:: python
 
     mqtt_server = 'broker.hivemq.com'
     client_id = 'Jimmy'
 
-Connect to the MQTT agent and hold for one hour. If it fails, reset the Pico 2 W.
+连接到 MQTT 代理并保持一小时。如果失败，请复位 Pico 2 W。
 
 .. code-block:: python
 
@@ -206,14 +200,13 @@ Connect to the MQTT agent and hold for one hour. If it fails, reset the Pico 2 W
         time.sleep(5)
         machine.reset()
 
-Create a variable ``topic``, which is the topic that the subscriber needs to follow. It should be the same as the topic filled in **step 4** of **2. Visit HiveMQ** above.
-Incidentally, ``b`` here converts string to byte, because MQTT is a binary based protocol were the control elements are binary bytes and not text strings.
+创建一个变量 ``topic``，即订阅者需要关注的主题。它应与上面 **2. Visit HiveMQ** 中 **step 4** 填写的主题相同。顺便说一下，这里的 ``b`` 是将字符串转换为字节，因为 MQTT 是基于二进制的协议，其控制元素是二进制字节而不是文本字符串。
 
 .. code-block:: python
 
     topic = b'SunFounder MQTT Test'
 
-Set interrupts for each button. When a button is pressed, a message is posted under ``topic``.
+为每个按键设置中断。当按键被按下时，会在 ``topic`` 下发布一条消息。
 
 .. code-block:: python
 

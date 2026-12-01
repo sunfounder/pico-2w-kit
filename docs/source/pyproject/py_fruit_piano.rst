@@ -1,59 +1,59 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_fruit_piano:
 
-7.9 Building a Fruit Piano
+7.9 制作水果钢琴
 =================================================
 
-In this project, we'll create a **Fruit Piano** using the Raspberry Pi Pico 2 W, an MPR121 capacitive touch sensor, a buzzer, and an RGB LED. By connecting fruits (or any conductive objects) to the capacitive touch sensor, we'll transform them into piano keys that play musical notes and display colorful lights when touched.
+在本项目中，我们将使用 Raspberry Pi Pico 2 W、MPR121 电容触摸传感器、蜂鸣器和 RGB LED 制作一台 **水果钢琴**。通过将水果（或任何导电物体）连接到电容触摸传感器，我们将把它们变成钢琴键，触摸时即可演奏音符并显示彩色灯光。
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -62,7 +62,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_transistor`
@@ -73,7 +73,7 @@ You can also buy them separately from the links below.
         - 4(1-1KΩ, 1-330Ω, 2-220Ω)
         - |link_resistor_buy|
     *   - 7
-        - Passive :ref:`cpn_buzzer`
+        - 无源 :ref:`cpn_buzzer`
         - 1
         - |link_passive_buzzer_buy|
     *   - 8
@@ -85,44 +85,42 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Components**
+**了解各器件**
 
-*  **MPR121 Capacitive Touch Sensor**: A capacitive touch sensor controller that can handle up to 12 touch inputs. It detects changes in capacitance caused by touching connected electrodes.
-*  **Passive Buzzer**: An electronic component that produces sound when driven with a PWM signal. We'll use it to play different musical notes.
-*  **RGB LED**: An LED that combines red, green, and blue LEDs into one package. By adjusting the intensity of each color, we can produce a wide range of colors.
-*  **Fruits or Conductive Objects**: Items like fruits, metal objects, or even water can act as conductive touch inputs when connected to the MPR121.
+* **MPR121 电容触摸传感器**：一种电容触摸传感器控制器，最多可处理 12 路触摸输入。它通过检测触摸相连电极引起的电容变化来工作。
+* **无源蜂鸣器**：一种在 PWM 信号驱动下发出声音的电子元件。我们将用它来演奏不同的音符。
+* **RGB LED**：一种将红色、绿色和蓝色 LED 集成在一个封装中的 LED。通过调整每种颜色的强度，我们可以产生丰富的颜色。
+* **水果或导电物体**：水果、金属物体甚至水等物品，连接到 MPR121 后都可以作为导电触摸输入。
 
-**Schematic**
+**原理图**
 
 |sch_fruit_piano| 
 
-To turn the fruit into a piano key, you still need to connect the electrodes on the MPR121 to the fruit (e.g. into the banana handle).
+要把水果变成钢琴键，你还需要将 MPR121 上的电极连接到水果（例如插入香蕉）。
 
-In the beginning, MPR121 will initialize and each electrode will get a value based on the current charge; when a conductor (such as a human body) touches an electrode, the charge will shift and rebalance.
-As a result, the electrode's value is different from its initial value, telling the main control board that it has been touched.
-During this process, ensure that the wiring of each electrode is stable so that its charge is balanced when initializing.
+开始时，MPR121 会进行初始化，每个电极会根据当前的电荷获得一个值；当导体（例如人体）触摸电极时，电荷会发生移动并重新达到平衡。因此，该电极的值会与初始值不同，从而告诉主控板它被触摸了。在此过程中，请确保每个电极的接线稳固，以便在初始化时其电荷处于平衡状态。
 
 
-**Wiring**
+**接线**
 
 
 |wiring_fruit_piano| 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script that:
+我们将编写一个 MicroPython 脚本，它可以：
 
-* Initializes the MPR121 touch sensor.
-* Detects touch inputs from the connected fruits.
-* Plays corresponding musical notes on the buzzer.
-* Lights up the RGB LED with random colors.
+* 初始化 MPR121 触摸传感器。
+* 检测来自所连接水果的触摸输入。
+* 在蜂鸣器上播放对应的音符。
+* 让 RGB LED 以随机颜色点亮。
 
 .. note::
 
-    * Open the ``7.9_fruit_piano.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
-    * Here you need to use the library called ``mpr121.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 打开 ``pico-2w-kit-main/micropython`` 中的 ``7.9_fruit_piano.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+    * 这里需要使用名为 ``mpr121.py`` 的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 .. code-block:: python
 
@@ -216,90 +214,90 @@ We'll write a MicroPython script that:
 
 .. note::
     
-    Do not touch the fruits or conductive objects before running the program to ensure proper initialization.
+    运行程序前请勿触摸水果或导电物体，以确保正常初始化。
 
-After the program starts, gently touch the fruits.
+程序启动后，轻轻触摸水果。
 
-* The buzzer will play the corresponding musical note.
-* The RGB LED will light up with a random color.
-* Experiment by touching different fruits to play different notes.
+* 蜂鸣器将播放对应的音符。
+* RGB LED 将以随机颜色点亮。
+* 尝试触摸不同的水果，以播放不同的音符。
 
-**Understanding the Code**
+**代码解析**
 
-#. Initialization:
+#. 初始化：
 
-   * **I2C Connection**: Sets up communication with the MPR121 sensor.
-   * **PWM Setup**: Initializes PWM for the buzzer and RGB LED pins.
+   * **I2C 连接**：建立与 MPR121 传感器的通信。
+   * **PWM 设置**：为蜂鸣器和 RGB LED 引脚初始化 PWM。
 
-#. Note Frequencies:
+#. 音符频率：
 
-   A list of frequencies corresponding to musical notes (A3 to E5).
+   与音符（A3 到 E5）对应的频率列表。
 
-#. Functions:
+#. 函数：
 
-   * ``play_tone(frequency)``: Starts playing a tone at the specified frequency.
-   * ``stop_tone()``: Stops the buzzer.
-   * ``set_random_color()``: Sets the RGB LED to a random color.
-   * ``turn_off_led()``: Turns off the RGB LED.
+   * ``play_tone(frequency)``：以指定频率开始播放音调。
+   * ``stop_tone()``：停止蜂鸣器。
+   * ``set_random_color()``：将 RGB LED 设置为随机颜色。
+   * ``turn_off_led()``：关闭 RGB LED。
 
-#. Main Loop:
+#. 主循环：
 
-   * **Touch Detection**: Continuously checks for touch events on the electrodes.
-   * **Touch Handling**:
+   * **触摸检测**：持续检查电极上的触摸事件。
+   * **触摸处理**：
 
-     * When an electrode is touched, plays the corresponding note and lights up the RGB LED.
-     * When an electrode is released, stops the tone and turns off the LED.
+     * 当某个电极被触摸时，播放对应音符并点亮 RGB LED。
+     * 当某个电极被松开时，停止音调并关闭 LED。
 
-   * **Debouncing**: A short delay (``time.sleep(0.01)``) to prevent bouncing issues.
+   * **消抖**：短暂延时（``time.sleep(0.01)``）以防止抖动问题。
 
-#. Exception Handling:
+#. 异常处理：
 
-   * Uses a try block to allow for graceful exit on a keyboard interrupt.
-   * Ensures that the buzzer and LED are turned off in the finally block.
+   * 使用 try 代码块，以便在键盘中断时优雅退出。
+   * 确保在 finally 代码块中关闭蜂鸣器和 LED。
 
 
-**Troubleshooting**
+**故障排除**
 
-* No Sound or Lights:
+* 没有声音或灯光：
 
-  * Check all wiring connections.
-  * Ensure that the MPR121 is properly connected to the Pico.
-  * Verify that the fruits are connected securely to the electrodes.
-  * Ensure that ``mpr121.py`` is correctly uploaded to the Pico.
+  * 检查所有接线连接。
+  * 确保 MPR121 已正确连接到 Pico。
+  * 确认水果已牢固连接到电极。
+  * 确保 ``mpr121.py`` 已正确上传到 Pico。
 
-* Touch Not Detected:
+* 检测不到触摸：
 
-  * Make sure you're not touching multiple electrodes simultaneously.
-  * Avoid touching the wires directly; touch the fruits or conductive objects.
-  * Ensure that the fruits are not too dry; moist fruits conduct better.
+  * 确保没有同时触摸多个电极。
+  * 避免直接触摸导线；请触摸水果或导电物体。
+  * 确保水果不要太干；湿润的水果导电性更好。
 
-* Unstable Behavior:
+* 行为不稳定：
 
-  * Ensure that the Pico and sensor are not exposed to static electricity.
-  * Keep the wires and connections stable to maintain consistent capacitance readings.
+  * 确保 Pico 和传感器不会受到静电影响。
+  * 保持导线和连接稳定，以维持一致的电容读数。
 
-**Experimenting Further**
+**拓展实验**
 
-* Expand the Instrument:
+* 扩展乐器：
 
-  * Use different conductive materials (e.g., water, metal objects) to act as keys.
-  * Increase the number of notes by mapping more frequencies to the electrodes.
+  * 使用不同的导电材料（例如水、金属物体）作为按键。
+  * 通过为电极映射更多频率来增加音符数量。
 
-* Visual Effects:
+* 视觉效果：
 
-  * Modify the ``set_random_color()`` function to create specific color patterns.
-  * Add more LEDs to enhance the visual experience.
+  * 修改 ``set_random_color()`` 函数，以创建特定的颜色图案。
+  * 添加更多 LED，以增强视觉体验。
 
-* Adjust Sensitivity:
+* 调整灵敏度：
 
-  Experiment with the MPR121's touch threshold settings to adjust sensitivity.
+  尝试调整 MPR121 的触摸阈值设置，以调节灵敏度。
 
-* Combine with Other Sensors:
+* 与其他传感器结合：
 
-  Integrate other sensors (e.g., light sensors) to modify the sound or light effects based on environmental conditions.
+  集成其他传感器（例如光线传感器），根据环境条件改变声音或灯光效果。
 
-**Conclusion**
+**小结**
 
-You've successfully built a Fruit Piano using the Raspberry Pi Pico 2 W! This project demonstrates how capacitive touch sensing can be combined with sound and light to create interactive experiences. It's a fun way to explore the principles of conductivity, touch sensing, and creative coding.
+你已经使用 Raspberry Pi Pico 2 W 成功制作了一台水果钢琴！本项目展示了如何将电容式触摸检测与声音和灯光结合，创造出交互体验。这是一种探索导电性、触摸检测和创意编程原理的有趣方式。
 
-Feel free to expand upon this project by adding new features, experimenting with different materials, or integrating additional components.
+欢迎通过添加新功能、尝试不同材料或集成更多器件来扩展本项目。

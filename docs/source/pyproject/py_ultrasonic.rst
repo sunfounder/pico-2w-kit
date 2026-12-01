@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_ultrasonic:
 
-6.1 Measuring Distance
+6.1 测量距离
 ======================================
 
-In this lesson, we'll learn how to use an **ultrasonic sensor module** with the Raspberry Pi Pico 2 W to measure the distance to an object. Ultrasonic sensors are commonly used in robotics and automation systems for object detection and distance measurement.
+本节课我们将学习如何配合 Raspberry Pi Pico 2 W 使用 **超声波模块**，测量到物体的距离。超声波传感器常用于机器人和自动化系统中，进行物体检测和距离测量。
 
 * :ref:`cpn_ultrasonic`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,40 +64,40 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_ultrasonic`
         - 1
         - |link_ultrasonic_buy|
 
-**Understanding the Ultrasonic Sensor**
+**认识超声波传感器**
 
-The ultrasonic sensor works by emitting a short ultrasonic pulse from the **Trig** pin and listening for the echo on the **Echo** pin. By measuring the time it takes for the echo to return, we can calculate the distance to an object using the speed of sound.
+超声波传感器的工作原理是：从 **Trig** 引脚发出一个短的超声波脉冲，并在 **Echo** 引脚上等待回波。通过测量回波返回所需的时间，再利用声速即可计算出到物体的距离。
 
 |ultrasonic_prin|
 
-* **Trigger Pulse**: A 10-microsecond high pulse on the Trig pin initiates the measurement.
-* **Ultrasonic Burst**: The sensor emits an 8-cycle ultrasonic burst at 40 kHz.
-* **Echo Reception**: The Echo pin goes high, and stays high until the echo is received back.
-* **Time Measurement**: By measuring the time the Echo pin stays high, we can calculate the distance.
+* **触发脉冲**：在 Trig 引脚上给出一个 10 微秒的高电平脉冲，启动测量。
+* **超声波脉冲串**：传感器发出 8 个周期、频率为 40 kHz 的超声波脉冲串。
+* **回波接收**：Echo 引脚变为高电平，并保持高电平，直到接收到回波。
+* **时间测量**：通过测量 Echo 引脚保持高电平的时间，即可计算出距离。
 
-**Schematic**
+**原理图**
 
 |sch_ultrasonic|
 
-**Wiring**
+**接线**
 
 |wiring_ultrasonic|
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython program to measure distance using the ultrasonic sensor.
+让我们编写一个 MicroPython 程序，用超声波传感器测量距离。
 
 .. note::
 
-    * Open the ``6.1_measuring_distance.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``6.1_measuring_distance.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
      
 
 .. code-block:: python
@@ -140,11 +140,11 @@ Let's write a MicroPython program to measure distance using the ultrasonic senso
         print("Distance: {:.2f} cm".format(dist))
         utime.sleep(0.5)
 
-Once the code is running, the Thonny Shell should display the distance readings in centimeters. Move an object closer or farther from the sensor to see the readings change.
+代码运行后，Thonny 的 Shell 应显示以厘米为单位的距离读数。让物体靠近或远离传感器，可以看到读数变化。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import necessary modules and set up the trigger and echo pins:
+#. 导入必要的模块并设置触发引脚与回波引脚：
 
    .. code-block:: python
    
@@ -155,12 +155,12 @@ Once the code is running, the Thonny Shell should display the distance readings 
        ECHO = machine.Pin(16, machine.Pin.IN)
 
 
-#. Measuring Distance:
+#. 测量距离：
 
-   * Sends a trigger pulse to initiate measurement.
-   * Waits for the echo response.
-   * Calculates the duration of the echo pulse.
-   * Computes the distance using the speed of sound.
+   * 发送触发脉冲以启动测量。
+   * 等待回波响应。
+   * 计算回波脉冲的持续时间。
+   * 用声速计算距离。
 
    .. code-block:: python
 
@@ -190,10 +190,10 @@ Once the code is running, the Thonny Shell should display the distance readings 
            return distance
 
 
-#. Main Loop:
+#. 主循环：
 
-   * Continuously measures and prints the distance.
-   * Pauses for half a second between measurements.
+   * 持续测量并打印距离。
+   * 两次测量之间暂停半秒。
 
    .. code-block:: python
    
@@ -202,23 +202,23 @@ Once the code is running, the Thonny Shell should display the distance readings 
            print("Distance: {:.2f} cm".format(dist))
            utime.sleep(0.5)
 
-**Understanding Limitations**
+**了解局限性**
 
-* Blocking Code:
+* 阻塞式代码：
 
-  * The while loops used to wait for the echo can block other code from running.
-  * For more advanced applications, consider using interrupts or asynchronous programming to avoid blocking.
+  * 用于等待回波的 while 循环会阻塞其他代码的运行。
+  * 对于更高级的应用，可考虑使用中断或异步编程来避免阻塞。
 
-* Measurement Range:
+* 测量范围：
 
-  * The HC-SR04 sensor typically has a range of 2 cm to 400 cm.
-  * Objects closer than 2 cm or farther than 400 cm may not be detected accurately.
+  * HC-SR04 传感器的量程通常为 2 cm 到 400 cm。
+  * 距离小于 2 cm 或大于 400 cm 的物体可能无法准确检测。
 
-* Environmental Factors:
+* 环境因素：
 
-  * Temperature and humidity can affect the speed of sound.
-  * For precise measurements, adjust the speed of sound based on ambient conditions.
+  * 温度和湿度会影响声速。
+  * 若需精确测量，请根据环境条件调整声速。
 
-**Conclusion**
+**小结**
 
-You've successfully used an ultrasonic sensor to measure distance with the Raspberry Pi Pico 2 W. This fundamental skill is widely applicable in robotics, automation, and interactive projects.
+你已成功用超声波传感器配合 Raspberry Pi Pico 2 W 测量距离。这项基础技能在机器人技术、自动化和互动项目中都有广泛应用。

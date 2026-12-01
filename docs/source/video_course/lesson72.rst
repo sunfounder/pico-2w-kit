@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 72:  Understanding Using Dictionaries in MicroPython
+第 72 课：理解 MicroPython 中字典的使用
 ===================================================================================
 
-This tutorial covers using dictionaries in Python with the Raspberry Pi Pico W:
+本教程介绍如何在 Raspberry Pi Pico W 上使用 Python 字典：
 
-* **Task Overview**: Learn to use dictionaries in Python for storing and managing data.
-* **Key Steps**: 
+* **任务概述**：学习在 Python 中使用字典来存储和管理数据。
+* **关键步骤**：
 
-  - Create dictionaries with key-value pairs.
-  - Access, modify, and delete dictionary elements.
-  - Use dictionary methods like ``keys()``, ``values()``, and check keys using ``in``.
-  - Implement a practical example to store personal information.
+  - 创建包含键值对的字典。
+  - 访问、修改和删除字典元素。
+  - 使用 ``keys()``、``values()`` 等字典方法，并用 ``in`` 检查键。
+  - 实现一个存储个人信息的实用示例。
 
-* **Homework Assignment**: Write a program to control an RGB LED by mapping color names to RGB values using a dictionary and allowing user input to change the LED color.
+* **课后作业**：编写一个程序，使用字典将颜色名称映射到 RGB 值来控制 RGB LED，并允许用户输入以改变 LED 颜色。
 
-**Video**
+**视频**
 
 .. raw:: html
 

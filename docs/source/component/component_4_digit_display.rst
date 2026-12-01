@@ -1,44 +1,43 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_4_dit_7_segment:
 
-4-Digit 7-Segment Display
+四位数码管
 ==================================
 
-4-Digit 7-segment display consists of four 7- segment displays working
-together.
+四位数码管由四个七段数码管协同工作组成。
 
 |img_4-digit-sche|
 
-The 4-digit 7-segment display operates independently. It leverages the principle of visual persistence to rapidly cycle through each digit, creating the appearance of a continuous sequence of characters.
+四位数码管中的各位独立工作。它利用视觉暂留原理，快速轮流点亮每一位，从而看起来像在连续显示一串字符。
 
-For example, when "1234" is displayed, the first 7-segment digit lights up to show "1" while the other three remain off. Shortly after, the second digit lights up to display "2," with the first, third, and fourth digits turned off. This process continues in sequence until all four digits are displayed. The entire cycle happens very quickly (typically within 5 milliseconds). Due to the phenomenon of optical afterglow and visual persistence, the human eye perceives all four characters as being displayed simultaneously.
+例如，显示“1234”时，第一个七段数码管点亮显示“1”，其余三个保持熄灭。紧接着第二个数码管点亮显示“2”，而第一、第三和第四个数码管熄灭。这一过程依次进行，直到四位数全部显示完毕。整个循环非常快（通常在 5 毫秒以内）。由于余光效应和视觉暂留现象，人眼会感觉四个字符是同时显示的。
 
 |img_4-digit-sche-ca| 
 
-**Display Codes** 
+**显示码**
 
-To help you get to know how 7-segment displays(Common Cathode) display Numbers, we have drawn the following table. Numbers are the number 0-F displayed on the 7-segment display; (DP) GFEDCBA refers to the corresponding LED set to 0 or 1, For example, 00111111 means that DP and G are set to 0, while others are set to 1. Therefore, the number 0 is displayed on the 7-segment display, while HEX Code corresponds to hexadecimal number.
+为了帮助你了解七段数码管（共阴极）如何显示数字，我们绘制了下表。表中“数字”是七段数码管上显示的 0-F；“（DP）GFEDCBA”表示对应的 LED 被置为 0 还是 1，例如 00111111 表示 DP 和 G 置为 0、其余置为 1，因此七段数码管上显示数字 0；而“十六进制码”对应十六进制数。
 
-.. list-table:: Glyph Code
+.. list-table:: 字形代码
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Numbers	
-        - Binary Code
-        - Hex Code  
+    *   - 数字
+        - 二进制码
+        - 十六进制码
     *   - 0	
         - 00111111	
         - 0x3f
@@ -69,30 +68,30 @@ To help you get to know how 7-segment displays(Common Cathode) display Numbers, 
     *   - 9	
         - 01101111	
         - 0x6f
-    *   - A	
+    *   - A
         - 01110111	
         - 0x77
     *   - B
         - 01111100	
         - 0x7c
-    *   - C	
+    *   - C
         - 00111001	
         - 0x39
-    *   - D	
+    *   - D
         - 01011110	
         - 0x5e
-    *   - E	
+    *   - E
         - 01111001	
         - 0x79
-    *   - F	
+    *   - F
         - 01110001	
         - 0x71
 
 
-**Example**
+**示例**
 
-* :ref:`py_74hc_4dig` (For MicroPython User)
-* :ref:`py_passage_counter` (For MicroPython User)
-* :ref:`py_10_second` (For MicroPython User)
-* :ref:`py_traffic_light` (For MicroPython User)
-* :ref:`ar_74hc_4dig` (For Arduino User)
+* :ref:`py_74hc_4dig` （适用于 MicroPython 用户）
+* :ref:`py_passage_counter` （适用于 MicroPython 用户）
+* :ref:`py_10_second` （适用于 MicroPython 用户）
+* :ref:`py_traffic_light` （适用于 MicroPython 用户）
+* :ref:`ar_74hc_4dig` （适用于 Arduino 用户）

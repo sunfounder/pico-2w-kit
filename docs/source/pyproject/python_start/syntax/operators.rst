@@ -1,61 +1,61 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Operators
+运算符
 ============
-Operators are used to perform operations on variables and values.
+运算符用于对变量和值执行运算。
 
-* `Arithmetic Operators`
+* `算术运算符`
 
-* `Assignment operators`
+* `赋值运算符`
 
-* `Comparison Operators`
+* `比较运算符`
 
-* `Logical Operators`
+* `逻辑运算符`
 
-* `Identity Operators`
+* `身份运算符`
 
-* `Membership Operators`
+* `成员运算符`
 
-* `Bitwise Operators`
+* `位运算符`
 
 
 
-Arithmetic Operators
+算术运算符
 ----------------------
-You can use arithmetic operators to do some common mathematical operations.
+你可以使用算术运算符进行一些常见的数学运算。
 
 .. list-table:: 
     :widths: 10 30
     :header-rows: 1
 
-    *   - Operator
-        - Name
+    *   - 运算符
+        - 名称
     *   - ``+``
-        - Addition
+        - 加法
     *   - ``-``
-        - Subtraction
+        - 减法
     *   - ``*``
-        - Multiplication
+        - 乘法
     *   - ``/``
-        - Division
+        - 除法
     *   - ``%``
-        - Modulus
+        - 取模
     *   - ``**``
-        - Exponentiation
+        - 幂运算
     *   - ``//``
-        - Floor division
+        - 向下取整除法
 
 
 
@@ -80,10 +80,7 @@ You can use arithmetic operators to do some common mathematical operations.
     print(f)
     print(g)
 
->>> %Run -c $EDITOR_CONTENT
-8
-2
-15
+>>> %Run -c $EDITOR_CONTENT 8 2 15
 1.666667
 2
 125
@@ -95,18 +92,18 @@ You can use arithmetic operators to do some common mathematical operations.
 
 
 
-Assignment operators
+赋值运算符
 ---------------------
 
-Assignment operators can used to assign values to variables.
+赋值运算符用于为变量赋值。
 
 .. list-table:: 
     :widths: 10 30 30
     :header-rows: 1
 
-    *   - Operator
-        - Example
-        - Same As
+    *   - 运算符
+        - 示例
+        - 等同于
     *   - ``=``
         - a = 6
         - a =6
@@ -126,7 +123,7 @@ Assignment operators can used to assign values to variables.
         - a %= 6
         - a = a % 6
     *   - ``**=``
-        - a \*\*= 6
+        - a \*\* = 6
         - a = a ** 6
     *   - ``//=``
         - a //= 6
@@ -156,33 +153,32 @@ Assignment operators can used to assign values to variables.
     a *= 6
     print(a)
 
->>> %Run test.py
-36
+>>> %Run test.py 36
 >>> 
 
 
-Comparison Operators
+比较运算符
 ------------------------
-Comparison operators are used to compare two values.
+比较运算符用于比较两个值。
 
 .. list-table:: 
     :widths: 10 30
     :header-rows: 1
 
-    *   - Operator
-        - Name
+    *   - 运算符
+        - 名称
     *   - ``==``
-        - Equal
+        - 等于
     *   - ``!=``
-        - Not equal
+        - 不等于
     *   - ``<``
-        - Less than
+        - 小于
     *   - ``>``
-        - Greater than
+        - 大于
     *   - ``>=``
-        - Greater than or equal to
+        - 大于或等于
     *   - ``<=``
-        - Less than or equal to
+        - 小于或等于
 
 
 
@@ -194,56 +190,54 @@ Comparison operators are used to compare two values.
 
     print(a>b)
 
->>> %Run test.py
-False
+>>> %Run test.py False
 >>> 
 
-Return **False**, because the **a** is less than the **b**.
+返回 **False**，因为 **a** 小于 **b**。
 
 
-Logical Operators
+逻辑运算符
 -----------------------
 
-Logical operators are used to combine conditional statements.
+逻辑运算符用于组合条件语句。
 
 .. list-table:: 
     :widths: 10 30
     :header-rows: 1
 
-    *   - Operator
-        - Description
+    *   - 运算符
+        - 说明
     *   - ``and``
-        - Returns True if both statements are true
+        - 如果两个语句都为真，则返回 True
     *   - ``or``
-        - Returns True if one of the statements is true
+        - 如果其中一个语句为真，则返回 True
     *   - ``not``
-        - Reverse the result, returns False if the result is true
+        - 对结果取反：如果结果为真，则返回 False
 
 .. code-block:: python
 
     a = 6
     print(a > 2 and a < 8)
 
->>> %Run -c $EDITOR_CONTENT
-True
+>>> %Run -c $EDITOR_CONTENT True
 >>> 
 
 
-Identity Operators
+身份运算符
 ------------------------
 
-Identity operators are used to compare the objects, not if they are equal, but if they are actually the same object, with the same memory location.
+身份运算符用于比较对象，不是比较它们是否相等，而是比较它们是否为同一对象、是否位于同一内存位置。
 
 .. list-table:: 
     :widths: 10 30
     :header-rows: 1
 
-    *   - Operator
-        - Description
+    *   - 运算符
+        - 说明
     *   - ``is``
-        - Returns True if both variables are the same object
+        - 如果两个变量是同一对象，则返回 True
     *   - ``is not``
-        - Returns True if both variables are not the same object
+        - 如果两个变量不是同一对象，则返回 True
 
 .. code-block:: python
 
@@ -260,27 +254,24 @@ Identity operators are used to compare the objects, not if they are equal, but i
     print(a == b)
     # returns True because x is equal to y
 
->>> %Run -c $EDITOR_CONTENT
-True
-False
-True
+>>> %Run -c $EDITOR_CONTENT True False True
 >>> 
 
 
-Membership Operators
+成员运算符
 ----------------------
-Membership operators are used to test if a sequence is presented in an object.
+成员运算符用于测试某个序列是否存在于对象中。
 
 .. list-table:: 
     :widths: 10 30
     :header-rows: 1
 
-    *   - Operator
-        - Description
+    *   - 运算符
+        - 说明
     *   - ``in``
-        - Returns True if a sequence with the specified value is present in the object
+        - 如果对象中存在具有指定值的序列，则返回 True
     *   - ``not in``
-        - Returns True if a sequence with the specified value is not present in the object
+        - 如果对象中不存在具有指定值的序列，则返回 True
 
 .. code-block:: python
 
@@ -288,41 +279,40 @@ Membership operators are used to test if a sequence is presented in an object.
 
     print("welcome" in a)
 
->>> %Run -c $EDITOR_CONTENT
-True
+>>> %Run -c $EDITOR_CONTENT True
 >>> 
 
 
-Bitwise Operators
+位运算符
 ------------------------
 
-Bitwise operators are used to compare (binary) numbers.
+位运算符用于比较（二进制）数。
 
 .. list-table:: 
     :widths: 10 20 50
     :header-rows: 1
 
-    *   - Operator
-        - Name
-        - Description
+    *   - 运算符
+        - 名称
+        - 说明
     *   - ``&``
-        - AND
-        - Sets each bit to 1 if both bits are 1
+        - 与（AND）
+        - 如果两个位都为 1，则将每一位设为 1
     *   - ``|``
-        - OR
-        - Sets each bit to 1 if one of two bits is 1
+        - 或（OR）
+        - 如果两个位中有一个为 1，则将每一位设为 1
     *   - ``^``
-        - XOR
-        - Sets each bit to 1 if only one of two bits is 1
+        - 异或（XOR）
+        - 如果两个位中只有一个为 1，则将每一位设为 1
     *   - ``~``
-        - NOT
-        - Inverts all the bits
+        - 非（NOT）
+        - 反转所有位
     *   - ``<<``
-        - Zero fill left shift
-        - Shift left by pushing zeros in from the right and let the leftmost bits fall off
+        - 零填充左移
+        - 左移：从右侧推入零，让最左侧的位溢出
     *   - ``>>``
-        - Signed right shift
-        - Shift right by pushing copies of the leftmost bit in from the left, and let the rightmost bits fall off
+        - 有符号右移
+        - 右移：从左侧推入最左侧位的副本，让最右侧的位溢出
 
 .. code-block:: python
 
@@ -332,8 +322,5 @@ Bitwise operators are used to compare (binary) numbers.
     print(num | 1)
     print(num << 1)
 
->>> %Run -c $EDITOR_CONTENT
-0
-3
-4
+>>> %Run -c $EDITOR_CONTENT 0 3 4
 >>>

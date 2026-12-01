@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_mpu6050:
 
-6.3 6-axis Motion Tracking
+6.3 六轴运动跟踪
 =====================================
 
 
-In this lesson, we'll explore how to interface the **MPU-6050** 6-axis motion tracking sensor with the Raspberry Pi Pico 2 W. The MPU-6050 combines a 3-axis gyroscope and a 3-axis accelerometer, providing raw sensor data over the I2C communication protocol.
+本课中，我们将学习如何将 **MPU-6050** 六轴运动跟踪传感器与 Raspberry Pi Pico 2 W 连接。MPU-6050 集成三轴陀螺仪和三轴加速度计，可通过 I2C 通信协议提供原始传感器数据。
 
 * :ref:`cpn_mpu6050`
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,39 +66,39 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_mpu6050`
         - 1
         - 
 
-**Understanding the MPU-6050 Sensor**
+**认识 MPU-6050 传感器**
 
-The **MPU-6050** sensor is widely used in projects that require motion tracking and orientation detection, such as drones, robotics, and gaming devices.
+**MPU-6050** 传感器广泛用于需要运动跟踪和姿态检测的项目，例如无人机、机器人和游戏设备。
 
-* **Accelerometer**: Measures acceleration forces along the X, Y, and Z axes. This includes gravitational acceleration, allowing you to determine the tilt or orientation of the sensor.
-* **Gyroscope**: Measures rotational velocity around the X, Y, and Z axes, providing information about how fast the sensor is spinning.
+* **加速度计**：测量沿 X、Y、Z 轴的加速度。其中包含重力加速度，因此可以判断传感器的倾斜或姿态。
+* **陀螺仪**：测量绕 X、Y、Z 轴的旋转角速度，提供传感器旋转快慢的信息。
 
-**Schematic**
+**原理图**
 
 |sch_mpu6050_ar|
 
 
-**Wiring**
+**接线**
 
 |wiring_mpu6050_ar|
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython script to read accelerometer and gyroscope data from the MPU-6050 sensor.
+下面我们编写一个 MicroPython 脚本，从 MPU-6050 传感器读取加速度计和陀螺仪数据。
 
 .. note::
 
-    * Open the ``6.3_6axis_motion_tracking.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``6.3_6axis_motion_tracking.py``，或将代码复制到 Thonny 中，然后点击 "Run" 或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
      
-    * Here you need to use the ``imu.py`` and ``vector3d.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 这里你需要使用 ``imu.py`` 和 ``vector3d.py``，请检查它们是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 
 .. code-block:: python
@@ -145,54 +145,53 @@ Let's write a MicroPython script to read accelerometer and gyroscope data from t
       main()
 
 
-The script prints accelerometer and gyroscope readings alternately every 0.5 seconds.
+脚本每 0.5 秒交替打印加速度计和陀螺仪的读数。
 
-* Accelerometer Output:
+* 加速度计输出：
 
   .. code-block::
 
      Accelerometer (g) - X: 0.000, Y: 0.000, Z: 1.000
 
-  At rest, you should see values close to 0 g on X and Y axes, and approximately 1 g on the Z-axis due to gravity.
+  静止时，X 轴和 Y 轴的读数应接近 0 g，由于重力的作用，Z 轴的读数约为 1 g。
 
-* Gyroscope Output:
+* 陀螺仪输出：
 
   .. code-block::
 
      Gyroscope (°/s) - X: 0.000, Y: 0.000, Z: 0.000
 
-  When stationary, the gyroscope readings should be close to 0 °/s on all axes.
-  Rotating the sensor will change these values, reflecting the angular velocity.
+  静止时，陀螺仪各轴的读数应接近 0 °/s。旋转传感器会改变这些数值，反映角速度的变化。
 
-**Understanding the Code**
+**代码解析**
 
-#. Imports and Setup:
+#. 导入与设置：
 
 
-   * ``machine.I2C and machine.Pin``: For hardware interface.
-   * ``utime``: For timing functions.
-   * ``MPU6050``: The sensor class from the imu.py library.
+   * ``machine.I2C and machine.Pin``：用于硬件接口。
+   * ``utime``：用于计时功能。
+   * ``MPU6050``：来自 imu.py 库的传感器类。
 
-#. I2C Initialization:
+#. I2C 初始化：
 
-   Sets up I2C bus 0 with SDA on GP4 and SCL on GP5. The frequency is set to 400 kHz for fast communication.
+   在 I2C 总线 0 上设置 SDA 为 GP4、SCL 为 GP5。频率设为 400 kHz 以实现快速通信。
 
    .. code-block:: python
 
       i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)
 
 
-#. Sensor Initialization:
+#. 传感器初始化：
 
-   Creates an instance of the MPU-6050 sensor using the I2C interface.
+   使用 I2C 接口创建 MPU-6050 传感器实例。
 
    .. code-block:: python
 
       mpu = MPU6050(i2c)
 
-#. Reading Accelerometer Data:
+#. 读取加速度计数据：
 
-   Accesses the accelerometer data and returns the X, Y, Z values.
+   访问加速度计数据并返回 X、Y、Z 的值。
 
    .. code-block:: python
 
@@ -201,9 +200,9 @@ The script prints accelerometer and gyroscope readings alternately every 0.5 sec
          return accel.x, accel.y, accel.z
 
 
-#. Reading Gyroscope Data:
+#. 读取陀螺仪数据：
    
-   Accesses the gyroscope data and returns the X, Y, Z values.
+   访问陀螺仪数据并返回 X、Y、Z 的值。
 
    .. code-block:: python
 
@@ -212,12 +211,12 @@ The script prints accelerometer and gyroscope readings alternately every 0.5 sec
          return gyro.x, gyro.y, gyro.z
 
 
-#. Main Loop:
+#. 主循环：
 
-   * Reads and prints accelerometer data.
-   * Waits for 0.5 seconds.
-   * Reads and prints gyroscope data.
-   * Waits for another 0.5 seconds before repeating.
+   * 读取并打印加速度计数据。
+   * 等待 0.5 秒。
+   * 读取并打印陀螺仪数据。
+   * 再等待 0.5 秒后重复。
 
    .. code-block:: python
 
@@ -236,9 +235,9 @@ The script prints accelerometer and gyroscope readings alternately every 0.5 sec
             utime.sleep(0.5)
 
 
-#. Program Entry Point:
+#. 程序入口：
 
-   Ensures that ``main()`` is called when the script is executed directly.
+   确保脚本被直接执行时调用 ``main()``。
 
    .. code-block:: python
 
@@ -246,42 +245,42 @@ The script prints accelerometer and gyroscope readings alternately every 0.5 sec
          main()
 
 
-**Experimenting Further**
+**拓展实验**
 
-* **Focus on One Sensor**: To concentrate on either accelerometer or gyroscope data, you can comment out the print statements for the other sensor.
-* **Data Visualization**: Use tools or software to plot the sensor data in real-time for better visualization.
-* **Calculating Orientation**: Implement algorithms to calculate pitch and roll from the accelerometer data.
-* **Motion Detection**: Create a program that performs actions when certain motion thresholds are exceeded.
+* **只关注一个传感器**：若只想查看加速度计或陀螺仪的数据，可以将另一个传感器的打印语句注释掉。
+* **数据可视化**：使用工具或软件实时绘制传感器数据，以便更直观地观察。
+* **计算姿态**：实现算法，根据加速度计数据计算俯仰角和横滚角。
+* **运动检测**：编写程序，在超过特定运动阈值时执行相应动作。
 
-**Understanding Sensor Data**
+**理解传感器数据**
 
-* Accelerometer:
+* 加速度计：
 
-  * Measures acceleration forces in g (gravitational force).
-  * Useful for detecting orientation, tilt, and linear motion.
+  * 以 g（重力加速度）为单位测量加速度。
+  * 可用于检测姿态、倾斜和直线运动。
 
-* Gyroscope:
+* 陀螺仪：
 
-  * Measures rotational velocity in degrees per second (°/s).
-  * Useful for detecting rotation and angular motion.
+  * 以度每秒（°/s）为单位测量旋转角速度。
+  * 可用于检测旋转和角运动。
 
-**Troubleshooting Tips**
+**故障排除提示**
 
-* No Output or Errors:
+* 无输出或报错：
 
-  * Verify the wiring connections, especially SDA and SCL lines.
-  * Ensure that the sensor is powered correctly.
+  * 检查接线连接，尤其是 SDA 和 SCL 线。
+  * 确保传感器供电正常。
 
-* Static Readings:
+* 读数不变：
 
-  * If the readings don't change when moving the sensor, check for loose connections.
-  * Make sure the correct I2C address is being used.
+  * 如果移动传感器时读数不变，请检查是否存在连接松动。
+  * 确认使用的是正确的 I2C 地址。
 
-* Inconsistent Data:
+* 数据不稳定：
 
-  * Environmental vibrations can affect sensor readings.
-  * Place the sensor on a stable surface when testing.
+  * 环境振动会影响传感器读数。
+  * 测试时将传感器放在平稳的表面上。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to interface the MPU-6050 accelerometer and gyroscope sensor with the Raspberry Pi Pico 2 W. By reading the raw sensor data, you can explore a wide range of applications involving motion detection, orientation tracking, and more.
+本课你学习了如何将 MPU-6050 加速度计和陀螺仪传感器与 Raspberry Pi Pico 2 W 对接。通过读取传感器的原始数据，你可以探索运动检测、姿态跟踪等诸多应用。

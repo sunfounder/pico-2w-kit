@@ -1,61 +1,52 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_diode:
 
-Diode
+二极管
 =================
 
 |img_diode|
 
-A diode is an electronic component with two electrodes. It allows current to flow in only one direction, which is often called the "Rectifying" function.
-Thus, a diode can be thought of as an electronic version of a check valve.
+二极管是一种具有两个电极的电子元件，只允许电流单向流动，这通常称为“整流”功能。因此，可以把二极管看作电子版的单向阀。
 
 
-The two terminals of a diode are polarized, with the positive end called anode and the negative end called cathode. 
-The cathode is usually made of silver or has a color band. 
-Controlling the direction of current flow is one of the key features of diodes — the current in a diode flows from anode to cathode. The behavior of a diode is similar to the behavior of a check valve. One of the most important characteristics of a diode is the non-linear current voltage. If higher voltage is connected to the anode, then current flows from anode to cathode, and the process is known as forward bias. However, if the higher voltage is connected to the cathode, then the diode does not conduct electricity, and the process is called reverse bias.
+二极管的两端有极性，正极一端称为阳极，负极一端称为阴极。阴极通常为银色或带有一个色环。控制电流方向是二极管的关键特性之一——二极管中的电流从阳极流向阴极。二极管的行为与单向阀相似。二极管最重要的特性之一是其非线性的电压电流关系。若阳极接较高电压，电流便从阳极流向阴极，这一过程称为正向偏置；若阴极接较高电压，二极管则不导通，这一过程称为反向偏置。
 
-Because of its unidirectional conductivity, the diode is used in almost all electronic circuits of some complexity. It was one of the first semiconductor devices to be created, and its applications are widespread.
+由于具有单向导电性，二极管几乎用于所有具有一定复杂度的电子电路中。它是最早被制造出来的半导体器件之一，应用十分广泛。
 
-However in reality diodes do not exhibit such perfect on and off directionality, but rather more complex non-linear electronic characteristics - which are determined by the specific type of diode technology.
+不过实际上，二极管并不具备如此理想的开断方向性，而是呈现出更复杂的非线性电子特性——这取决于具体的二极管技术类型。
 
-A diode is a p-n junction formed by a p-type semiconductor and an n-type semiconductor, with a space charge layer formed on both sides at its interface and a self-built electric field, which is in electrical equilibrium when no applied voltage is present because the diffusion current due to the difference in carrier concentration between the two sides of the p-n junction and the drift current due to the self-built electric field are equal. When the forward voltage bias is generated, the mutual suppression of the external electric field and the self-built electric field increases the diffusion current of the carriers causing the forward current (that is, the reason for the conductivity). When the reverse voltage bias is generated, the external electric field and the self-built electric field are further strengthened to form a reverse saturation current I0 in a certain reverse voltage range independent of the value of the reverse bias voltage (which is the reason for non-conductivity).
-When the applied reverse voltage is high to a certain extent, the electric field strength in the p-n junction space charge layer reaches a critical value to produce a multiplication process of carriers, generating a large number of electron-hole pairs, resulting in a large value of the reverse breakdown current, called the diode breakdown phenomenon.
+二极管是由 p 型半导体和 n 型半导体形成的 p-n 结，其界面两侧形成空间电荷层和自建电场。在没有外加电压时，由于 p-n 结两侧载流子浓度差引起的扩散电流与自建电场引起的漂移电流相等，因此处于电平衡状态。当产生正向电压偏置时，外加电场与自建电场相互削弱，使载流子的扩散电流增大，形成正向电流（即导电的原因）。当产生反向电压偏置时，外加电场与自建电场进一步增强，在一定反向电压范围内形成与反向偏置电压值无关的反向饱和电流 I0（即不导电的原因）。当外加反向电压高到一定程度时，p-n 结空间电荷层中的电场强度达到临界值，产生载流子的倍增过程，生成大量电子-空穴对，形成很大的反向击穿电流，称为二极管击穿现象。
 
-**1. Forward Characteristic**
+**1. 正向特性**
 
-When the external forward voltage is applied, in the beginning of the forward characteristic, the forward voltage is very small, not enough to overcome the blocking effect of the electric field in the p-n junction, the forward current is almost zero, this section is called the dead zone.
-This forward voltage that does not allow the diode to conduct is called the deadband voltage. When the forward voltage is greater than the deadband voltage, p-n junction electric field is overcome, the diode forward conduction, the current increases with the voltage and rises rapidly.
-In the normal use of the current range, the terminal voltage of the diode during conduction remains almost constant, this voltage is called the forward voltage of the diode.
+当施加外加正向电压时，在正向特性的起始阶段，正向电压很小，不足以克服 p-n 结内电场的阻挡作用，正向电流几乎为零，这一段称为死区。这个不足以使二极管导通的正向电压称为死区电压。当正向电压大于死区电压时，p-n 结内电场被克服，二极管正向导通，电流随电压升高而迅速增大。在正常使用的电流范围内，二极管导通时的端电压几乎保持不变，这个电压称为二极管的正向压降。
 
-**2. Reverse Characteristic**
+**2. 反向特性**
 
-When the applied reverse voltage, and does not exceed a certain range, the current through the diode is a few carriers drifting movement formed by the reverse current.
-As the reverse current is very small, the diode is in the cutoff state. This reverse current is also known as reverse saturation current or leakage current, and is greatly influenced by temperature.
+当施加反向电压且不超过一定范围时，通过二极管的电流是由少数载流子漂移运动形成的反向电流。由于反向电流很小，二极管处于截止状态。这种反向电流也称为反向饱和电流或漏电流，受温度影响很大。
 
-**3. Breakdown**
+**3. 击穿**
 
-When the applied reverse voltage exceeds a certain value, the reverse current will suddenly increase, a phenomenon known as electrical breakdown.
-The critical voltage that causes electrical breakdown is called the reverse breakdown voltage, the diode will loses its unidirectional conductivity at the time of electrical breakdown.
-Therefore, the use of the diode should be avoided when the applied reverse voltage is too high.
+当施加的反向电压超过某一数值时，反向电流会突然增大，这种现象称为电击穿。引起电击穿的临界电压称为反向击穿电压，二极管在电击穿时会失去单向导电性。因此，使用二极管时应避免外加反向电压过高。
 
 
-Early diodes consisted of "Cat's Whisker" Crystals and Vacuum tubes (also called "Thermionic Valves"). Most of today's most common diodes use semiconductor materials such as silicon or germanium.
+早期的二极管由“猫须”晶体和真空管（也称“热离子管”）构成。如今大多数常见二极管采用硅或锗等半导体材料。
 
-* `P–N junction - Wikipedia <https://en.wikipedia.org/wiki/P-n_junction>`_
+* `PN 结 - 维基百科 <https://en.wikipedia.org/wiki/P-n_junction>`_
  
-* `Diode - Wikipedia <https://en.wikipedia.org/wiki/Diode>`_
+* `二极管 - 维基百科 <https://en.wikipedia.org/wiki/Diode>`_
 
 

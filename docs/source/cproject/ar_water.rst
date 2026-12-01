@@ -1,70 +1,70 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_water:
 
-2.14 Water Level Detection
+2.14 水位检测
 ============================
 
-In this lesson, we will learn how to use a **water sensor** with the Raspberry Pi Pico 2 W to detect the presence of water or measure the water level. This sensor is commonly used in projects related to rainfall detection, water level monitoring, and liquid leakage alerts.
+本节课我们将学习如何配合 Raspberry Pi Pico 2 W 使用 **水位传感器**，检测是否有水或测量水位。该传感器常用于降雨检测、水位监测和液体泄漏报警等项目。
 
-**How the Water Sensor Works**
+**水位传感器的工作原理**
 
-The water sensor has a series of exposed parallel wire traces that detect water droplets or measure the volume of water. As water comes into contact with these traces, the sensor outputs an analog signal. The more water that comes into contact with the sensor, the higher the output value, which can be read by the Raspberry Pi Pico 2 W's analog-to-digital converter (ADC).
+水位传感器上有一系列裸露的平行导线条，用于检测水滴或测量水量。当水与这些导线条接触时，传感器会输出模拟信号。接触传感器的水越多，输出值越高，该值可由 Raspberry Pi Pico 2 W 的模数转换器（ADC）读取。
 
 |img_water_sensor|
 
-* Do not fully submerge the sensor in water. Only the area with the exposed traces should come into contact with water.
-* Using the sensor in a humid environment while powered may cause the probe to corrode faster, so it is recommended to power the sensor only when taking readings.
+* 不要将传感器完全浸入水中。只有带裸露导线条的区域应与水接触。
+* 在潮湿环境中通电使用传感器可能会加速探头腐蚀，因此建议只在读取数据时才给传感器供电。
 
 * :ref:`cpn_water_level`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -73,29 +73,29 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_water_level`
         - 1
         - 
 
-**Schematic**
+**原理图**
 
 |sch_water|
 
 
-**Wiring**
+**接线**
 
 |wiring_water|
 
-**Code**
+**代码**
 
 .. note::
 
-    * You can open the file ``2.14_feel_the_water_level.ino`` under the path of ``pico-2w-kit-main/arduino/2.14_feel_the_water_level``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 你可以打开 ``pico-2w-kit-main/arduino/2.14_feel_the_water_level`` 路径下的 ``2.14_feel_the_water_level.ino`` 文件。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 .. code-block:: arduino
@@ -115,66 +115,66 @@ You can also buy them separately from the links below.
      delay(500);  // Wait half a second before reading again
    }
 
-After uploading the code, open the Serial Monitor and you should see a stream of numbers representing the analog values from the water sensor.
+上传代码后打开串口监视器，你会看到一串数字，它们代表水位传感器输出的模拟值。
 
-* The sensor values should be low (close to 0) when the sensor is dry.
-* Gently dip the sensor into water, starting from the bottom. As more of the sensor's traces are submerged, the sensor values should increase.
+* 传感器干燥时，读数应较低（接近 0）。
+* 从底部开始，轻轻将传感器浸入水中。随着传感器上越来越多的导线条被浸没，读数应逐渐增大。
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining the Sensor Pin:
+#. 定义传感器引脚：
 
-   Assigns ``waterSensorPin`` to GPIO 28, which is connected to the analog input.
+   把 ``waterSensorPin`` 指定为 GPIO 28，该引脚连接到模拟输入端。
 
    .. code-block:: arduino
 
       const int waterSensorPin = 28;  // Water sensor connected to GP28 (ADC2)
 
 
-#. Initializing Serial Communication:
+#. 初始化串口通信：
 
-   Starts serial communication, allowing you to print messages to the Serial Monitor.
+   启动串口通信，从而可以将信息打印到串口监视器。
 
    .. code-block:: arduino
 
       Serial.begin(115200);
 
-#. Reading the Analog Value:
+#. 读取模拟值：
 
-   Reads the analog voltage at ``waterSensorPin`` and returns a value between 0 and 1023 (for 10-bit ADC).
+   读取 ``waterSensorPin`` 处的模拟电压，返回 0 到 1023 之间的值（10 位 ADC）。
 
    .. code-block:: arduino
 
       int sensorValue = analogRead(waterSensorPin);
 
-#. Printing the Sensor Value:
+#. 打印传感器数值：
 
-   Outputs the sensor value to the Serial Monitor.
+   将传感器数值输出到串口监视器。
 
    .. code-block:: arduino
 
       Serial.print("Water Sensor Value: ");
       Serial.println(sensorValue);
 
-#. Adding a Delay:
+#. 添加延时：
 
-   Waits for 500 milliseconds before the next reading.
+   等待 500 毫秒后进行下一次读取。
 
    .. code-block:: arduino
 
       delay(500);
 
 
-**Using the Water Sensor as a Digital Sensor**
+**将水位传感器用作数字传感器**
 
-You can use the analog input module as a digital sensor by setting a threshold value.
+设置一个阈值，就可以把模拟输入模块当作数字传感器使用。
 
-* Determine the Threshold:
+* 确定阈值：
 
-  * Read the sensor value when the sensor is dry.
-  * Use this value as a baseline (e.g., if the dry value is around 100).
+  * 读取传感器干燥时的读数。
+  * 以此值作为基准（例如干燥时的读数约为 100）。
 
-* Modify the Code:
+* 修改代码：
 
    .. code-block:: arduino
 
@@ -198,36 +198,35 @@ You can use the analog input module as a digital sensor by setting a threshold v
         delay(500);  // Wait half a second before reading again
       }
 
-Place the sensor near a potential water leak area.
-When water comes into contact with the sensor, the Serial Monitor should display "Water Detected!"
+将传感器放在可能漏水的位置附近。当水与传感器接触时，串口监视器应显示 “Water Detected!”。
 
-**Safety Precautions**
+**安全注意事项**
 
-* Avoid Short Circuits:
+* 避免短路：
 
-  * Ensure that the connections are secure and that the sensor is not submerged beyond the exposed traces.
-  * Do not allow water to contact the Pico or any other electronic components.
+  * 确保连接牢固，且传感器的浸没深度不超过裸露导线条的范围。
+  * 不要让水接触到 Pico 或其他任何电子元件。
 
-* Corrosion Prevention:
+* 防止腐蚀：
 
-  * Do not leave the sensor powered while submerged for extended periods.
-  * Dry the sensor thoroughly after use to prevent corrosion.
+  * 不要长时间在浸水的状态下给传感器通电。
+  * 使用后彻底擦干传感器，以防腐蚀。
 
 
-**Further Exploration**
+**进一步探索**
 
-* Water Level Alarm:
+* 水位报警：
 
-  Add a buzzer or LED to alert when water is detected.
+  添加蜂鸣器或 LED，在检测到水时发出提醒。
 
-* Automated Pump Control:
+* 自动水泵控制：
 
-  Use the sensor to control a pump, turning it on or off based on water levels.
+  用传感器控制水泵，根据水位开启或关闭水泵。
 
-* Data Logging:
+* 数据记录：
 
-  Record water level changes over time for analysis.
+  记录水位随时间的变化，以便分析。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use a water sensor with the Raspberry Pi Pico to detect water presence or measure water level. By reading the analog values from the sensor, you can monitor changes in water levels and respond accordingly in your projects.
+本节课你学习了如何配合 Raspberry Pi Pico 使用水位传感器，检测是否有水或测量水位。通过读取传感器的模拟值，你可以监测水位变化，并在项目中做出相应处理。

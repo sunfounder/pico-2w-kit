@@ -1,37 +1,35 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_wire:
 
-Jumper Wires
+杜邦线
 ==================
-Jumper wires are used to connect two terminals and are essential for prototyping circuits. While jumper wires come in various types, this explanation focuses on those designed for use with breadboards. These wires are commonly used to transfer electrical signals between different points on a breadboard and the input/output pins of a microcontroller.
+杜邦线用于连接两个端子，是搭建电路原型的必备材料。杜邦线有多种类型，这里只介绍与面包板配合使用的那种。这类线常用于在面包板上的不同点位与微控制器的输入/输出引脚之间传输电信号。
 
-**How They Work**
+**工作原理**
 
-Jumper wires are connected by inserting their "end connectors" into the slots on the breadboard. Beneath the breadboard's surface, parallel metal plates connect the slots in grouped rows or columns, depending on the section. The "end connectors" are inserted into specific slots to establish connections in the desired prototype, all without requiring soldering.
+杜邦线通过把“端头连接器”插入面包板上的插孔来连接。面包板表面之下有平行的金属片，按区域把插孔成组地按行或列连通。把“端头连接器”插入特定插孔，即可在所需的原型电路中建立连接，全程无需焊接。
 
-Types of Jumper Wires
-Jumper wires come in three main types:
-- Female-to-Female: Both ends have female connectors.
-- Male-to-Male: Both ends have male connectors.
-- Male-to-Female: One end has a male connector (a protruding pin), while the other end has a female connector (a recessed socket).
+杜邦线的种类 杜邦线主要有三种类型：
+- 母对母：两端都是母头。
+- 公对公：两端都是公头。
+- 公对母：一端是公头（突出的针脚），另一端是母头（凹入的插孔）。
 
-These variations make jumper wires versatile and suitable for connecting components with different pin configurations.
-|img_wire|
+这些不同形式使杜邦线用途广泛，适合连接引脚配置不同的元件。 |img_wire|
 
 .. note::
 
-    * More than one type of them may be used in a project.
-    * The color of the jump wires is different but it doesn't mean their function is different accordingly; it's just designed so to better identify the connection between each circuit.
+    * 一个项目中可能会用到不止一种类型。
+    * 杜邦线的颜色不同，但这并不意味着功能不同；这样设计只是为了更容易分辨各电路之间的连接。

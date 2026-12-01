@@ -1,67 +1,67 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_iot_ble_piano:
 
-8.14 Bluetooth Piano
+8.14 蓝牙钢琴
 ==========================================
 
-The project uses a custom-built application to transform a Raspberry Pi Pico 2 W into a Bluetooth-enabled piano. The Pico 2 W runs a MicroPython script that sets up a BLE peripheral, enabling it to receive note data from a connected device. Upon receiving a note, the board processes the data and plays the corresponding frequency using a passive buzzer.
+本项目使用一个自制应用，把 Raspberry Pi Pico 2 W 变成一台支持蓝牙的钢琴。Pico 2 W 运行一段 MicroPython 脚本，建立 BLE 外围设备，从而能接收来自已连接设备的音符数据。收到音符后，开发板会处理数据，并用无源蜂鸣器播放对应频率的声音。
 
-This project is a great way to explore the basics of Bluetooth Low Energy (BLE) communication, sound generation with PWM, and how to create interactive applications using Raspberry Pi Pico 2 W.
+本项目是探索低功耗蓝牙（BLE）通信基础、使用 PWM 生成声音，以及如何用 Raspberry Pi Pico 2 W 创建交互式应用的好途径。
 
-The app used in this project was developed with |link_appinventor|.
+本项目使用的应用是用 |link_appinventor| 开发的。
 
 
-1. Build the Circuit
+1. 搭建电路
 +++++++++++++++++++++++++++++++++
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -70,7 +70,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_transistor`
@@ -81,7 +81,7 @@ You can also buy them separately from the links below.
         - 1(1KΩ)
         - |link_resistor_buy|
     *   - 7
-        - Passive :ref:`cpn_buzzer`
+        - 无源 :ref:`cpn_buzzer`
         - 1
         - |link_passive_buzzer_buy|
 
@@ -93,62 +93,62 @@ You can also buy them separately from the links below.
 
    <br/>
 
-2. Create the Android App
+2. 创建 Android 应用
 +++++++++++++++++++++++++++++++++
 
-You will develop the Android application using |link_appinventor|, a free web application ideal for beginners in Android development. It offers intuitive drag-and-drop features for creating functional applications.
+你将使用 |link_appinventor| 开发 Android 应用，这是一个免费的 Web 应用，非常适合 Android 开发初学者。它提供直观的拖拽功能，可用于创建实用的应用。
 
-Follow these steps to get started:
+按以下步骤开始：
 
-#. Go to |link_appinventor_login|, and click "online tool" to login. You will need a Google account to register with MIT App Inventor.
+#. 访问 |link_appinventor_login|，点击 "online tool" 登录。注册 MIT App Inventor 需要 Google 账号。
 
    .. image:: img/13-ai-signup.png
        :width: 90%
        :align: center
 
-#. After logging in, navigate to **Projects** -> **Import project (.aia) from my computer**. Subsequently, upload the ``ble_piano_picow.aia`` file located in the following path: ``pico-2w-kit/micropython/iot/8.14-ble_piano``.
+#. 登录后，依次进入 **Projects** -> **Import project (.aia) from my computer**。然后上传位于以下路径的 ``ble_piano_picow.aia`` 文件：``pico-2w-kit/micropython/iot/8.14-ble_piano``。
 
-   Alternatively, you can download the file directly: :download:`ble_piano_picow.aia</_static/other/ble_piano_picow.aia>`
+   也可以直接下载该文件：:download:`ble_piano_picow.aia</_static/other/ble_piano_picow.aia>`
 
    .. image:: img/13-ai-import.png
         :align: center
 
-#. Once uploaded, the app template will appear in the MIT App Inventor interface. This pre-configured template can be customized after you become familiar with the platform.
+#. 上传后，应用模板会出现在 MIT App Inventor 界面中。熟悉该平台后，你可以对这个预配置模板进行自定义。
 
-#. MIT App Inventor has two main sections: **Designer** and **Blocks**. You can switch between these two sections in the upper right corner of the page.
+#. MIT App Inventor 有两个主要部分：**Designer** 和 **Blocks**。你可以在页面右上角切换这两个部分。
 
    .. image:: img/13-ai-intro-1.png
 
-#. The **Designer** allows you to add buttons, text, screens, and modify the overall aesthetic of your app.
+#. **Designer** 部分可以添加按钮、文本、屏幕，并修改应用的整体外观。
 
    .. image:: img/14-ai-intro-2.png
       :width: 100%
    
-#. Next, there's the **Blocks** section. This section lets you craft custom functionalities for your app, allowing you to program each component on the app's GUI to achieve desired features.
+#. 接下来是 **Blocks** 部分。在这里可以为应用构建自定义功能，对应用 GUI 上的每个组件进行编程，以实现所需功能。
 
    .. image:: img/14-ai-intro-3.png
       :width: 100%
 
-#. To install the app on a phone, navigate to the **Build** tab.
+#. 要在手机上安装应用，请进入 **Build** 选项卡。
 
    .. image:: img/13-ai-intro-4.png
       :width: 60%
       :align: center
 
-   * Generate a ``.apk`` file. After selecting this option, a page will appear allowing you to choose between downloading a ``.apk`` file or scanning a QR code for installation. Follow the installation guide to complete the application installation. 
+   * 生成 ``.apk`` 文件。选择该选项后会出现一个页面，你可以选择下载 ``.apk`` 文件或扫描二维码安装。按照安装指南完成应用安装。
 
-     Alternatively, download our pre-compiled APK file here: :download:`ble_piano_picow.apk</_static/other/ble_piano_picow.apk>`
+     也可以在这里下载我们预先编译好的 APK 文件：:download:`ble_piano_picow.apk</_static/other/ble_piano_picow.apk>`
 
-   * If you wish to publish this app to Google Play or another app marketplace, you can generate a ``.aab`` file.
+   * 如果你希望将此应用发布到 Google Play 或其他应用市场，可以生成 ``.aab`` 文件。
 
 
-3. Run the Code
+3. 运行代码
 +++++++++++++++++++++++++++++++++
 
-Open the ``8.14-ble_piano.py`` file under the path of ``pico-2w-kit/micropython/iot/8.14-ble_piano``, or copy this code into your IDE.
+打开 ``pico-2w-kit/micropython/iot/8.14-ble_piano`` 路径下的 ``8.14-ble_piano.py`` 文件，或把这段代码复制到你的 IDE 中。
    
 .. note:: 
-   This code depends on the ``ble_advertising.py`` file. Make sure to upload it to the Pico board before running the script.
+   本代码依赖 ``ble_advertising.py`` 文件。运行脚本前请务必将其上传到 Pico 板。
 
 .. code-block:: python
 
@@ -265,40 +265,40 @@ Open the ``8.14-ble_piano.py`` file under the path of ``pico-2w-kit/micropython/
    if __name__ == "__main__":
        demo()
 
-4. App and Bluetooth Connection
+4. 应用与蓝牙连接
 ++++++++++++++++++++++++++++++++++++++++++
 
-Ensure that the "BLE Piano" app created earlier is installed on your phone.
+确保之前创建的 "BLE Piano" 应用已安装在你的手机上。
 
-#. Enable Bluetooth on your phone.
+#. 在手机上开启蓝牙。
 
-#. Open the **BLE Piano** app.
+#. 打开 **BLE Piano** 应用。
 
    .. image:: img/14_app_2.png
       :width: 25%
       :align: center
 
-#. When you open the app for the first time, you will see two consecutive prompts requesting permissions. These permissions are required for Bluetooth functionality.
+#. 首次打开应用时，会看到连续两个权限请求提示。蓝牙功能需要这些权限。
 
    .. image:: img/14_app_3.png
       :width: 90%
       :align: center
 
-#. In the APP, click on **Connect** button to establish a connection between the APP and Pico 2 W via bluetooth.
+#. 在应用中点击 **Connect** 按钮，通过蓝牙建立应用与 Pico 2 W 之间的连接。
 
    .. image:: img/14_app_4.png
       :width: 90%
       :align: center
 
-#. This page displays a list of all Bluetooth devices. Choose the ``xx.xx.xx.xx.xx.xx pico2w`` option from the list. Each device name is displayed alongside its MAC address.
+#. 该页面会列出所有蓝牙设备。从列表中选择 ``xx.xx.xx.xx.xx.xx pico2w`` 选项。每个设备名称都会与其 MAC 地址一起显示。
 
    .. image:: img/13_app_5.png
       :width: 60%
       :align: center
 
-#. If no devices appear in the list, try enabling the location feature on your phone. (On some Android versions, the location setting is linked to Bluetooth functionality.)
+#. 如果列表中没有出现设备，请尝试开启手机的定位功能。（在某些 Android 版本中，定位设置与蓝牙功能相关联。）
 
-#. Once connected, the system will redirect you to the main screen. You can tap the music note button to play the corresponding note. The app sends the note data to the Pico board, which drives the buzzer to play the specified note based on the data.
+#. 连接成功后，系统会跳转到主界面。你可以点击音符按钮来播放对应的音符。应用会把音符数据发送给 Pico 板，Pico 板根据数据驱动蜂鸣器播放指定音符。
 
    .. image:: img/14_app_7.png
       :width: 90%

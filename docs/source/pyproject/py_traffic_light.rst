@@ -1,65 +1,65 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_traffic_light:
 
 
-7.6 Building a Traffic Light Controller
+7.6 制作交通灯控制器
 ==============================================================
 
-In this project, we'll create a **Traffic Light Controller** using the Raspberry Pi Pico 2 W, three LEDs (red, yellow, green), and a 4-digit 7-segment display. This system will simulate a real traffic light sequence, displaying the remaining time for each light on the 7-segment display.
+本项目将使用 Raspberry Pi Pico 2 W、三个 LED（红、黄、绿）和一个四位数码管制作一个 **交通灯控制器**。该系统会模拟真实的交通灯时序，并在数码管上显示每盏灯的剩余时间。
 
-* **Red light**: Traffic should stop if it sees a flashing red light, equivalent to a stop sign.
-* **Yellow light**: A warning signal is about to turn red. Yellow lights are interpreted differently in different countries (regions).
-* **Green light**: Allows traffic to move in the indicated direction.
+* **红灯**：看到闪烁的红灯时车辆应停车，相当于停车标志。
+* **黄灯**：提示信号灯即将变红的警告信号。不同国家（地区）对黄灯的理解有所不同。
+* **绿灯**：允许车辆按指示方向通行。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -68,7 +68,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -88,39 +88,39 @@ You can also buy them separately from the links below.
         - |link_led_buy|
 
 
-**Understanding the Components**
+**了解各器件**
 
-* **LEDs**: Represent the traffic lights. We'll control them to simulate the standard traffic light sequence.
-* **4-Digit 7-Segment Display**: Shows the countdown timer for each light.
-* **74HC595 Shift Register**: Allow us to control multiple outputs (segments and digits of the display) using fewer GPIO pins on the Pico.
+* **LED**：代表交通灯。我们将控制它们来模拟标准的交通灯时序。
+* **四位数码管**：显示每盏灯的倒计时。
+* **74HC595 移位寄存器**：让我们能用 Pico 上更少的 GPIO 引脚控制多个输出（数码管的段和位）。
 
 
-**Schematic**
+**原理图**
 
 |sch_traffic_light|
 
 
-* This circuit is based on the :ref:`py_74hc_4dig` with the addition of 3 LEDs.
-* The 3 red, yellow and green LEDs are connected to GP7~GP9 respectively.
+* 该电路基于 :ref:`py_74hc_4dig`，并增加了 3 个 LED。
+* 红、黄、绿 3 个 LED 分别连接到 GP7~GP9。
 
-**Wiring**
+**接线**
 
 
 |wiring_traffic_light| 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script that:
+我们将编写一个 MicroPython 脚本，它可以：
 
-* Controls the traffic light sequence.
-* Displays the countdown timer on the 7-segment display.
-* Uses shift registers to control the display.
+* 控制交通灯时序。
+* 在数码管上显示倒计时。
+* 使用移位寄存器控制显示。
 
 .. note::
 
-    * Open the ``7.6_traffic_light.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``7.6_traffic_light.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -234,46 +234,43 @@ We'll write a MicroPython script that:
         print("Program stopped.")
 
 
-When the code runs, the green LED will light up first, and the display will show a countdown from 30.
-After 30 seconds, the yellow LED will light up, and the display will count down from 5.
-Then, the red LED will light up, and the display will count down from 30.
-The cycle repeats indefinitely.
+代码运行后，绿色 LED 先点亮，数码管从 30 开始倒计时。30 秒后，黄色 LED 点亮，数码管从 5 开始倒计时。接着红色 LED 点亮，数码管从 30 开始倒计时。该循环不断重复。
 
-**Understanding the Code**
+**代码解析**
 
-#. Imports and Initialization:
+#. 导入与初始化：
 
-   * ``machine``: Provides access to hardware-related functions.
-   * ``utime``: Offers time-related functions.
-   * ``Timer``: Used for creating hardware timers.
+   * ``machine``：提供对硬件相关功能的访问。
+   * ``utime``：提供与时间相关的函数。
+   * ``Timer``：用于创建硬件定时器。
 
-#. LED Initialization:
+#. LED 初始化：
 
-   Defines GPIO pins for the red, yellow, and green LEDs. Initializes each pin as an output.
+   定义红、黄、绿 LED 所用的 GPIO 引脚，并将每个引脚初始化为输出。
 
    .. code-block:: python
 
         led_pins = [7, 8, 9]  # Green, Yellow, Red LEDs connected to GP7, GP8, GP9
         leds = [machine.Pin(pin, machine.Pin.OUT) for pin in led_pins]
 
-#. Traffic Light Timings:
+#. 交通灯时序：
 
-   Specifies the duration (in seconds) for each traffic light state.
+   指定每种交通灯状态的持续时间（单位：秒）。
 
    .. code-block:: python
 
         light_time = [30, 5, 30]  # [Green, Yellow, Red]
 
-#. Display Functions:
+#. 显示函数：
 
-   * ``display_digit(digit)``: Activates a specific digit on the display.
-   * ``shift_out(data)``: Sends data to the shift register.
-   * ``display_number(num)``: Breaks down the number into digits and displays them using multiplexing.
+   * ``display_digit(digit)``：激活数码管上的某一位。
+   * ``shift_out(data)``：将数据发送到移位寄存器。
+   * ``display_number(num)``：将数字拆分为各个位，并用动态扫描方式显示。
 
-#. ``update_leds(state)`` Function:
+#. ``update_leds(state)`` 函数：
 
-   * Updates the LED states based on the current traffic light state.
-   * Turns off all LEDs and then turns on the LED corresponding to the current state.
+   * 根据当前交通灯状态更新 LED 状态。
+   * 先熄灭所有 LED，再点亮与当前状态对应的 LED。
 
    .. code-block:: python
 
@@ -283,11 +280,11 @@ The cycle repeats indefinitely.
                 leds[i].value(0)
             leds[state].value(1)
 
-#. ``timer_callback(t)`` Function:
+#. ``timer_callback(t)`` 函数：
 
-   * Timer interrupt callback function.
-   * Decrements the counter every second.
-   * When the counter reaches zero, it cycles to the next traffic light state and resets the counter.
+   * 定时器中断回调函数。
+   * 每秒将计数器减 1。
+   * 当计数器减到 0 时，切换到下一个交通灯状态并重置计数器。
 
    .. code-block:: python
 
@@ -299,29 +296,29 @@ The cycle repeats indefinitely.
                 counter = light_time[current_state]  # Reset counter for the new state
                 update_leds(current_state)
 
-#. Main Execution:
+#. 主程序：
 
-   * Initial Variables: Sets the initial state to green and initializes the counter.
+   * 初始变量：将初始状态设为绿灯，并初始化计数器。
 
      .. code-block:: python
 
         counter = light_time[0]  # Start with green light duration
         current_state = 0  # 0 = Green, 1 = Yellow, 2 = Red
    
-   * Initialize the Timer: Creates a periodic timer that triggers every 1000 milliseconds (1 second) and calls timer_callback.
+   * 初始化定时器：创建一个周期定时器，每 1000 毫秒（1 秒）触发一次并调用 timer_callback。
 
 
      .. code-block:: python
 
         timer = Timer(period=1000, mode=Timer.PERIODIC, callback=timer_callback)
    
-   * Set Initial LED State: Ensures the correct LED is lit at the start.
+   * 设置初始 LED 状态：确保启动时点亮正确的 LED。
 
      .. code-block:: python
 
         update_leds(current_state)
 
-   * Main Loop: Enters an infinite loop displaying the countdown timer. Handles a keyboard interrupt (e.g., Ctrl+C) to safely deinitialize the timer and exit.
+   * 主循环：进入无限循环，显示倒计时。处理键盘中断（例如 Ctrl+C），以安全地反初始化定时器并退出。
 
 
      .. code-block:: python
@@ -333,26 +330,26 @@ The cycle repeats indefinitely.
             timer.deinit()
             print("Program stopped.")
 
-**Experimenting Further**
+**拓展实验**
 
-* Adjust Timing:
+* 调整时序：
 
-  Change the ``light_time`` list to adjust the durations for each light.
+  修改 ``light_time`` 列表，调整每盏灯的持续时间。
 
-* Add Pedestrian Crossing:
+* 添加人行横道信号：
 
-  Implement buttons and additional LEDs to simulate pedestrian crossing signals.
+  加入按键和额外的 LED，模拟人行横道信号。
 
-* Improve Display:
+* 改进显示：
 
-  Modify the code to add features like blinking the LED when time is almost up.
+  修改代码，添加诸如时间将尽时让 LED 闪烁之类的功能。
 
-* Simulate Real Traffic Lights:
+* 模拟真实交通灯：
 
-  Add more complex sequences, such as left-turn signals or multiple intersections.
+  添加更复杂的时序，例如左转信号或多个路口。
 
-**Conclusion**
+**小结**
 
-You've successfully built a Traffic Light Controller using the Raspberry Pi Pico 2 W! This project demonstrates how microcontrollers can be used to control hardware components like LEDs and displays, and how timers and interrupts can create real-time applications.
+你已成功用 Raspberry Pi Pico 2 W 制作出交通灯控制器！本项目演示了如何用微控制器控制 LED 和显示屏等硬件器件，以及如何用定时器和中断构建实时应用。
 
-Feel free to expand upon this project, adding new features or integrating it into a larger system.
+你可以随意扩展本项目，添加新功能或将其集成到更大的系统中。

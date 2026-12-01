@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_tilt:
 
 
-2.6 Tilt It！
+2.6 倾斜它！
 ==========================
 
 |img_tilt|
 
-In this lesson, we'll learn how to use a tilt switch with the Raspberry Pi Pico 2 W to detect changes in orientation. A tilt switch is a simple device that can sense whether it is upright or tilted, making it useful for applications like motion detection, orientation sensing, or as a trigger based on position.
+本课中，我们将学习如何使用倾斜开关配合 Raspberry Pi Pico 2 W 检测方向变化。倾斜开关是一种简单的器件，可以感知自身是直立还是倾斜，因此适用于运动检测、方向感应，或作为基于位置的触发装置。
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -77,37 +77,37 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Circuit Diagram**
+**电路图**
 
 |sch_tilt|
 
-* **When Upright (Switch Closed)**:
+* **直立时（开关闭合）**：
 
-  * The tilt switch connects **3.3V** directly to **GP14**.
-  * The GPIO pin reads **HIGH** (1).
+  * 倾斜开关将 **3.3V** 直接连接到 **GP14**。
+  * GPIO 引脚读取到 **高电平** （1）。
 
-* **When Tilted (Switch Open)**:
+* **倾斜时（开关断开）**：
 
-  * The tilt switch disconnects **3.3V** from **GP14**.
-  * The pull-down resistor pulls **GP14** to **GND**.
-  * The GPIO pin reads **LOW** (0).
+  * 倾斜开关将 **3.3V** 与 **GP14** 断开。
+  * 下拉电阻将 **GP14** 拉向 **GND**。
+  * GPIO 引脚读取到 **低电平** （0）。
 
 * :ref:`cpn_tilt`
 
-**Wiring**
+**接线**
 
 |wiring_tilt|
 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a simple MicroPython program that detects the state of the tilt switch and prints a message when the switch is tilted.
+我们将编写一个简单的 MicroPython 程序，检测倾斜开关的状态，并在开关倾斜时打印信息。
 
 .. note::
 
-    * Open the ``2.6_tilt_switch.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``2.6_tilt_switch.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
     
 
 .. code-block:: python
@@ -123,32 +123,32 @@ We'll write a simple MicroPython program that detects the state of the tilt swit
             print("Tilt detected!")
             utime.sleep(1)  # Delay to avoid multiple rapid detections
 
-When the code is running, you will observe the following phenomenon:
+运行代码后，你将观察到以下现象：
 
-* Keep the tilt switch upright; no message should appear. 
-* Tilt the breadboard or switch; "Tilt detected!" should appear in the console.
+* 让倾斜开关保持竖直，此时不应出现任何信息。
+* 倾斜面包板或开关，控制台中应出现“Tilt detected!”。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``import machine``: Gives us access to the hardware components.
-   * ``import utime``: Allows us to use time-related functions.
+   * ``import machine``：让我们能访问硬件组件。
+   * ``import utime``：让我们可以使用与时间相关的函数。
 
-#. Initialize the Tilt Switch Pin:
+#. 初始化倾斜开关引脚：
 
-   * ``tilt_switch = machine.Pin(14, machine.Pin.IN)``: Sets up GP14 as an input pin.
+   * ``tilt_switch = machine.Pin(14, machine.Pin.IN)``：将 GP14 设为输入引脚。
 
-#. Main Loop:
+#. 主循环：
 
-   * ``while True``: Creates an infinite loop to continuously check the tilt switch state.
-   * ``if tilt_switch.value() == 0``: Checks if the GPIO pin reads LOW (0), indicating the switch is tilted.
-   * ``print("Tilt detected!")``: Outputs a message when the tilt is detected.
-   * ``utime.sleep(1)``: Adds a 1-second delay to debounce the switch and prevent multiple detections.
+   * ``while True``：创建无限循环，持续检测倾斜开关状态。
+   * ``if tilt_switch.value() == 0``：检查 GPIO 引脚是否读到低电平（0），表示开关已倾斜。
+   * ``print("Tilt detected!")``：检测到倾斜时输出一条信息。
+   * ``utime.sleep(1)``：加入 1 秒延时，为开关消抖并避免重复检测。
 
-**Alternative Wiring: Using Internal Pull-Down Resistor**
+**另一种接线方式：使用内部下拉电阻**
 
-The Raspberry Pi Pico 2 W allows us to enable internal pull-up or pull-down resistors, eliminating the need for an external resistor.
+Raspberry Pi Pico 2 W 允许启用内部上拉或下拉电阻，从而省去外部电阻。
 
 .. code-block:: python
 
@@ -163,20 +163,19 @@ The Raspberry Pi Pico 2 W allows us to enable internal pull-up or pull-down resi
             print("Tilt detected!")
             utime.sleep(1)
 
-By enabling the internal pull-down resistor (``machine.Pin.PULL_DOWN``), the GPIO pin defaults to LOW when no voltage is applied.
-When the tilt switch is upright (closed), it connects 3.3V to GP14, and the pin reads HIGH (1).
+启用内部下拉电阻（``machine.Pin.PULL_DOWN``）后，没有施加电压时 GPIO 引脚默认处于低电平。当倾斜开关竖直（闭合）时，它把 3.3V 接到 GP14，引脚读到高电平（1）。
 
-**Practical Applications**
+**实际应用**
 
-* **Orientation Detection**: Determine if a device is upright or tilted.
-* **Motion-Triggered Events**: Activate alarms, notifications, or actions when movement is detected.
-* **Interactive Projects**: Use as an input to control games or installations that respond to tilting.
+* **姿态检测**：判断设备是竖直还是倾斜状态。
+* **动作触发事件**：检测到移动时激活报警、通知或动作。
+* **互动项目**：作为输入来控制响应倾斜的游戏或装置。
 
-**Experimenting Further**
+**拓展实验**
 
-* Add an LED Indicator:
+* 添加 LED 指示：
 
-Connect an LED to another GPIO pin (e.g., GP15) with a suitable resistor. Modify the code to light up the LED when a tilt is detected.
+用合适的电阻将一个 LED 连接到另一个 GPIO 引脚（例如 GP15）。修改代码，在检测到倾斜时点亮该 LED。
 
 .. code-block:: python
 
@@ -194,10 +193,10 @@ Connect an LED to another GPIO pin (e.g., GP15) with a suitable resistor. Modify
         else:
             led.value(0)  # Turn off the LED
 
-* Use with Other Sensors:
+* 与其他传感器配合：
 
-  Combine the tilt switch with other sensors like buttons or light sensors for more complex interactions.
+  将倾斜开关与按键或光敏传感器等其他传感器组合，实现更复杂的交互。
 
-**Conclusion**
+**小结**
 
-By incorporating a tilt switch into your Raspberry Pi Pico 2 W projects, you can add a new dimension of interactivity based on orientation and movement. Understanding how to read digital inputs from sensors like the tilt switch expands your ability to create dynamic and responsive electronics.
+在 Raspberry Pi Pico 2 W 项目中加入倾斜开关，就能基于姿态和移动为项目增添新的交互维度。掌握如何读取倾斜开关这类传感器的数字输入，可以提升你制作动态、响应式电子装置的能力。

@@ -1,60 +1,60 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_somato_controller:
 
 
-7.11 Building a Somatosensory Controller
+7.11 制作体感控制器
 ============================================
 
-In this exciting project, we'll create a **Somatosensory Controller** using the Raspberry Pi Pico 2 W, an MPU6050 accelerometer and gyroscope module, and a servo motor. This device captures human motion—specifically the tilt of your hand—and translates it into movement of the servo motor. This technology is similar to that used in robotics and remote operation systems, such as surgical robots or robotic arms.
+在这个有趣的项目中，我们将使用 Raspberry Pi Pico 2 W、MPU6050 加速度计与陀螺仪模块以及舵机制作一个 **体感控制器**。该设备采集人体动作——具体说是手的倾斜——并将其转换为舵机的运动。这项技术类似机器人技术和远程操作系统中使用的技术，例如手术机器人或机械臂。
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -63,7 +63,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_mpu6050`
@@ -74,37 +74,37 @@ You can also buy them separately from the links below.
         - 1
         - |link_servo_buy|
 
-**Understanding the Components**
+**了解各器件**
 
-* **MPU6050 Accelerometer and Gyroscope**: A 6-axis motion tracking device that measures acceleration and angular velocity along the X, Y, and Z axes. We'll use it to detect the tilt of your hand.
-* **Servo Motor**: A motor that can be controlled to move to a specific angle. We'll use it to mimic the movement detected by the MPU6050.
+* **MPU6050 加速度计与陀螺仪**：一款 6 轴运动跟踪器件，可测量沿 X、Y、Z 轴的加速度和角速度。我们将用它检测手的倾斜。
+* **舵机**：可以控制其转到指定角度的电机。我们将用它模拟 MPU6050 检测到的动作。
 
-**Schematic**
+**原理图**
 
 |sch_somato|
 
-The MPU6050 calculates the attitude angle based on the acceleration values in each direction.
+MPU6050 根据各方向的加速度值计算姿态角。
 
-The program will control the servo to make the corresponding deflection angle as the attitude angle changes.
+随着姿态角变化，程序将控制舵机转到相应的偏转角。
 
-**Wiring**
+**接线**
 
 |wiring_somatosensory_controller| 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script that:
+我们将编写一个 MicroPython 脚本，它可以：
 
-* Reads accelerometer data from the MPU6050.
-* Calculates the tilt angle of your hand.
-* Controls the servo motor to mimic the tilt.
+* 从 MPU6050 读取加速度计数据。
+* 计算手的倾斜角度。
+* 控制舵机模拟该倾斜。
 
 .. note::
 
-    * Open the ``7.11_somatosensory_controller.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
-    * Here you need to use the ``imu.py`` and ``vector3d.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``7.11_somatosensory_controller.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+    * 这里你需要使用 ``imu.py`` 和 ``vector3d.py``，请检查它们是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 .. code-block:: python
 
@@ -153,20 +153,18 @@ We'll write a MicroPython script that:
         servo.deinit()
         print("Program stopped.")
 
-After the program starts, tilt your hand up and down.
-The servo motor should mimic the tilt by moving correspondingly.
-Observe how the servo responds to your hand movements.
+程序启动后，上下倾斜你的手。舵机应相应地运动来模拟倾斜。观察舵机如何响应你手部的动作。
 
-**Understanding the Code**
+**代码解析**
 
-#. Initialization:
+#. 初始化：
 
-   * **I2C Communication**: Set up to read data from the MPU6050.
-   * **Servo Motor PWM**: Initialized on GP15 with a frequency of 50Hz.
+   * **I2C 通信**：初始化以从 MPU6050 读取数据。
+   * **舵机 PWM**：在 GP15 上初始化，频率为 50Hz。
 
-#. Angle Calculation:
+#. 角度计算：
 
-   * ``get_tilt_angle()``: Calculates the tilt angle based on accelerometer readings. The angle is adjusted to be between 0 and 180 degrees.
+   * ``get_tilt_angle()``：根据加速度计读数计算倾斜角度。角度被调整到 0 到 180 度之间。
 
    .. code-block:: python
 
@@ -178,10 +176,10 @@ Observe how the servo responds to your hand movements.
             angle = math.atan2(y, z) * (180 / math.pi)
             return angle + 90  # Adjust angle to range from 0 to 180
 
-#. Servo Control:
+#. 舵机控制：
 
-   * ``angle_to_duty(angle)``: Converts the angle to the appropriate PWM duty cycle for the servo motor.
-   * Duty Cycle Calculation: The servo expects pulses between 0.5ms (0 degrees) and 2.5ms (180 degrees) at 50Hz.
+   * ``angle_to_duty(angle)``：将角度转换为舵机合适的 PWM 占空比。
+   * 占空比计算：舵机期望在 50Hz 下接收 0.5ms（0 度）到 2.5ms（180 度）的脉冲。
 
    .. code-block:: python
 
@@ -192,13 +190,13 @@ Observe how the servo responds to your hand movements.
             duty_u16 = int(duty_cycle / 100 * 65535)
             return duty_u16
 
-#. Main Loop:
+#. 主循环：
 
-   * Reads the tilt angle.
-   * Adjusts the angle to ensure it's within 0 to 180 degrees.
-   * Sets the servo position accordingly.
-   * Includes a short delay to prevent jitter.
-   * Captures a keyboard interrupt to deinitialize the servo safely.
+   * 读取倾斜角度。
+   * 调整角度，确保其在 0 到 180 度之间。
+   * 相应地设置舵机位置。
+   * 包含一小段延时，防止抖动。
+   * 捕获键盘中断，安全地反初始化舵机。
 
    .. code-block:: python
 
@@ -216,45 +214,45 @@ Observe how the servo responds to your hand movements.
             servo.deinit()
             print("Program stopped.")
 
-**Troubleshooting**
+**故障排除**
 
-* Servo Not Moving:
+* 舵机不转：
 
-  * Check that the servo is powered correctly.
-  * Ensure the signal wire is connected to GP15.
-  * Verify that the grounds are connected between the Pico and the servo.
+  * 检查舵机供电是否正确。
+  * 确保信号线连接到 GP15。
+  * 确认 Pico 与舵机之间已共地连接。
 
-* Inaccurate Movements:
+* 动作不准确：
 
-  * Make sure the MPU6050 is securely attached and not shaking excessively.
-  * Adjust the angle calculations if needed.
+  * 确保 MPU6050 固定牢靠，不会剧烈晃动。
+  * 如有需要，调整角度计算。
 
-* Program Errors:
+* 程序报错：
 
-  * Ensure that imu.py and vector3d.py are correctly uploaded.
-  * Check for typos or indentation errors in the code.
+  * 确保 imu.py 和 vector3d.py 已正确上传。
+  * 检查代码中是否有拼写错误或缩进错误。
 
-**Extensions and Enhancements**
+**拓展与增强**
 
-* Control Multiple Servos:
+* 控制多个舵机：
 
-  * Add more servos to control additional axes of movement.
-  * Expand the code to handle rotation around other axes.
+  * 增加更多舵机，以控制更多的运动轴。
+  * 扩展代码，以处理绕其他轴的旋转。
 
-* Wireless Communication:
+* 无线通信：
 
-  Use Bluetooth or Wi-Fi modules to transmit sensor data to another device controlling the servos.
+  使用蓝牙或 Wi-Fi 模块将传感器数据传送到另一台控制舵机的设备。
 
-* Data Smoothing:
+* 数据平滑：
 
-  Implement filters (e.g., Kalman filter) to smooth out sensor readings.
+  实现滤波器（例如卡尔曼滤波）来平滑传感器读数。
 
-* Visual Feedback:
+* 视觉反馈：
 
-  Add an OLED or LCD display to show real-time angle data.
+  添加 OLED 或 LCD 显示屏，显示实时角度数据。
 
-**Conclusion**
+**小结**
 
-You've successfully built a Somatosensory Controller that captures human motion and translates it into mechanical movement. This project demonstrates how sensors and actuators can work together to create interactive systems, similar to those used in robotics and remote operations.
+你已成功制作出一个采集人体动作并将其转换为机械运动的体感控制器。本项目演示了传感器与执行器如何协同工作来构建交互系统，类似机器人和远程操作中使用的系统。
 
-Feel free to enhance this project by adding more features or integrating it into larger systems.
+你可以随意通过添加更多功能或将其集成到更大的系统中来增强本项目。

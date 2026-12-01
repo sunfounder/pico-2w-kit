@@ -1,47 +1,47 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_pump:
 
-DC Water Pump
+直流水泵
 ================
 
 |img_pump|
 
-This pump operates as a DC motor, running at 3V and drawing a current of 100mA. When powered, it pulls water in through the bottom of its plastic casing and expels it through the outlet pipe. To function correctly, the pump must always remain submerged in water. Note that reversing the polarity will not turn it into an intake pump; it will continue to pump water outward.
+该水泵作为直流电机工作，运行电压为 3V，电流为 100mA。通电后，水从塑料外壳底部吸入，并从出水管排出。为正常工作，水泵必须始终浸没在水中。请注意，反接极性不会使其变为进水泵，它仍会继续向外排水。
 
-This submersible pump is highly user-friendly, making it an excellent choice for beginners to create projects such as fountains or automated plant watering systems!
+这款潜水泵非常易于使用，是初学者制作喷泉或自动浇花系统等项目的绝佳选择！
 
-**Features**
+**特性**
 
-* **Voltage Scope**: DC 3 ~ 4.5V
-* **Operating Current**: 120 ~ 180mA
-* **Power**: 0.36 ~ 0.91W
-* **Max Water Head**: 0.35 ~ 0.55M
-* **Max Flow Rate**: 80 ~ 100 L/H
-* **Continuous Working Life**: 100 hours
-* **Water Fing Grade**: IP68
-* **Driving Mode**: DC, Magnetic Driving
-* **Material**: Engineering Plastic
-* **Outlet Outside Diameter**: 7.8 mm
-* **Outlet Inside Diameter**: 6.5 mm
-* It is a submersible pump and should be used that way. It tends to heat too much that there's a risk of overheating if you turn it on unsubmerged.
-* It comes with a 25cm male wire, allowing for easy insertion into a breadboard.
+* **电压范围**：DC 3 ~ 4.5V
+* **工作电流**：120 ~ 180mA
+* **功率**：0.36 ~ 0.91W
+* **最大扬程**：0.35 ~ 0.55M
+* **最大流量**：80 ~ 100 L/H
+* **连续工作寿命**：100 小时
+* **防水等级**：IP68
+* **驱动方式**：直流、磁力驱动
+* **材质**：工程塑料
+* **出水口外径**：7.8 mm
+* **出水口内径**：6.5 mm
+* 它是潜水泵，应按潜水泵的方式使用。如果未浸入水中就通电，它容易过热，存在过热风险。
+* 它配有 25cm 公头线，便于插入面包板。
 
 
-**Example**
+**示例**
 
-* :ref:`py_pump` (For MicroPython User)
-* :ref:`py_iot_sunfounder_controller_plant` (For MicroPython User)
-* :ref:`ar_pump` (For Arduino User)
+* :ref:`py_pump` （适用于 MicroPython 用户）
+* :ref:`py_iot_sunfounder_controller_plant` （适用于 MicroPython 用户）
+* :ref:`ar_pump` （适用于 Arduino 用户）

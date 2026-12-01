@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_button:
 
-Button
+按键
 ==========
 
 |img_button|
 
-Buttons are commonly used components for controlling electronic devices, typically functioning as switches to open or close circuits. While buttons come in various sizes and shapes, the one used here is a 6mm mini push-button, as shown in the images below.
+按键是常用于控制电子设备的元件，通常作为开关来接通或断开电路。按键有各种尺寸和形状，这里使用的是 6mm 迷你轻触按键，如下图所示。
 
-In this button, pin 1 is internally connected to pin 2, and pin 3 is connected to pin 4. To complete a circuit, you only need to connect either pin 1 or pin 2 to either pin 3 or pin 4.
+该按键内部 1 号引脚与 2 号引脚相连，3 号引脚与 4 号引脚相连。要接通电路，只需将 1 号或 2 号引脚中的任意一个，与 3 号或 4 号引脚中的任意一个相连即可。
 
-The following is the internal structure of a button. The symbol on the right below is usually used to represent a button in circuits. 
+下图为按键的内部结构。右下方的符号在电路中通常用来表示按键。
 
 |img_button_symbol|
 
-Since the pin 1 is connected to pin 2, and pin 3 to pin 4, when the button is pressed, the 4 pins are connected, thus closing the circuit.
+由于 1 号引脚与 2 号引脚相连、3 号引脚与 4 号引脚相连，当按键被按下时，4 个引脚连通，从而接通电路。
 
 |img_button2|
 
@@ -36,11 +36,11 @@ Since the pin 1 is connected to pin 2, and pin 3 to pin 4, when the button is pr
 
 .. :ref:`Reading Button Value`
 
-**Example**
+**示例**
 
-* :ref:`py_button` (For MicroPython User)
-* :ref:`py_iot_mqtt_publish` (For MicroPython User)
-* :ref:`ar_button` (For Arduino User)
+* :ref:`py_button` （适用于 MicroPython 用户）
+* :ref:`py_iot_mqtt_publish` （适用于 MicroPython 用户）
+* :ref:`ar_button` （适用于 Arduino 用户）
 
 .. * :ref:`per_button` (For Piper Make User)
 .. * :ref:`per_rainbow_light` (For Piper Make User)

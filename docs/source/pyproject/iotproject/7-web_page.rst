@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_iot_web_server:
 
-8.7 Setup a Web Server
+8.7 搭建 Web 服务器
 ====================================
 
 
-In this article, you will learn how to make Pico 2 W a web server that allows you to operate the circuit and get readings from the sensor from a browser.
+在本文中，你将学习如何把 Pico 2 W 变成一个 Web 服务器，让你可以从浏览器操作电路并获取传感器读数。
 
 |setup_web|
 
-**1. Required Components**
+**1. 所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,11 +65,11 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
-        - 4(1-330Ω, 2-220Ω, 1-10KΩ)
+        - 4（1-330Ω，2-220Ω，1-10KΩ）
         - |link_resistor_buy|
     *   - 6
         - :ref:`cpn_rgb`
@@ -84,61 +84,58 @@ You can also buy them separately from the links below.
         - 1
         -  
     *   - 9
-        - Power Pack
+        - 电池盒
         - 1
         -  
 
-**2. Build the Circuit**
+**2. 搭建电路**
 
     .. warning:: 
         
-        Make sure your Li-po Charger Module is connected as shown in the diagram. Otherwise, a short circuit will likely damage your Power Pack and circuitry.
+        确保锂电池充电模块按图示连接正确。否则很可能发生短路，损坏电池盒和电路。
 
 .. image:: img/wiring/7.web_page_bb.png
     :width: 800
 
 
-**3. Run the Code**
+**3. 运行代码**
 
     .. note::
 
-        Before running the code, you need to make sure you have ``do_connect.py`` and ``secrets.py`` scripts in your Pico 2 W, if not please refer to :ref:`py_iot_access` to create them.
+        运行代码前，你需要确保 Pico 2 W 中有 ``do_connect.py`` 和 ``secrets.py`` 脚本，如果没有请参考 :ref:`py_iot_access` 创建。
 
-#. Open the ``7_web_page.py`` file under the path of ``pico-2w-kit-main/micropython/iot``.
-#. Click the **Run current script** button or press F5 to run it. After successful connection, you will see the IP of Pico 2 W.
+#. 打开 ``pico-2w-kit-main/micropython/iot`` 路径下的 ``7_web_page.py`` 文件。
+#. 点击 **Run current script** 按钮或按 F5 运行。连接成功后，你将看到 Pico 2 W 的 IP。
 
     .. image:: img/7_web_server.png
 
-#. Enter the IP address of the Pico 2 W into your browser to access the web page built for this project. Click any button to change the color of the RGB LEDs and refresh the temperature and humidity.
+#. 在浏览器中输入 Pico 2 W 的 IP 地址，即可访问为本项目构建的网页。点击任意按钮可改变 RGB LED 的颜色，并刷新温度和湿度。
 
     .. image:: img/web-1.png
         :width: 500
 
-#. If you want this script to be able to boot up, you can save it to the Raspberry Pi Pico 2 W as ``main.py``.
+#. 如果你希望此脚本能够开机自动运行，可以将其保存为 ``main.py`` 到 Raspberry Pi Pico 2 W 中。
 
-**How it works?**
+**工作原理**
 
-This project requires a network connection,  use the  :ref:`py_iot_access` method to connect to the network. 
+本项目需要网络连接，请使用 :ref:`py_iot_access` 中的方法连接到网络。
 
 .. code-block:: python
 
     from secrets import *
     from do_connect import *
     
-from do_connect import * : This imports the `do_connect()` function, which contains the logic for connecting to Wi-Fi using the `network` module. Once the `do_connect()` function is called, it will connect to the Wi-Fi network specified in `secrets.py`. If the connection fails, it will raise an exception; if successful, the next step will proceed.
+from do_connect import \*：这条语句导入 `do_connect()` 函数，其中包含使用 `network` 模块连接 Wi-Fi 的逻辑。调用 `do_connect()` 函数后，它会连接到 `secrets.py` 中指定的 Wi-Fi 网络。如果连接失败，会抛出异常；如果成功，则继续执行下一步。
 
-from secrets import * :  The `secrets.py` file is typically a separate file used to store your Wi-Fi SSID, password, and other sensitive information (such as API keys). This helps avoid embedding sensitive information directly in the main code file. 
+from secrets import \*：`secrets.py` 文件通常是一个单独的文件，用于存放 Wi-Fi SSID、密码以及其他敏感信息（例如 API Key）。这样可以避免将敏感信息直接嵌入主代码文件中。
 
-The web page you are visiting is actually hosted on some server, and the socket on the server will send the web page to us when we visit it.
-A socket is the way a server can listen for a client that wants to connect to it. 
+你访问的网页实际上托管在某个服务器上，当我们访问时，服务器上的 socket 会把网页发送给我们。socket 是服务器监听想要连接它的客户端的方式。
 
-In this project, Pico 2 W is your server, and your computer is accessing the web page hosted on Pico 2 W through a browser.
+在本项目中，Pico 2 W 就是你的服务器，你的电脑通过浏览器访问托管在 Pico 2 W 上的网页。
 
-First we create a socket, which requires an IP address and a |link_port|.
-The network connection and the way to get the IP are described in :ref:`py_iot_access`. And for port, we use 80.
-After setting up the socket, return it and use it for the next step.
+首先我们创建一个 socket，它需要一个 IP 地址和一个 |link_port|。网络连接以及获取 IP 的方法在 :ref:`py_iot_access` 中介绍。至于端口，我们使用 80。设置好 socket 后，将其返回并用于下一步。
 
-`socket library - Python Docs <https://docs.python.org/3/library/socket.html>`_ 
+`socket 库 - Python 文档 <https://docs.python.org/3/library/socket.html>`_ 
 
 .. code-block:: python
 
@@ -153,8 +150,7 @@ After setting up the socket, return it and use it for the next step.
         print(connection)
         return(connection)
 
-Then, set up your web service where the socket you set up earlier will be used.
-The following code will allow your Pico 2 W to receive access requests from your browser.
+然后，设置你的 Web 服务，这里会用到前面设置的 socket。下面的代码将使你的 Pico 2 W 能够接收来自浏览器的访问请求。
 
 .. code-block:: python
 
@@ -164,10 +160,10 @@ The following code will allow your Pico 2 W to receive access requests from your
             request = client.recv(1024)
             client.close()
 
-Next, you need an html page to send to the visitor. This example stores a simple html page in the form of characters in the variable ``html``.
+接下来，你需要一个 html 页面发送给访问者。本例将简单的 html 页面以字符串的形式存储在变量 ``html`` 中。
 
 .. note:: 
-    If you want to be able to write your own html, you can get help at |link_html|.
+    如果你希望自己编写 html，可以在 |link_html| 获得帮助。
 
 .. code-block:: python
 
@@ -194,7 +190,7 @@ Next, you need an html page to send to the visitor. This example stores a simple
                 """
         return html
 
-Send html page to visitor.
+向访问者发送 html 页面。
 
 .. code-block:: python
     :emphasize-lines: 5,6
@@ -208,7 +204,7 @@ Send html page to visitor.
             client.close()
 
 
-The page can be accessed through your browser if you combine the above parts. If you want to see the effect, run the code below with thonny.
+把上面的部分组合起来，即可通过浏览器访问该页面。如果想看效果，请用 thonny 运行下面的代码。
 
 .. code-block:: python
 
@@ -268,10 +264,9 @@ The page can be accessed through your browser if you combine the above parts. If
 
 
 
-When you run the code above, you will see that it displays only a web page, does not allow you to control RGB LEDs, nor does it show sensor readings.
-The web service needs to be refined further.
+运行上面的代码后，你会发现它只显示一个网页，既不能控制 RGB LED，也不显示传感器读数。Web 服务还需要进一步完善。
 
-The first thing we need to know is what information the server receives when the browser accesses the web page. Therefore, change ``serve()`` slightly to print ``request``.
+我们首先需要知道的是，当浏览器访问网页时，服务器收到了什么信息。因此，稍微修改 ``serve()`` 以打印 ``request``。
 
 .. code-block:: python
     :emphasize-lines: 5,6
@@ -286,7 +281,7 @@ The first thing we need to know is what information the server receives when the
             client.send(html)
             client.close()
 
-Re-run the script and the Shell will print the following message when we press a key on the web page.
+重新运行脚本，当我们在网页上按下按键时，Shell 将打印以下消息。
 
 .. code-block:: 
 
@@ -295,10 +290,9 @@ Re-run the script and the Shell will print the following message when we press a
     b'GET /blue? HTTP/1.1\r\nHost: 192.168.18.162\r\nConnection: keep-alive.......q=0.5\r\n\r\n'
     b'GET /favicon.ico HTTP/1.1\r\nHost: 192.168.18.162\r\nConnection: keep-alive.......q=0.5\r\n\r\n'
 
-They are too long to read!!! 
+它们太长了，根本读不过来！！！
 
-But all we really need is the small piece of information in front of ``/red?``, ``/blue?``.
-It tells us which button was pressed. So we refined ``serve()`` a bit to extract the keystroke information.
+但我们真正需要的只是 ``/red?``、``/blue?`` 前面的那一小段信息。它告诉我们按下了哪个按键。因此我们对 ``serve()`` 做了一点改进，以提取按键信息。
 
 .. code-block:: python
     :emphasize-lines: 6,7,8,9
@@ -317,7 +311,7 @@ It tells us which button was pressed. So we refined ``serve()`` a bit to extract
             client.send(html)
             client.close()
 
-Re-run the program and the Shell will print the following message when we press a key on the web page.
+重新运行程序，当我们在网页上按下按键时，Shell 将打印以下消息。
 
 .. code-block:: 
 
@@ -328,7 +322,7 @@ Re-run the program and the Shell will print the following message when we press 
     /off?
     /favicon.ico
 
-Then, we just need to change the color of the RGB LED according to the value of ``request``.
+然后，我们只需根据 ``request`` 的值改变 RGB LED 的颜色。
 
 .. code-block:: python
 
@@ -365,9 +359,7 @@ Then, we just need to change the color of the RGB LED according to the value of 
             client.send(html)
             client.close()
 
-The last thing is to display the thermistor value on the web page (see :ref:`py_temp` for details on using the thermistor).
-This part is actually done by modifying the text on the html.
-We set the parameters in the ``webpage(value)`` function and simply change the incoming parameters to change the number displayed on the web page.
+最后一件事是在网页上显示热敏电阻的值（热敏电阻的使用详见 :ref:`py_temp`）。这部分实际上是通过修改 html 上的文字来实现的。我们在 ``webpage(value)`` 函数中设置参数，只需改变传入的参数就能改变网页上显示的数字。
 
 .. code-block:: python
     :emphasize-lines: 30,31

@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 11:  Understanding and Controlling an RGB LED in MicroPython
+第 11 课：在 MicroPython 中理解并控制 RGB LED
 ==========================================================================
 
-This tutorial covers controlling an RGB LED using the SunFounder Kepler Kit and Raspberry Pi Pico W:
+本教程介绍使用 SunFounder Kepler 套件和 Raspberry Pi Pico W 控制 RGB LED：
 
-* **RGB LED Control**: Explains controlling RGB LED colors with PWM, emphasizing the use of separate resistors for each color channel.
-* **Wiring Diagram and Setup**: Detailed diagram for connecting the RGB LED and resistors to GPIO pins 13, 14, and 15 on the Pico W.
-* **Code Explanation**: Code setup for PWM control of red, green, and blue channels, adjusting brightness and colors.
-* **Practical Demonstration**: Shows how to change RGB LED colors by controlling each color channel.
-* **Homework Assignment**: Create a program that prompts for a color and adjusts the RGB LED to display it using PWM.
+* **RGB LED 控制**：讲解使用 PWM 控制 RGB LED 的颜色，强调每个颜色通道要使用独立的电阻。
+* **接线图与设置**：详细图示如何将 RGB LED 和电阻连接到 Pico W 的 GPIO 引脚 13、14 和 15。
+* **代码解析**：PWM 控制红、绿、蓝通道的代码设置，调节亮度和颜色。
+* **实际演示**：演示如何通过控制每个颜色通道来改变 RGB LED 的颜色。
+* **课后作业**：编写程序，提示输入一种颜色，并用 PWM 调节 RGB LED 显示该颜色。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

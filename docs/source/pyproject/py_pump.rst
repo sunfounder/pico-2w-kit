@@ -1,77 +1,74 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_pump:
 
-3.6 Pumping
+3.6 抽水
 =======================
 
 
-In this lesson, we'll learn how to control a **small water pump** using the Raspberry Pi Pico 2 W 
-and an **TA6586 motor driver**. A small centrifugal pump can be used for projects like automatic 
-plant watering systems or creating miniature water features. Controlling the pump is similar to 
-controlling a DC motor, as it uses the same principles.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 和 **TA6586 电机驱动** 控制 **小型水泵**。小型离心泵可用于自动浇花系统或制作微型水景等项目。控制水泵与控制直流电机类似，原理相同。
 
-Its power component is an electric motor, driven in exactly the same way as a normal motor.
+它的动力部件是一台电动机，驱动方式与普通电机完全相同。
 
 * :ref:`cpn_pump`
 * :ref:`cpn_motor`
 * :ref:`cpn_ta6586`
 * :ref:`cpn_power_module`
 
-**Important Notes Before You Begin**
+**开始前的重要提示**
 
-* **Pump Setup**: Connect the tubing to the pump's outlet. Submerge the pump in water before powering it on.
-* **Avoid Dry Running**: Ensure the pump is always submerged. Running the pump dry can cause overheating and damage the motor.
-* **Prevent Clogging**: If you're using the pump for watering plants, make sure the water is free of debris to prevent clogging.
-* **Priming the Pump**: If water doesn't come out initially, there might be air trapped in the tubing. You may need to prime the pump by allowing water to flow through to remove air bubbles.
+* **水泵安装**：把软管连接到水泵的出水口。通电前先将水泵浸入水中。
+* **避免空转**：确保水泵始终浸在水中。空转会使其过热并损坏电机。
+* **防止堵塞**：如果用这个水泵给植物浇水，请确保水中没有杂质，以免堵塞。
+* **给水泵排气**：如果一开始不出水，可能是软管中藏有空气。你可能需要让水先流一遍，排出气泡。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -80,7 +77,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_ta6586`
@@ -91,7 +88,7 @@ You can also buy them separately from the links below.
         - 1
         -  
     *   - 7
-        - Power Pack
+        - 电池盒
         - 1
         -  
     *   - 8
@@ -100,33 +97,33 @@ You can also buy them separately from the links below.
         -  
 
 
-**Important Notes Before You Begin**
+**开始前的重要提示**
 
-* **Pump Setup**: Connect the tubing to the pump's outlet. Submerge the pump in water before powering it on.
-* **Avoid Dry Running**: Ensure the pump is always submerged. Running the pump dry can cause overheating and damage the motor.
-* **Prevent Clogging**: If you're using the pump for watering plants, make sure the water is free of debris to prevent clogging.
-* **Priming the Pump**: If water doesn't come out initially, there might be air trapped in the tubing. You may need to prime the pump by allowing water to flow through to remove air bubbles.
+* **水泵安装**：把软管连接到水泵的出水口。通电前先将水泵浸入水中。
+* **避免空转**：确保水泵始终浸在水中。空转会使其过热并损坏电机。
+* **防止堵塞**：如果用这个水泵给植物浇水，请确保水中没有杂质，以免堵塞。
+* **给水泵排气**：如果一开始不出水，可能是软管中藏有空气。你可能需要让水先流一遍，排出气泡。
 
-**Schematic**
+**原理图**
 
 |sch_pump|
 
 
-**Wiring**
+**接线**
 
-In this circuit, you will see that the button is connected to the RUN pin. This is because the motor is operating with too much current, which may cause the Pico to disconnect from the computer, and the button needs to be pressed (for the Pico's **RUN** pin to receive a low level) to reset.
+在这个电路中，你会看到按键连接到 RUN 引脚。这是因为电机工作时电流过大，可能导致 Pico 与电脑断开连接，此时需要按下按键（让 Pico 的 **RUN** 引脚接收到低电平）来复位。
 
 |wiring_pump|
 
-**Code**
+**代码**
 
 .. note::
 
-    * Open the ``3.6_pumping.py`` file under the path of ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click "Run Current Script" or simply press F5 to run it.
+    * 打开路径 ``pico-2w-kit-main/micropython`` 下的 ``3.6_pumping.py`` 文件，或把这段代码复制到 Thonny 中，然后点击 "Run Current Script" 或直接按 F5 运行。
 
-    * Don't forget to click on the "MicroPython (Raspberry Pi Pico)" interpreter in the bottom right corner. 
+    * 别忘了点击右下角的 "MicroPython (Raspberry Pi Pico)" 解释器。
 
-    * For detailed tutorials, please refer to :ref:`open_run_code_py`.
+    * 详细教程请参考 :ref:`open_run_code_py`。
 
 
 .. code-block:: python
@@ -144,27 +141,27 @@ In this circuit, you will see that the button is connected to the RUN pin. This 
         motor2A.low()
 
 
-When the code is running, the pump starts working and you will see water flowing out of the tube at the same time.
+运行代码后，水泵开始工作，你会同时看到水从软管中流出。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Access to hardware-related functions.
-   * ``utime``: Time-related functions for delays.
+   * ``machine``：用于访问与硬件相关的函数。
+   * ``utime``：用于延时的与时间相关的函数。
 
-#. Initialize Control Pins:
+#. 初始化控制引脚：
 
-   ``motor1A`` and ``motor2A`` control the pump via the TA6586.
+   ``motor1A`` 和 ``motor2A`` 通过 TA6586 控制水泵。
 
    .. code-block:: python
 
       motor1A = machine.Pin(14, machine.Pin.OUT)
       motor2A = machine.Pin(15, machine.Pin.OUT)
 
-#. Start the Pump:
+#. 启动水泵：
 
-   Sets the pump to run in one direction by applying a high signal to motor1A and a low signal to motor2A.
+   通过给 motor1A 高电平、给 motor2A 低电平，使水泵朝一个方向运转。
 
    .. code-block:: python
 
@@ -173,37 +170,37 @@ When the code is running, the pump starts working and you will see water flowing
 
 
 
-**Troubleshooting Tips**
+**故障排除提示**
 
-* Pump Doesn't Start:
+* 水泵不启动：
 
-  * Check all wiring connections.
-  * Make sure the pump is submerged in water.
+  * 检查所有接线连接。
+  * 确保水泵已浸入水中。
 
-* Pico Becomes Unresponsive:
+* Pico 无响应：
 
-  * If the Pico disconnects or the program stops, you may need to reset it.
-  * Use the reset connection by momentarily connecting the RUN pin to GND.
+  * 如果 Pico 断开连接或程序停止，你可能需要复位它。
+  * 把 RUN 引脚短暂连接到 GND 来完成复位。
 
-* Pump Continues Running After Stopping the Script:
+* 停止脚本后水泵仍在运行：
 
-  * The last state of the GPIO pins remains unchanged after stopping the script.
-  * Reset the Pico to stop the pump by connecting RUN to GND.
+  * 停止脚本后，GPIO 引脚会保持最后的状态不变。
+  * 将 RUN 连接到 GND 复位 Pico，即可停止水泵。
 
   |wiring_run_reset|
 
-**Safety Precautions**
+**安全注意事项**
 
-* Electrical Safety:
+* 用电安全：
 
-  * Be cautious when working with water and electronics.
-  * Keep the Pico and other electronic components away from water to prevent damage or injury.
+  * 同时操作水和电子器件时要格外小心。
+  * 让 Pico 和其他电子元件远离水，以免损坏设备或造成伤害。
 
-* Pump Care:
+* 水泵保养：
 
-  * Do not let the pump run dry.
-  * Clean the pump regularly if using it with water that may contain particles.
+  * 不要让水泵空转。
+  * 如果使用可能含有颗粒的水，请定期清洗水泵。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control a small water pump using the Raspberry Pi Pico 2 W and an TA6586 motor driver. This setup can be the foundation for projects like automated plant watering systems or miniature fountains.
+在本课中，你学会了用 Raspberry Pi Pico 2 W 和一个 TA6586 电机驱动模块控制小型水泵。这套装置可以作为自动浇花系统或微型喷泉等项目的基础。

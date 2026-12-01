@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_74hc_led:
 
-5.1 Using the 74HC595 Shift Register
+5.1 使用 74HC595 移位寄存器
 ===========================================================
 
-In this lesson, we'll learn how to use the **74HC595 shift register** to control multiple LEDs with just a few GPIO pins on the Raspberry Pi Pico 2 W. The 74HC595 is an integrated circuit (IC) that allows you to expand the number of digital outputs using a serial input. This is incredibly useful when you want to control many outputs but have limited GPIO pins available.
+本课中，我们将学习如何使用 **74HC595 移位寄存器**，仅用 Raspberry Pi Pico 2 W 上少量 GPIO 引脚控制多个 LED。74HC595 是一款集成电路（IC），可以通过串行输入扩展数字输出的数量。当你需要控制很多输出但可用 GPIO 引脚有限时，这非常有用。
 
 * :ref:`cpn_74hc595`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -79,42 +79,42 @@ You can also buy them separately from the links below.
         - 1
         - |link_74hc595_buy|
 
-**Understanding the 74HC595 Shift Register**
+**认识 74HC595 移位寄存器**
 
-The **74HC595** is an 8-bit serial-in, parallel-out shift register with output latches. It has the ability to take serial data input and convert it into parallel output, allowing you to control 8 outputs using only 3 GPIO pins from the Pico.
+**74HC595** 是一款带输出锁存器的 8 位串入并出移位寄存器。它能够接收串行数据输入并将其转换为并行输出，因此你只需使用 Pico 的 3 个 GPIO 引脚就能控制 8 路输出。
 
-**Key Pins on the 74HC595:**
+**74HC595 的关键引脚：**
 
 |img_74jc595_pin|
 
-* **DS (Pin 14)**: Serial Data Input
-* **SHCP (Pin 11)**: Shift Register Clock Input
-* **STCP (Pin 12)**: Storage Register Clock Input (Latch Pin)
-* **OE (Pin 13)**: Output Enable (Active Low, connect to GND)
-* **MR (Pin 10)**: Master Reset (Active Low, connect to 3.3V)
-* **Q0-Q7 (Pins 15, 1-7)**: Parallel Outputs
-* **VCC (Pin 16)**: Connect to 3.3V
-* **GND (Pin 8)**: Connect to GND
+* **DS（引脚 14）**：串行数据输入
+* **SHCP（引脚 11）**：移位寄存器时钟输入
+* **STCP（引脚 12）**：存储寄存器时钟输入（锁存引脚）
+* **OE（引脚 13）**：输出使能（低电平有效，接 GND）
+* **MR（引脚 10）**：主复位（低电平有效，接 3.3V）
+* **Q0-Q7（引脚 15、1-7）**：并行输出
+* **VCC（引脚 16）**：接 3.3V
+* **GND（引脚 8）**：接 GND
 
-**Schematic**
+**原理图**
 
 |sch_74hc_led|
 
 
-**Wiring**
+**接线**
 
 
 |wiring_74hc_led|
 
-**Writing the Code**
+**编写代码**
 
-We'll write a program that controls the LEDs connected to the 74HC595 shift register by sending serial data from the Pico. The LEDs will light up one after another in a sequence.
+我们将编写一个程序，通过从 Pico 发送串行数据来控制连接到 74HC595 移位寄存器的 LED。LED 会依次逐个点亮。
 
 .. note::
 
-    * You can open the file ``5.1_microchip_74hc595.ino`` under the path of ``pico-2w-kit-main/arduino/5.1_microchip_74hc595``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 你可以打开 ``pico-2w-kit-main/arduino/5.1_microchip_74hc595`` 路径下的 ``5.1_microchip_74hc595.ino`` 文件。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 .. code-block:: arduino
@@ -166,16 +166,15 @@ We'll write a program that controls the LEDs connected to the 74HC595 shift regi
     delay(500);
   }
 
-After uploading the code, the LEDs connected to the 74HC595 should light up one after another, following the patterns defined in ``datArray``.
-After all LEDs are turned on, they will turn off in sequence.
+上传代码后，连接到 74HC595 的 LED 会按照 ``datArray`` 中定义的模式依次逐个点亮。所有 LED 点亮后，它们会依次熄灭。
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining Control Pins:
+#. 定义控制引脚：
 
-   * ``DS (Data Serial Input)``: Receives the serial data.
-   * ``SHCP (Shift Register Clock Input)``: Controls the shifting of data into the register.
-   * ``STCP (Storage Register Clock Input)``: Controls the latching of data to the output pins.
+   * ``DS (Data Serial Input)``：接收串行数据。
+   * ``SHCP (Shift Register Clock Input)``：控制把数据移入寄存器。
+   * ``STCP (Storage Register Clock Input)``：控制将数据锁存到输出引脚。
 
    .. code-block:: arduino
 
@@ -183,10 +182,10 @@ After all LEDs are turned on, they will turn off in sequence.
       const int SHCP = 1; // GPIO 1 -> SHCP (Pin 11)
       const int STCP = 2; // GPIO 2 -> STCP (Pin 12)
 
-#. Creating Data Patterns:
+#. 创建数据模式：
 
-   * An array ``datArray`` holds different binary patterns to control the LEDs.
-   * Each bit represents the state of an LED (1 for on, 0 for off).
+   * 数组 ``datArray`` 保存不同的二进制模式，用于控制 LED。
+   * 每一位代表一个 LED 的状态（1 表示点亮，0 表示熄灭）。
 
    .. code-block:: arduino
 
@@ -202,9 +201,9 @@ After all LEDs are turned on, they will turn off in sequence.
         0b11111111  // All LEDs on
       };
   
-#. Setup Function:
+#. Setup 函数：
 
-   Sets the ``DS``, ``SHCP``, and ``STCP`` pins as outputs to send data to the shift register.
+   将 ``DS``、``SHCP`` 和 ``STCP`` 引脚设为输出，以便向移位寄存器发送数据。
 
    .. code-block:: arduino
 
@@ -215,21 +214,21 @@ After all LEDs are turned on, they will turn off in sequence.
         pinMode(STCP, OUTPUT);
       }
 
-#. Loop Function: The ``for`` loop cycles through each pattern in the ``datArray`` array.
+#. 循环函数：``for`` 循环依次遍历 ``datArray`` 数组中的每个模式。
 
-   * Shifting Out Data:
+   * 移出数据：
 
-     * ``shiftOut`` sends the byte of data one bit at a time.
-     * ``MSBFIRST`` indicates that the most significant bit is sent first.
+     * ``shiftOut`` 一次发送一位数据。
+     * ``MSBFIRST`` 表示先发送最高位。
 
      .. code-block:: arduino
 
         shiftOut(DS, SHCP, MSBFIRST, datArray[num]);
 
-   * Latching Data:
+   * 锁存数据：
 
-     * Setting ``STCP`` ``LOW`` prepares the shift register for new data.
-     * After shifting out the data, setting ``STCP`` ``HIGH`` latches the data to the output pins, updating the LED states.
+     * 将 ``STCP`` 置为 ``LOW``，使移位寄存器准备好接收新数据。
+     * 移出数据后，将 ``STCP`` 置为 ``HIGH`` 可将数据锁存到输出引脚，从而更新 LED 的状态。
 
      .. code-block:: arduino
 
@@ -237,13 +236,13 @@ After all LEDs are turned on, they will turn off in sequence.
         // shiftOut(...)
         digitalWrite(STCP, HIGH);
 
-   * Delay:
+   * 延时：
    
-     ``delay(500);`` adds a half-second pause between each pattern for visibility.
+     ``delay(500);`` 在每个模式之间增加半秒的停顿，以便观察。
 
-   * Turning Off LEDs: 
+   * 关闭 LED：
      
-     After cycling through all patterns, turns off all LEDs by sending 0b00000000.
+     遍历完所有模式后，发送 0b00000000 关闭所有 LED。
 
      .. code-block:: arduino
 
@@ -252,41 +251,41 @@ After all LEDs are turned on, they will turn off in sequence.
         digitalWrite(STCP, HIGH);
         delay(500);
 
-**Troubleshooting**
+**故障排除**
 
-* No LEDs Lighting Up:
+* LED 都不亮：
 
-  * Check all wiring connections.
-  * Ensure the 74HC595 is properly powered.
-  * Verify that the GPIO pins on the Pico are correctly connected to the shift register.
+  * 检查所有接线连接。
+  * 确认 74HC595 已正确供电。
+  * 确认 Pico 上的 GPIO 引脚与移位寄存器连接正确。
 
-* Incorrect LED Behavior:
+* LED 显示异常：
 
-  * Double-check the binary patterns in ``datArray``.
-  * Ensure that the resistors are correctly placed to limit current to the LEDs.
+  * 仔细检查 ``datArray`` 中的二进制模式。
+  * 确保电阻放置正确，以限制流过 LED 的电流。
 
-**Further Exploration**
+**进一步探索**
 
-* Controlling Other Devices:
+* 控制其他设备：
 
-  Use the 74HC595 to control relays, motors, or other high-power devices.
+  使用 74HC595 控制继电器、电机或其他大功率设备。
 
-* Chaining Shift Registers:
+* 级联移位寄存器：
 
-  Connect multiple 74HC595s in series to control even more outputs with the same three GPIO pins.
+  将多个 74HC595 串联起来，用同样的三个 GPIO 引脚控制更多输出。
 
-* Creating LED Patterns:
+* 创建 LED 图案：
 
-  Design and implement more complex LED animations and patterns by modifying the datArray.
+  通过修改 datArray 设计并实现更复杂的 LED 动画和图案。
 
-* Integrating with Sensors:
+* 与传感器集成：
 
-  Combine the shift register with various sensors to create responsive and interactive systems.
+  将移位寄存器与各种传感器结合，构建可响应、可交互的系统。
 
-* Building a LED Matrix Display:
+* 制作 LED 点阵显示屏：
 
-  Use multiple shift registers to build a larger LED matrix for displays or signage.
+  使用多个移位寄存器搭建更大的 LED 点阵，用于显示画面或广告牌。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use the 74HC595 shift register with the Raspberry Pi Pico to control multiple LEDs using just three GPIO pins. This technique allows you to expand the number of digital outputs, enabling more complex and interactive projects without the need for additional GPIO resources. By understanding how to send serial data and latch it into parallel outputs, you can efficiently manage multiple actuators, displays, or other peripherals in your electronics projects.
+本课中，你学习了如何配合 Raspberry Pi Pico 使用 74HC595 移位寄存器，仅用三个 GPIO 引脚控制多个 LED。这项技术可以扩展数字输出的数量，让你无需额外的 GPIO 资源就能实现更复杂、更具交互性的项目。理解了如何发送串行数据并将其锁存为并行输出，你就能在电子项目中高效地管理多个执行器、显示屏或其他外设。

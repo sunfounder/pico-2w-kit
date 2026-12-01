@@ -1,16 +1,16 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_rgb:
 
@@ -19,30 +19,30 @@ RGB LED
 
 |img_rgb|
     
-RGB LEDs can emit light in a wide range of colors. Each RGB LED combines three individual LEDs—red, green, and blue—encased in a transparent or semi-transparent plastic shell. By adjusting the input voltage to each of the three pins, different colors are produced through color mixing. In fact, this allows the RGB LED to generate up to 16,777,216 unique color combinations.
+RGB LED 可以发出多种颜色的光。每个 RGB LED 将红、绿、蓝三个独立的 LED 组合在透明或半透明的塑料外壳中。通过调节三个引脚各自的输入电压，可以混合出不同的颜色。事实上，这使 RGB LED 最多可产生 16,777,216 种独特的颜色组合。
 
 |img_rgb_light|
 
-RGB LEDs can be categorized into common anode and common cathode ones. In this kit, the latter is used. The **common cathode**, or CC, means to connect the cathodes of the three LEDs. After you connect it with GND and plug in the three pins, the LED will flash the corresponding color. 
+RGB LED 可分为共阳和共阴两种。本套件使用的是后者。 **共阴** （CC）是指将三个 LED 的阴极连接在一起。将其与 GND 连接并插上三个引脚后，LED 就会闪烁相应的颜色。
 
-Its circuit symbol is shown as figure.
+其电路符号如图所示。
 
 |img_rgb_symbol| 
 
-An RGB LED has 4 pins: the longest pin is the common cathode pin, which is usually connected to GND, the left pin next to the longest pin is Red, and the 2 pins on the right are Green and Blue.
+RGB LED 有 4 个引脚：最长的引脚是共阴极引脚，通常连接到 GND，紧邻最长引脚左侧的引脚是红色，右侧的 2 个引脚分别是绿色和蓝色。
 
 |img_rgb_pin|
 
 
-**Features**
+**特性**
 
-* Color: Tri-Color (Red/Green/Blue)
-* Common Cathode
-* 5mm Clear Round Lens
-* Forward Voltage: Red: DC 2.0 - 2.2V; Blue&Green: DC 3.0 - 3.2V (IF=20mA)
-* 0.06 Watts DIP RGB LED
-* Luminance Brighter Up To +20%
-* Viewing Angle: 30°
+* 颜色：三色（红/绿/蓝）
+* 共阴极
+* 5mm 透明圆头
+* 正向压降：红色：DC 2.0 - 2.2V；蓝绿：DC 3.0 - 3.2V（IF=20mA）
+* 0.06 瓦 DIP RGB LED
+* 亮度最高提升 +20%
+* 视角：30°
 
 
 .. Example
@@ -51,11 +51,11 @@ An RGB LED has 4 pins: the longest pin is the common cathode pin, which is usual
 .. :ref:`Colorful Light`
 
 
-**Example**
+**示例**
 
-* :ref:`py_rgb` (For MicroPython User)
-* :ref:`py_fruit_piano` (For MicroPython User)
-* :ref:`py_iot_web_server` (For MicroPython User)
-* :ref:`ar_rgb` (For Arduino User)
+* :ref:`py_rgb` （适用于 MicroPython 用户）
+* :ref:`py_fruit_piano` （适用于 MicroPython 用户）
+* :ref:`py_iot_web_server` （适用于 MicroPython 用户）
+* :ref:`ar_rgb` （适用于 Arduino 用户）
 
 .. * :ref:`per_rainbow_light` (For Piper Make User)

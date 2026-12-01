@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_pump:
 
-3.6 Controlling a Water Pump
+3.6 控制水泵
 =============================
 
-In this lesson, we'll learn how to control a **small water pump** using the Raspberry Pi Pico 2 W and an **TA6586 motor driver**. A small centrifugal pump can be used for projects like automatic plant watering systems or creating miniature water features. Controlling the pump is similar to controlling a DC motor, as it uses the same principles.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 和 **TA6586 电机驱动** 控制 **小型水泵**。小型离心泵可用于自动浇花系统或制作微型水景等项目。控制水泵与控制直流电机类似，原理相同。
 
 * :ref:`cpn_pump`
 * :ref:`cpn_motor`
 * :ref:`cpn_ta6586`
 * :ref:`cpn_power_module`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_ta6586`
@@ -77,7 +77,7 @@ You can also buy them separately from the links below.
         - 1
         -  
     *   - 7
-        - Power Pack
+        - 电池盒
         - 1
         -  
     *   - 8
@@ -86,28 +86,28 @@ You can also buy them separately from the links below.
         -  
 
 
-**Schematic**
+**原理图**
 
 |sch_pump|
 
 
-**Wiring**
+**接线**
 
 .. note::
 
-    * Since pump require a high current, we use a Li-po Charger module to power the motor here for safety reasons.
-    * Make sure your Li-po Charger Module is connected as shown in the diagram. Otherwise, a short circuit will likely damage your Power Pack and circuitry.
+    * 由于水泵需要较大电流，出于安全考虑，这里使用锂电池充电模块为电机供电。
+    * 请确保锂电池充电模块按图示连接。否则短路很可能损坏你的电源组件和电路。
 
 
 |wiring_pump|
 
-**Code**
+**代码**
 
 .. note::
 
-    * You can open the file ``3.6_pumping.ino`` under the path of ``pico-2w-kit-main/arduino/3.6_pumping``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 你可以在 ``pico-2w-kit-main/arduino/3.6_pumping`` 路径下打开文件 ``3.6_pumping.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
     
 .. code-block:: Arduino
@@ -130,49 +130,49 @@ You can also buy them separately from the links below.
 
 
 
-After the code is run, the pump starts working and you will see water flowing out of the tube at the same time.
-* This cycle repeats indefinitely.
-* If water doesn't flow initially, make sure the pump is submerged, and there are no air bubbles in the tubing.
+运行代码后，水泵开始工作，同时可以看到水从管子里流出。
+* 此循环会无限重复。
+* 如果一开始不出水，请确认水泵已浸入水中，且管路中没有气泡。
 
 
-**Safety Precautions**
+**安全注意事项**
 
-* Water and Electricity:
+* 水与电：
 
-  * Be extremely careful to keep water away from the Pico and other electronic components.
-  * Ensure all connections are secure and insulated if necessary.
+  * 务必格外小心，避免水接触到 Pico 和其他电子元件。
+  * 确保所有连接牢固，必要时做好绝缘。
 
-* Power Supply:
+* 电源：
 
-  * Use a power supply that matches the pump's voltage requirements (typically 3V-6V).
-  * Do not power the pump directly from the Pico's 3.3V pin.
+  * 使用符合水泵电压要求（通常为 3V-6V）的电源。
+  * 不要直接从 Pico 的 3.3V 引脚为水泵供电。
 
-* Current Draw:
+* 电流消耗：
 
-  * Pumps can draw significant current.
-  * Ensure your power source can handle the pump's current requirements.
+  * 水泵的工作电流可能较大。
+  * 确保电源能够满足水泵的电流需求。
 
-* Resetting the Pico:
+* 复位 Pico：
 
-  If you encounter issues uploading code after running the pump, you can manually reset the Pico by connecting the RUN pin to GND momentarily.
+  如果在运行水泵后上传代码出现问题，可以暂时将 RUN 引脚与 GND 短接来手动复位 Pico。
 
   |wiring_run_reset|
 
-**Further Exploration**
+**进一步探索**
 
-* Automated Plant Watering:
+* 自动浇花：
 
-  Incorporate soil moisture sensors to automate the watering process based on soil dryness.
+  加入土壤湿度传感器，根据土壤干燥程度自动浇水。
 
-* PWM Speed Control:
+* PWM 调速：
 
-  Use Pulse Width Modulation (PWM) to control the pump's speed by varying the voltage.
+  使用脉宽调制（PWM），通过改变电压来控制水泵转速。
 
-* Timing and Scheduling:
+* 定时与调度：
 
-  Implement more complex timing using real-time clocks or schedulers.
+  使用实时时钟或调度器实现更复杂的定时。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control a small water pump using the Raspberry Pi Pico and the TA6586 motor driver. This technique can be used in various projects like automated plant watering systems, fountains, or hydroponic setups.
+本课中，你学习了如何使用 Raspberry Pi Pico 和 TA6586 电机驱动控制小型水泵。这一技术可用于自动浇花系统、喷泉或水培装置等各种项目。
 

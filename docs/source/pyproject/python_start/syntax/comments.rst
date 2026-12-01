@@ -1,35 +1,34 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Comments
+注释
 =============
 
-The comments in the code help us understand the code, make the entire code more readable and comment out part of the code during testing, so that this part of the code does not run.
+代码中的注释有助于我们理解代码，让整个代码更具可读性，并且在测试时注释掉部分代码，使这部分代码不运行。
 
-Single-line Comment
+单行注释
 ----------------------------
 
-Single-line comments in MicroPython begin with #, and the following text is considered a comment until the end of the line. Comments can be placed before or after the code.
+MicroPython 中的单行注释以 # 开头，其后的文本直到该行结束都被视为注释。注释可以放在代码之前或之后。
 
 .. code-block:: python
 
     print("hello world") #This is a annotationhello world
 
->>> %Run -c $EDITOR_CONTENT
-hello world
+>>> %Run -c $EDITOR_CONTENT hello world
 
-Comments are not necessarily text used to explain the code. You can also comment out part of the code to prevent micropython from running the code.
+注释不一定是用来说明代码的文字。你也可以注释掉部分代码，让 MicroPython 不运行该段代码。
 
 
 .. code-block:: python
@@ -37,13 +36,12 @@ Comments are not necessarily text used to explain the code. You can also comment
     #print("Can't run it！")
     print("hello world") #This is a annotationhello world
 
->>> %Run -c $EDITOR_CONTENT
-hello world
+>>> %Run -c $EDITOR_CONTENT hello world
 
-Multi-line comment
+多行注释
 ------------------------------
 
-If you want to comment on multiple lines, you can use multiple # signs.
+如果要注释多行，可以使用多个 # 符号。
 
 .. code-block:: python
 
@@ -52,12 +50,11 @@ If you want to comment on multiple lines, you can use multiple # signs.
     #more than just one line
     print("Hello, World!")
 
->>> %Run -c $EDITOR_CONTENT
-Hello, World!
+>>> %Run -c $EDITOR_CONTENT Hello, World!
 
-Or, you can use multi-line strings instead of expected.
+或者，你可以改用多行字符串来代替。
 
-Since MicroPython ignores string literals that are not assigned to variables, you can add multiple lines of strings (triple quotes) to the code and put comments in them:
+由于 MicroPython 会忽略未赋值给变量的字符串字面量，你可以在代码中添加多行字符串（三引号），并把注释写在其中：
 
 .. code-block:: python
 
@@ -68,7 +65,6 @@ Since MicroPython ignores string literals that are not assigned to variables, yo
     """
     print("Hello, World!")
 
->>> %Run -c $EDITOR_CONTENT
-Hello, World!
+>>> %Run -c $EDITOR_CONTENT Hello, World!
 
-As long as the string is not assigned to a variable, MicroPython will ignore it after reading the code and treat it as if you made a multi-line comment.
+只要字符串没有被赋值给变量，MicroPython 在读取代码后就会忽略它，并将其视作多行注释。

@@ -1,29 +1,29 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 6:  Understanding If Statements in MicroPython
+第6课：理解 MicroPython 中的 if 语句
 =================================================================
 
-This tutorial covers using if statements and conditionals in MicroPython with the Raspberry Pi Pico W:
+本教程介绍如何在 Raspberry Pi Pico W 的 MicroPython 中使用 if 语句和条件判断：
 
-* **User Input Handling**: How to get and convert user input into different data types.
-* **Basic If Statements**: Use if statements to check conditions like equality, inequality, and comparisons.
-* **Conditional Logic**: Control an LED's state (on, off, toggle) using if, elif, and else statements.
-* **Practical Demonstration**: Set up an LED circuit and control it based on user input.
-* **Homework Assignment**: Build a circuit with a potentiometer and three LEDs, lighting them up based on input ranges.
+* **处理用户输入**：如何获取用户输入并将其转换为不同的数据类型。
+* **基本 if 语句**：使用 if 语句检查相等、不等和比较等条件。
+* **条件逻辑**：使用 if、elif 和 else 语句控制 LED 的状态（点亮、熄灭、切换）。
+* **实际操作演示**：搭建 LED 电路，并根据用户输入进行控制。
+* **作业**：搭建一个包含电位器和三个 LED 的电路，根据输入范围点亮相应的 LED。
 
-**Video**
+**视频**
 
 .. raw:: html
 

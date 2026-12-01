@@ -1,27 +1,23 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Indentation
+缩进
 =============
 
-Indentation refers to the spaces at the beginning of a code line.
-Like standard Python programs, MicroPython programs usually run from top to bottom:
-It traverses each line in turn, runs it in the interpreter, and then continues to the next line,
-Just like you type them line by line in the Shell.
-A program that just browses the instruction list line by line is not very smart, though – so MicroPython, just like Python, has its own method to control the sequence of its program execution: indentation.
+缩进是指代码行开头的空格。与标准 Python 程序一样，MicroPython 程序通常从上到下运行：它依次遍历每一行，在解释器中运行，然后继续下一行，就像你在 Shell 中逐行输入一样。不过，仅仅逐行浏览指令列表的程序并不算聪明，因此 MicroPython 和 Python 一样，有自己的方法来控制程序执行的顺序：缩进。
 
-You must put at least one space before print(), otherwise an error message "Invalid syntax" will appear. It is usually recommended to standardise spaces by pressing the Tab key uniformly.
+在 print() 之前必须至少留一个空格，否则会出现 "Invalid syntax" 错误提示。通常建议统一按 Tab 键来规范空格。
 
 
 
@@ -30,12 +26,9 @@ You must put at least one space before print(), otherwise an error message "Inva
     if 8 > 5:
     print("Eight is greater than Five!")
 
->>> %Run -c $EDITOR_CONTENT
-Traceback (most recent call last):
-  File "<stdin>", line 2
-SyntaxError: invalid syntax
+>>> %Run -c $EDITOR_CONTENT Traceback (most recent call last): File "<stdin>", line 2 SyntaxError: invalid syntax
 
-You must use the same number of spaces in the same block of code, or Python will give you an error.
+同一段代码块中必须使用相同数量的空格，否则 Python 会报错。
 
 
 .. code-block:: python
@@ -44,7 +37,4 @@ You must use the same number of spaces in the same block of code, or Python will
     print("Eight is greater than Five!")
             print("Eight is greater than Five")
             
->>> %Run -c $EDITOR_CONTENT
-Traceback (most recent call last):
-  File "<stdin>", line 2
-SyntaxError: invalid syntax
+>>> %Run -c $EDITOR_CONTENT Traceback (most recent call last): File "<stdin>", line 2 SyntaxError: invalid syntax

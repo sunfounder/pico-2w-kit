@@ -1,29 +1,29 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 54: Animated Dynamic Rainbow on NeoPixel in MicroPython
+第54课：在 MicroPython 中为 NeoPixel 制作动态彩虹动画
 =============================================================================
-This tutorial covers controlling a NeoPixel array with the Raspberry Pi Pico W using MicroPython:
+本教程介绍如何使用 MicroPython 在 Raspberry Pi Pico W 上控制 NeoPixel 灯阵：
 
-* **Introduction**: Overview of an 8-LED NeoPixel array, connected to 5V, GND, and GPIO pin 0.
-* **Programming Basics**: Import ``neopixel`` and ``machine`` libraries, set up the NeoPixel object, and control individual LEDs with color.
-* **Animating the NeoPixel Array**: Code for running pixel animation with forward and backward looping for smooth effects.
-* **Advanced Animation**: Homework to create a rainbow transition using the HSV color wheel, encouraging experimentation with animations.
+* **简介**：概述 8 个 LED 的 NeoPixel 灯阵，连接到 5V、GND 和 GPIO0 引脚。
+* **编程基础**：导入 ``neopixel`` 和 ``machine`` 库，创建 NeoPixel 对象，并用颜色控制单个 LED。
+* **为 NeoPixel 灯阵制作动画**：编写前后循环跑动的像素动画代码，以获得平滑效果。
+* **进阶动画**：作业是用 HSV 色轮制作彩虹过渡效果，鼓励尝试各种动画。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_passage_counter:
 
 
-7.4 Building a Passenger Counter
+7.4 制作客流计数器
 =======================================================
 
-In this lesson, we'll create a **Passenger Counter** using a Raspberry Pi Pico 2 W, a PIR (Passive Infrared) motion sensor, and a 4-digit 7-segment display. This device will count the number of times motion is detected by the PIR sensor and display the count on the 7-segment display. This simulates how such counters are used in public places to monitor foot traffic.
+本课我们将使用 Raspberry Pi Pico 2 W、PIR（被动红外）运动传感器和四位数码管制作一个 **客流计数器**。该装置会统计 PIR 传感器检测到运动的次数，并将计数显示在数码管上。这模拟了公共场所中此类计数器用于监测人流量的方式。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -83,42 +83,42 @@ You can also buy them separately from the links below.
         - 1
         - |link_pir_buy|
 
-**Understanding the Components**
+**了解各器件**
 
-* **PIR Motion Sensor**: Detects motion by measuring infrared (IR) light radiating from objects in its field of view. When motion is detected, it outputs a HIGH signal.
-* **4-Digit 7-Segment Display**: Allows us to display numbers from 0000 to 9999. We'll use shift registers to control the display using fewer GPIO pins.
-* **74HC595 Shift Register**: This is a 8-bit serial-in, parallel-out shift register with output latche. It allows us to control multiple outputs using just a few GPIO pins.
+* **人体红外传感器（PIR）**：通过测量视野内物体辐射的红外线（IR）来检测运动。检测到运动时，它会输出高电平信号。
+* **四位数码管**：可显示 0000 到 9999 的数字。我们将使用移位寄存器，以更少的 GPIO 引脚控制显示。
+* **74HC595 移位寄存器**：这是一个 8 位串入并出移位寄存器，带有输出锁存器。它让我们只需少量 GPIO 引脚就能控制多个输出。
 
-**Schematic**
+**原理图**
 
 |sch_passager_counter| 
 
-* This circuit is based on the :ref:`py_74hc_4dig` with the addition of a PIR module.
-* The PIR will send a high signal of about 2.8s long when someone passes by.
-* The PIR module has two potentiometers: one adjusts sensitivity, the other adjusts detection distance. To make the PIR module work better, you need to turn both of them counterclockwise to the end.
+* 本电路基于 :ref:`py_74hc_4dig`，并增加了一个 PIR 模块。
+* 有人经过时，PIR 会发出约 2.8s 长的高电平信号。
+* PIR 模块上有两个电位器：一个调节灵敏度，另一个调节探测距离。为了让 PIR 模块工作得更好，需要将两者都逆时针拧到底。
 
     |img_PIR_TTE|
 
 
-**Wiring**
+**接线**
 
 
 |wiring_passager_counter| 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script that:
+我们将编写一个 MicroPython 脚本，它可以：
 
-* Detects motion using the PIR sensor.
-* Increments a counter each time motion is detected.
-* Updates the 4-digit 7-segment display with the current count.
-* Uses multiplexing to control the display.
+* 使用 PIR 传感器检测运动。
+* 每次检测到运动时，计数器加一。
+* 用当前计数更新四位数码管。
+* 使用多路复用方式控制显示。
 
 .. note::
 
-    * Open the ``7.4_passager_counter.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``7.4_passager_counter.py``，或将代码复制到 Thonny 中，然后点击 "Run" 或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -210,23 +210,20 @@ We'll write a MicroPython script that:
         # Continuously refresh the display
         display_number(count)
 
-When the code is running, the 7-segment display should initialize and show 0000.
-Move in front of the PIR sensor.
-The count displayed should increment by one each time motion is detected.
-If the count reaches 9999, it will reset to 0000.
+代码运行时，数码管应初始化并显示 0000。在 PIR 传感器前方走动，每次检测到运动时显示的计数应加一。如果计数达到 9999，将重置为 0000。
 
-**Understanding the Code**
+**代码解析**
 
-#. Imports and Pin Definitions:
+#. 导入与引脚定义：
 
-   * ``machine.Pin``: For controlling GPIO pins.
-   * ``utime``: For timing functions.
-   * Define SDI, SRCLK, and RCLK pins for controlling the shift register.
-   * Define ``pir_sensor`` on GP16 as an input pin for the PIR sensor.
+   * ``machine.Pin``：用于控制 GPIO 引脚。
+   * ``utime``：用于计时功能。
+   * 定义用于控制移位寄存器的 SDI、SRCLK 和 RCLK 引脚。
+   * 在 GP16 上定义 ``pir_sensor``，作为 PIR 传感器的输入引脚。
 
-#. Segment Codes:
+#. 段码：
 
-   * ``SEGMENT_CODES``: A list containing the binary codes for displaying digits 0-9 on a 7-segment display. Each byte represents which segments should be lit.
+   * ``SEGMENT_CODES``：一个列表，包含在数码管上显示数字 0-9 的二进制编码。每个字节表示哪些段应当点亮。
 
    .. code-block:: python
 
@@ -244,15 +241,15 @@ If the count reaches 9999, it will reset to 0000.
             0x6F   # 9
         ]
 
-#. Counter Initialization:
+#. 计数器初始化：
 
-   * ``count``: A global variable that keeps track of the number of times motion has been detected.
+   * ``count``：一个全局变量，用于记录检测到运动的次数。
 
-#. Define the ``shift_out`` Function:
+#. 定义 ``shift_out`` 函数：
 
-   * Sends 8 bits of data to the 74HC595.
-   * Shifts out the data starting from the most significant bit (MSB).
-   * Pulses the shift and register clocks appropriately.
+   * 向 74HC595 发送 8 位数据。
+   * 从最高有效位（MSB）开始移出数据。
+   * 适当地产生移位时钟和寄存器时钟脉冲。
 
    .. code-block:: python
 
@@ -265,13 +262,13 @@ If the count reaches 9999, it will reset to 0000.
                 SRCLK.high()
             RCLK.high()
 
-#. Define the ``display_digit`` Function:
+#. 定义 ``display_digit`` 函数：
 
-   * Turns off all digits.
-   * Sends the segment code for the digit.
-   * Activates the specified digit by setting its pin low.
-   * Adds a small delay to make the digit visible.
-   * Turns off the digit after displaying.
+   * 关闭所有位。
+   * 发送该数字的段码。
+   * 通过将指定位的引脚拉低来激活该位。
+   * 添加一小段延时，使该位可见。
+   * 显示完成后关闭该位。
 
    .. code-block:: python
 
@@ -284,10 +281,10 @@ If the count reaches 9999, it will reset to 0000.
             digit_pins[position].high()
 
 
-#. Define the ``display_number`` Function:
+#. 定义 ``display_number`` 函数：
 
-   * Extracts each digit from the number.
-   * Calls ``display_digit`` for each digit rapidly to create the multiplexing effect.
+   * 从数字中提取每一位。
+   * 快速对每一位调用 ``display_digit``，以产生多路复用效果。
 
    .. code-block:: python
 
@@ -303,11 +300,11 @@ If the count reaches 9999, it will reset to 0000.
             for i in range(4):
                 display_digit(i, digits[i])
 
-#. PIR Interrupt Handler:
+#. PIR 中断处理函数：
 
-   * ``pir_handler``: This function is called automatically when the PIR sensor detects motion.
-   * Increments the count variable.
-   * Resets the count to 0 if it exceeds 9999.
+   * ``pir_handler``：当 PIR 传感器检测到运动时，会自动调用该函数。
+   * 将计数变量加一。
+   * 如果计数超过 9999，则重置为 0。
 
    .. code-block:: python
 
@@ -317,67 +314,67 @@ If the count reaches 9999, it will reset to 0000.
             if count > 9999:
                 count = 0
 
-#. PIR Sensor Interrupt Setup:
+#. PIR 传感器中断设置：
 
-   ``pir_sensor.irq``: Sets up an interrupt to call ``pir_handler`` on a rising edge signal from the PIR sensor (i.e., when motion is detected).
+   ``pir_sensor.irq``：设置中断，在 PIR 传感器出现上升沿信号（即检测到运动）时调用 ``pir_handler``。
 
    .. code-block:: python
 
         pir_sensor.irq(trigger=Pin.IRQ_RISING, handler=pir_handler)
 
-#. Main Loop:
+#. 主循环：
 
-   Continuously calls ``display_number(count)`` to refresh the display with the current count.
+   持续调用 ``display_number(count)``，用当前计数刷新显示。
 
    .. code-block:: python
 
         while True:
             display_number(count)
 
-**Troubleshooting**
+**故障排除**
 
-* Display Issues:
+* 显示问题：
 
-  * If the display is not showing numbers correctly, verify the segment codes and wiring connections.
-  * Ensure that the shift register is connected properly and that data is being shifted out in the correct order.
+  * 如果数码管显示的数字不正确，请检查段码和接线连接。
+  * 确保移位寄存器连接正确，并且数据按正确顺序移出。
 
-* PIR Sensor Sensitivity:
+* PIR 传感器灵敏度：
 
-  * The PIR sensor may have adjustable potentiometers for sensitivity and delay.
-  * Adjust these to fine-tune motion detection for your environment.
-  * Note that the PIR sensor may have a short delay after detecting motion before it can detect again.
+  * PIR 传感器上可能有可调节的电位器，用于调节灵敏度和延时。
+  * 调节这些电位器，可根据你的环境微调运动检测。
+  * 请注意，PIR 传感器在检测到运动后可能有短暂延时，之后才能再次检测。
 
-* Counting Accuracy:
+* 计数准确性：
 
-  * In environments with a lot of movement, the counter may increment rapidly.
-  * Consider adding logic to debounce the PIR sensor or limit counting frequency if necessary.
+  * 在人员频繁走动的环境中，计数可能会增长得很快。
+  * 如有必要，可考虑添加逻辑对 PIR 传感器消抖，或限制计数频率。
 
-**Extensions and Enhancements**
+**拓展与增强**
 
-* Reset Button:
+* 复位按键：
 
-  Add a push button connected to another GPIO pin to reset the count to zero when pressed.
+  添加一个连接到另一个 GPIO 引脚的按键，按下时将计数复位为零。
 
-* Bidirectional Counting:
+* 双向计数：
 
-  Use two PIR sensors placed strategically to detect the direction of movement (entering or exiting) and increment or decrement the count accordingly.
+  使用两个合理布置的 PIR 传感器来检测移动方向（进入或离开），并相应地增加或减少计数。
 
-* Data Logging:
+* 数据记录：
 
-  Extend the program to log counts over time, either by storing data on the Pico or sending it to a computer for analysis.
+  扩展程序以记录一段时间内的计数，可以将数据存储在 Pico 上，也可以发送到计算机进行分析。
 
-* Display Improvements:
+* 改进显示：
 
-  Use an LCD display to show additional information such as timestamps, total counts, or messages.
+  使用 LCD 显示屏显示更多信息，例如时间戳、总计数或提示信息。
 
-* Network Connectivity:
+* 网络连接：
 
-  Connect the Pico to a network (using Wi-Fi modules like ESP8266) to send data to a server or cloud service for remote monitoring.
+  将 Pico 接入网络（使用 ESP8266 等 Wi-Fi 模块），把数据发送到服务器或云服务，实现远程监控。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to create a practical Passenger Counter using the Raspberry Pi Pico 2 W, a PIR motion sensor, and a 4-digit 7-segment display. This project demonstrates how microcontrollers can interact with sensors and output devices to collect and display data in real-time.
+本课你学习了如何使用 Raspberry Pi Pico 2 W、PIR 运动传感器和四位数码管制作一个实用的客流计数器。本项目展示了微控制器如何与传感器和输出设备交互，实时采集并显示数据。
 
-Feel free to experiment with the code and hardware to add new features or improve functionality. This project can serve as a foundation for more complex systems involving data analysis, remote monitoring, or integration with other sensors and devices.
+欢迎自行尝试修改代码和硬件，添加新功能或改进现有功能。本项目可以作为更复杂系统的基础，例如涉及数据分析、远程监控，或与其他传感器和设备集成的系统。
 
 

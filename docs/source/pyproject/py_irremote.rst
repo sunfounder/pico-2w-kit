@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_irremote:
 
 
-6.4 Using an Infrared Remote Control
+6.4 使用红外遥控器
 ==========================================================
 
-In this lesson, we'll learn how to use an **infrared (IR) remote control** and an **IR receiver module** with the Raspberry Pi Pico 2 W. This will allow us to receive and decode signals from an IR remote, enabling us to control our projects wirelessly.
+在本课中，我们将学习如何在 Raspberry Pi Pico 2 W 上使用 **红外（IR）遥控器** 和 **红外接收模块**。这样我们就能接收并解码红外遥控器发出的信号，从而实现无线控制项目。
 
 * :ref:`cpn_ir_receiver`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,39 +65,39 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_ir_receiver`
         - 1
         - |link_receiver_buy|
 
-**Understanding Infrared Communication**
+**了解红外通信**
 
-Infrared communication involves transmitting data wirelessly using infrared light. Common household devices like TVs and DVD players use IR remote controls for operation.
+红外通信是通过红外光无线传输数据的方式。电视机、DVD 播放器等常见的家用设备都使用红外遥控器进行操作。
 
-* **IR Transmitter (Remote Control):** Emits modulated infrared light when a button is pressed.
-* **IR Receiver Module:** Detects the modulated IR light and converts it into electrical signals that can be decoded.
+* **红外发射器（遥控器）**：按下按键时发出经过调制的红外光。
+* **红外接收模块：** 检测调制后的红外光，并将其转换为可解码的电信号。
 
-**Schematic**
+**原理图**
 
 |sch_irrecv|
 
-**Wiring**
+**接线**
 
 
 |wiring_irrecv|
 
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython script to receive and decode IR signals from the remote control.
+让我们编写一个 MicroPython 脚本，接收并解码遥控器发出的红外信号。
 
 .. note::
 
-    * Open the ``6.4_ir_remote_control.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
-    * Here you need to use the libraries in ``ir_rx`` folder, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 打开 ``pico-2w-kit-main/micropython`` 中的 ``6.4_ir_remote_control.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+    * 这里需要使用 ``ir_rx`` 文件夹中的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 .. code-block:: python
 
@@ -157,14 +157,14 @@ Let's write a MicroPython script to receive and decode IR signals from the remot
         ir.close()
         print("Program terminated")
 
-When you run this code and press buttons on your infrared remote control, the Thonny Shell (or any other serial monitor) will display the name of the key you pressed. For example, if you press the "PLAY" button on the remote, the Shell will show "Received Key: PLAY".
+运行这段代码并按下红外遥控器上的按键时，Thonny Shell（或其他串口监视器）会显示你所按键的名称。例如，按下遥控器上的“PLAY”按钮，Shell 会显示“Received Key: PLAY”。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``ir_rx.nec.NEC_8``: The NEC protocol decoder for 8-bit addresses.
-   * ``print_error``: Function to print error messages.
+   * ``ir_rx.nec.NEC_8``：用于 8 位地址的 NEC 协议解码器。
+   * ``print_error``：用于打印错误消息的函数。
 
    .. code-block:: python
 
@@ -173,15 +173,15 @@ When you run this code and press buttons on your infrared remote control, the Th
         from ir_rx.nec import NEC_8
         from ir_rx.print_error import print_error
 
-#. Initialize IR Receiver Pin:
+#. 初始化红外接收引脚：
 
    .. code-block:: python
 
         ir_pin = Pin(17, Pin.IN)
 
-#. Define Callback Function:
+#. 定义回调函数：
 
-   This function is called automatically when data is received. The data parameter contains the key code.
+   收到数据时该函数会被自动调用。data 参数包含按键编码。
 
    .. code-block:: python
 
@@ -192,9 +192,9 @@ When you run this code and press buttons on your infrared remote control, the Th
                 key = decode_key(data)
                 print("Received Key:", key)
 
-#. Decode Key Function:
+#. 解码按键函数：
 
-   Maps received key codes to human-readable labels.
+   将收到的按键编码映射为易读的标签。
 
    .. code-block:: python
 
@@ -226,9 +226,9 @@ When you run this code and press buttons on your infrared remote control, the Th
             }
             return key_codes.get(data, "UNKNOWN")
 
-#. Instantiate IR Receiver:
+#. 实例化红外接收器：
 
-   Sets up the IR receiver with the callback function.
+   使用回调函数设置红外接收器。
 
    .. code-block:: python
 
@@ -236,9 +236,9 @@ When you run this code and press buttons on your infrared remote control, the Th
         ir.error_function(print_error)
 
 
-#. Main Loop:
+#. 主循环：
 
-   Keeps the program running to listen for IR signals. Gracefully handles program termination.
+   让程序持续运行以监听红外信号，并优雅地处理程序终止。
 
    .. code-block:: python
 
@@ -249,14 +249,14 @@ When you run this code and press buttons on your infrared remote control, the Th
             ir.close()
             print("Program terminated")
 
-**Applications**
+**应用**
 
-* **Control Projects Wirelessly**: Use the IR remote to control LEDs, motors, or other peripherals.
-* **Build a Universal Remote Decoder**: Expand the code to handle multiple protocols or remotes.
+* **无线控制项目**：使用红外遥控器控制 LED、电机或其他外设。
+* **制作通用遥控解码器**：扩展代码以处理多种协议或多个遥控器。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use an IR receiver with the Raspberry Pi Pico 2 W to decode signals from an infrared remote control. This enables you to add wireless control to your projects using common household remotes.
+在本课中，你已学会如何在 Raspberry Pi Pico 2 W 上使用红外接收器解码红外遥控器的信号。这让你可以使用常见的家用遥控器为项目添加无线控制。
 
-* `Callback Function - Wikipedia <https://en.wikipedia.org/wiki/Callback_(computer_programming)>`_
+* `回调函数 - 维基百科 <https://en.wikipedia.org/wiki/Callback_(computer_programming)>`_
 

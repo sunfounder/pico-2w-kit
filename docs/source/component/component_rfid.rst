@@ -1,35 +1,35 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_mfrc522:
 
-MFRC522 Module
+MFRC522 模块
 ====================
 
 |img_mfrc522|
 
-The MFRC522 is an integrated chip designed for reading and writing contactless cards. Operating at a frequency of 13.56 MHz, it is a product of NXP and is known for its low voltage, low cost, and compact size, making it an excellent choice for intelligent instruments and portable handheld devices.
+MFRC522 是一款用于读写非接触式卡片的集成芯片。它以 13.56 MHz 的频率工作，是 NXP 的产品，以低电压、低成本和小尺寸著称，是智能仪器和便携式手持设备的理想选择。
 
-The MFRC522 incorporates advanced modulation and demodulation technology, supporting various 13.56 MHz passive contactless communication methods and protocols. It also features the rapid CRYPTO1 encryption algorithm for MIFARE product verification and supports high-speed two-way communication with MIFARE series cards, achieving data transmission rates of up to 424 kbit/s.
+MFRC522 采用先进的调制解调技术，支持多种 13.56 MHz 被动非接触式通信方式和协议。它还具有用于 MIFARE 产品验证的快速 CRYPTO1 加密算法，并支持与 MIFARE 系列卡的高速双向通信，数据传输速率最高可达 424 kbit/s。
 
-As a new addition to the 13.56 MHz reader chip series, the MFRC522 shares similarities with its predecessors, the MFRC500 and MFRC530, while introducing significant improvements. It communicates with the host device through a serial interface, minimizing wiring complexity. Users can choose between SPI, I2C, or UART (similar to RS232) communication modes, enabling streamlined connections, reduced PCB size, and lower overall costs.
+作为 13.56 MHz 读卡器芯片系列的新成员，MFRC522 与其前代产品 MFRC500 和 MFRC530 有相似之处，同时带来了显著的改进。它通过串行接口与主机设备通信，最大程度减少了接线复杂度。用户可以选择 SPI、I2C 或 UART（类似 RS232）通信模式，从而实现简化的连接、更小的 PCB 尺寸和更低的总体成本。
 
-* `MFRC522 Data sheet <https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf>`_
+* `MFRC522 数据手册 <https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf>`_
 
 
-**Example**
+**示例**
 
-* :ref:`py_rfid` (For MicroPython User)
-* :ref:`py_music_player` (For MicroPython User)
-* :ref:`ar_rfid` (For Arduino User)
+* :ref:`py_rfid` （适用于 MicroPython 用户）
+* :ref:`py_music_player` （适用于 MicroPython 用户）
+* :ref:`ar_rfid` （适用于 Arduino 用户）

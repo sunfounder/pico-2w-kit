@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_breadboard:
 
-Breadboard
+面包板
 ==============
 
 |img_bb|
 
-A breadboard is a platform used for prototyping electronic circuits. The term originally referred to a literal breadboard—a polished wooden board used for slicing bread. In the 1970s, the solderless breadboard (also known as a plugboard or terminal array board) was introduced, and today, the term "breadboard" typically refers to this version.
+面包板是用于搭建电路原型的平台。这个词最初指的是真正的面包板——一块用于切面包的抛光木板。20 世纪 70 年代，免焊接面包板（也称为插线板或端子阵列板）问世，如今提到“面包板”通常指的就是这种。
 
-Breadboards are used to quickly build and test circuits before finalizing a design. They feature numerous holes into which components such as ICs, resistors, and jumper wires can be inserted. The breadboard's design allows components to be easily plugged in and removed without soldering.
+面包板用于在最终确定设计之前快速搭建和测试电路。它上面有许多孔，可插入集成电路、电阻和杜邦线等元件。面包板的设计使元件无需焊接即可轻松插入和拔出。
 
-The image below illustrates the internal structure of a breadboard. While the holes on the breadboard appear to be independent, they are internally connected by metal strips to facilitate electrical connections.
+下图展示了面包板的内部结构。虽然面包板上的孔看起来彼此独立，但内部通过金属条相连，以便实现电气连接。
 
 |img_bbi|
 
-If you want to know more about breadboard, refer to: `How to Use a Breadboard - Science Buddies <https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-breadboard#pth-smd>`_
+如果你想进一步了解面包板，请参考：`如何使用面包板 - Science Buddies <https://www.sciencebuddies.org/science-fair-projects/references/how-to-use-a-breadboard#pth-smd>`_
 
 
 

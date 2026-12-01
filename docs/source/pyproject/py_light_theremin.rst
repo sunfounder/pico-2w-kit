@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_light_theremin:
 
-7.1 Creating a Light Theremin
+7.1 制作光控特雷门琴
 ====================================================
 
-In this exciting project, we'll build a **Light Theremin** using a Raspberry Pi Pico 2 W, a photoresistor, and a passive buzzer. A theremin is a unique musical instrument that is played without physical contact, producing different tones based on the position of the player's hands. While we can't replicate a traditional theremin entirely, we can simulate its functionality by using light intensity to control sound frequency.
+在这个有趣的项目中，我们将使用 Raspberry Pi Pico 2 W、光敏电阻和无源蜂鸣器制作一个 **光控特雷门琴**。特雷门琴是一种无需接触即可演奏的独特乐器，它根据演奏者手的位置发出不同的音调。虽然我们无法完全复制传统特雷门琴，但可以通过光照强度控制声音频率来模拟它的功能。
 
-* `Theremin - Wikipedia <https://en.wikipedia.org/wiki/Theremin>`_
+* `特雷门琴 - 维基百科 <https://en.wikipedia.org/wiki/Theremin>`_
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_led`
@@ -79,7 +79,7 @@ You can also buy them separately from the links below.
         - 3(1KΩ, 220Ω, 10KΩ)
         - |link_resistor_buy|
     *   - 8
-        - Passive :ref:`cpn_buzzer`
+        - 无源 :ref:`cpn_buzzer`
         - 1
         - 
     *   - 9
@@ -87,37 +87,36 @@ You can also buy them separately from the links below.
         - 1
         - |link_photoresistor_buy|
 
-**Understanding the Concept**
+**理解原理**
 
-* **Photoresistor:** A sensor that changes its resistance based on light intensity. More light decreases resistance, less light increases it.
-* **Passive Buzzer:** Requires an external signal to produce sound. We can control its frequency using Pulse Width Modulation (PWM).
-* **Transistor (S8050):** Used to amplify the current, allowing the buzzer to be driven effectively by the Pico.
+* **光敏电阻：** 一种阻值随光照强度变化的传感器。光照越强，阻值越小；光照越弱，阻值越大。
+* **无源蜂鸣器：** 需要外部信号才能发声。我们可以使用脉宽调制（PWM）来控制其频率。
+* **三极管（S8050）：** 用于放大电流，使 Pico 能够有效地驱动蜂鸣器。
 
-By reading the values from the photoresistor, we can map light intensity to sound frequency. This means moving your hand over the photoresistor will change the pitch of the sound produced by the buzzer, similar to playing a theremin.
+通过读取光敏电阻的值，我们可以将光照强度映射为声音频率。也就是说，在光敏电阻上方移动手掌会改变蜂鸣器发出声音的音高，就像演奏特雷门琴一样。
 
-**Schematic**
+**原理图**
 
 |sch_light_theremin|
 
-Before starting the project, wave your hand up and down over the photoresistor to calibrate the range of light intensity. The LED connected in GP16 is used to indicate the debugging time, and the LED is lit to indicate the start of debugging and off to indicate the end of debugging.
+在开始项目之前，请在光敏电阻上方上下挥动手掌以校准光照强度范围。连接在 GP16 上的 LED 用于指示调试时间，LED 点亮表示调试开始，熄灭表示调试结束。
 
-When GP15 outputs high level, S8050 (NPN transistor) conducts and the passive buzzer starts to sound.
+当 GP15 输出高电平时，S8050（NPN 三极管）导通，无源蜂鸣器开始发声。
 
-When the light is stronger, GP28's value is smaller; vice versa, it is larger when the light is weaker.
-By programming the value of the photoresistor to affect the frequency of the passive buzzer, a photosensitive device can be simulated.
+光照越强，GP28 的值越小；反之，光照越弱，该值越大。通过编程让光敏电阻的值影响无源蜂鸣器的频率，就可以模拟出一个光敏器件。
 
-**Wiring**
+**接线**
 
 |wiring_light_theremin|
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython program that reads the light intensity from the photoresistor, maps it to a frequency, and plays that frequency on the buzzer.
+下面我们编写一个 MicroPython 程序，读取光敏电阻的光照强度，将其映射为频率，并通过蜂鸣器播放该频率。
 
 .. note::
 
-    * Open the ``7.1_light_theremin.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``7.1_light_theremin.py``，或将代码复制到 Thonny 中，然后点击 "Run" 或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 
 .. code-block:: python
@@ -185,34 +184,34 @@ Let's write a MicroPython program that reads the light intensity from the photor
     if __name__ == "__main__":
         main()
 
-When the code is running, the LED will light up, indicating the calibration period.
+代码运行时，LED 会点亮，表示进入校准阶段。
 
-* Calibration:
+* 校准：
 
-  * Move your hand over the photoresistor during the 5-second calibration.
-  * This helps the program understand the range of light conditions.
+  * 在 5 秒校准期间，在光敏电阻上方移动手掌。
+  * 这有助于程序了解光照条件的范围。
 
-* Playing the Theremin:
+* 演奏特雷门琴：
 
-  * After calibration, the LED turns off.
-  * Move your hand over the photoresistor.
-  * The buzzer will emit tones that change pitch based on the light intensity.
-  * Experiment with different hand positions and movements to create sounds.
+  * 校准结束后，LED 熄灭。
+  * 在光敏电阻上方移动手掌。
+  * 蜂鸣器会根据光照强度发出音高变化的音调。
+  * 尝试不同的手部位置和动作来创造声音。
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Initialization:
+#. 初始化：
 
-   * **LED Indicator**: Used to signal when calibration is happening.
-   * **Photoresistor**: Reads analog values corresponding to light intensity.
-   * **Buzzer**: Controlled using PWM to generate tones at different frequencies.
+   * **LED 指示灯**：用于提示正在进行校准。
+   * **光敏电阻**：读取与光照强度对应的模拟值。
+   * **蜂鸣器**：使用 PWM 控制，产生不同频率的音调。
 
-#. Calibration Function (``calibrate()``):
+#. 校准函数（``calibrate()``）：
 
-   * Runs for 5 seconds, during which it records the minimum and maximum light values.
-   * Instructs the user to move their hand over the sensor to capture the range.
-   * Uses the LED as a visual indicator.
+   * 运行 5 秒，其间记录光照强度的最小值和最大值。
+   * 提示用户在传感器上方移动手掌，以获取取值范围。
+   * 使用 LED 作为视觉指示。
 
    .. code-block:: python
 
@@ -235,10 +234,10 @@ When the code is running, the LED will light up, indicating the calibration peri
             print("Light High:", light_high)
 
 
-#. Interval Mapping Function (``interval_mapping()``):
+#. 区间映射函数（``interval_mapping()``）：
 
-   * Maps the light sensor values to a frequency range suitable for the buzzer.
-   * Prevents division by zero errors.
+   * 将光敏传感器的值映射到适合蜂鸣器的频率范围。
+   * 防止除零错误。
 
    .. code-block:: python
 
@@ -249,10 +248,10 @@ When the code is running, the LED will light up, indicating the calibration peri
                 return out_min
             return int((x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min)
 
-#. Playing Tones (``play_tone()``):
+#. 播放音调（``play_tone()``）：
 
-   * Sets the frequency of the buzzer using PWM.
-   * If the frequency is zero or negative, turns off the buzzer.
+   * 使用 PWM 设置蜂鸣器的频率。
+   * 如果频率为零或负数，则关闭蜂鸣器。
 
    .. code-block:: python
 
@@ -264,12 +263,12 @@ When the code is running, the LED will light up, indicating the calibration peri
                 pin.freq(frequency)
                 pin.duty_u16(32768)  # 50% duty cycle
 
-#. Main Loop:
+#. 主循环：
 
-   * Continuously reads the light value from the photoresistor.
-   * Maps this value to a frequency.
-   * Plays the tone corresponding to the frequency.
-   * Includes error handling to clean up on exit.
+   * 持续读取光敏电阻的光照值。
+   * 将该值映射为频率。
+   * 播放与该频率对应的音调。
+   * 包含错误处理，在退出时进行清理。
 
    .. code-block:: python
 
@@ -287,39 +286,39 @@ When the code is running, the LED will light up, indicating the calibration peri
                 buzzer.deinit()
                 print("Program stopped.")
 
-**Experimenting Further**
+**拓展实验**
 
-* Adjust Frequency Range:
+* 调整频率范围：
 
-  Modify the values in ``interval_mapping()`` to change the pitch range. Example: Change 200, 2000 to 100, 5000 for a wider range.
+  修改 ``interval_mapping()`` 中的数值即可改变音高范围。例如：将 200, 2000 改为 100, 5000 可获得更宽的范围。
 
-* Visual Feedback:
+* 视觉反馈：
 
-  Use additional LEDs to provide visual cues corresponding to the pitch.
+  使用额外的 LED 提供与音高对应的视觉提示。
 
-* Add a Second Sensor:
+* 添加第二个传感器：
 
-  Introduce another photoresistor to control volume or another parameter.
+  再接入一个光敏电阻来控制音量或其他参数。
 
-* Create a Musical Instrument:
+* 制作乐器：
 
-  Combine with other sensors or inputs to build a more complex instrument.
+  结合其他传感器或输入设备，构建更复杂的乐器。
 
-**Understanding Limitations**
+**了解局限性**
 
-* Ambient Light:
+* 环境光：
 
-  Changes in ambient light can affect performance. Ensure consistent lighting or recalibrate as needed.
+  环境光的变化会影响效果。请保持光照稳定，或根据需要重新校准。
 
-* Sensor Sensitivity:
+* 传感器灵敏度：
 
-  The photoresistor may not respond quickly to rapid hand movements.
+  光敏电阻对快速的手部动作可能响应不够及时。
 
-* Sound Quality:
+* 音质：
 
-  Passive buzzers have limited sound quality. For better audio, consider using an active speaker with a DAC output.
+  无源蜂鸣器的音质有限。如需更好的音质，可考虑使用带 DAC 输出的有源扬声器。
 
-**Conclusion**
+**小结**
 
-You've successfully created a Light Theremin using the Raspberry Pi Pico 2 W! This project demonstrates how sensors and actuators can be combined to create interactive and fun experiments. Keep exploring and modifying the project to enhance your understanding and creativity.
+你已经成功用 Raspberry Pi Pico 2 W 制作出一个光控特雷门琴！本项目展示了如何将传感器和执行器结合起来，创造出有趣且可交互的实验。请继续探索和修改这个项目，以提升你的理解和创造力。
 

@@ -1,60 +1,60 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_joystick:
 
-4.1 Reading Values from a Joystick
+4.1 读取摇杆数值
 ==================================
 
-In this lesson, we'll learn how to use a **joystick** with the Raspberry Pi Pico 2 W to read analog values and detect button presses. A joystick is a common input device that allows you to control movement along two axes (X and Y) and often includes a button when pressed down (Z-axis).
+本课中，我们将学习如何将 **摇杆** 与 Raspberry Pi Pico 2 W 配合使用，读取模拟值并检测按键按下。摇杆是一种常见的输入设备，可控制沿两个轴（X 轴和 Y 轴）的移动，通常还带有一个按下时触发的按键（Z 轴）。
 
 * :ref:`cpn_joystick`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -63,7 +63,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -74,34 +74,34 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Joystick**
+**认识摇杆**
 
-A typical joystick module consists of two potentiometers positioned at right angles to each other:
+典型的摇杆模块由两个互成直角的电位器组成：
 
-* **X-axis potentiometer**: Measures left-right movement.
-* **Y-axis potentiometer**: Measures up-down movement.
-* **Z-axis (Switch)**: A digital button activated when you press down on the joystick.
+* **X 轴电位器**：测量左右方向的移动。
+* **Y 轴电位器**：测量上下方向的移动。
+* **Z 轴（开关）**：按下摇杆时触发的数字按键。
 
-By reading the analog values from the X and Y axes, you can determine the position of the joystick. The Z-axis button allows you to detect when the joystick is pressed down.
+通过读取 X 轴和 Y 轴的模拟值，可以确定摇杆的位置。Z 轴按键则可用于检测摇杆是否被按下。
 
-**Schematic**
+**原理图**
 
 |sch_joystick|
 
-The SW pin is connected to a 10K pull-up resistor, the reason is to be able to get a stable high level on the SW pin (Z axis) when the joystick is not pressed; otherwise the SW is in a suspended state and the output value may vary between 0/1.
+SW 引脚连接了一个 10K 上拉电阻，这样在摇杆未被按下时，SW 引脚（Z 轴）才能获得稳定的高电平；否则 SW 处于悬空状态，输出值可能在 0/1 之间变化。
 
 
-**Wiring**
+**接线**
 
 |wiring_joystick|
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * You can open the file ``4.1_toggle_the_joyostick.ino`` under the path of ``pico-2w-kit-main/arduino/4.1_toggle_the_joyostick``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/4.1_toggle_the_joyostick`` 下的文件 ``4.1_toggle_the_joyostick.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
     
 
@@ -140,23 +140,23 @@ The SW pin is connected to a 10K pull-up resistor, the reason is to be able to g
      delay(500); // Wait for half a second before the next reading
    }
 
-When the code is running and the Serial Monitor is open:
+运行代码并打开串口监视器后：
 
-* Move the joystick in different directions (left, right, up, down) and observe the X and Y values changing accordingly in the Serial Monitor.
-* Press the joystick button (Z-axis) and observe the button state changing from "Released" to "Pressed".
+* 向不同方向（左、右、上、下）移动摇杆，观察串口监视器中 X 和 Y 值随之变化的情况。
+* 按下摇杆按键（Z 轴），观察按键状态从 "Released" 变为 "Pressed"。
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining Pins:
+#. 定义引脚：
 
-   * ``joystickX`` and ``joystickY``: Analog pins connected to the joystick's X and Y axes.
-   * ``joystickSW``: Digital pin connected to the joystick's button (Z-axis).
+   * ``joystickX`` 和 ``joystickY``：连接到摇杆 X 轴和 Y 轴的模拟引脚。
+   * ``joystickSW``：连接到摇杆按键（Z 轴）的数字引脚。
 
-#. Setup Function:
+#. Setup 函数：
 
-   * Initializes serial communication for debugging and monitoring.
-   * Sets the joystick button pin as input with an internal pull-up resistor to stabilize the input.
+   * 初始化串口通信，用于调试和监视。
+   * 将摇杆按键引脚设为输入，并启用内部上拉电阻以稳定输入。
 
    .. code-block:: arduino
 
@@ -165,28 +165,28 @@ When the code is running and the Serial Monitor is open:
           pinMode(joystickSW, INPUT_PULLUP); // Set joystick button as input with pull-up resistor
         }
   
-#. ``loop()`` Function:
+#. ``loop()`` 函数：
 
-   * Reading Analog Values:
+   * 读取模拟值：
        
-     Reads the current position of the joystick along the X and Y axes. The values range from 0 to 1023, corresponding to the analog voltage levels.
+     读取摇杆在 X 轴和 Y 轴上的当前位置。数值范围为 0 到 1023，对应模拟电压大小。
    
      .. code-block:: arduino
    
            int xValue = analogRead(joystickX);
            int yValue = analogRead(joystickY);
        
-   * Reading Button State:
+   * 读取按键状态：
        
-     Reads the state of the joystick's button. ``LOW`` indicates pressed, and ``HIGH`` indicates released.
+     读取摇杆按键的状态。 ``LOW`` 表示按下，``HIGH`` 表示松开。
    
      .. code-block:: arduino
    
            int buttonState = digitalRead(joystickSW);
        
-   * Printing to Serial Monitor:
+   * 打印到串口监视器：
        
-     Outputs the current joystick position and button state to the Serial Monitor for debugging and monitoring.
+     把当前摇杆位置和按键状态输出到串口监视器，便于调试和监视。
    
      .. code-block:: arduino
    
@@ -197,26 +197,26 @@ When the code is running and the Serial Monitor is open:
        Serial.print(" | Button: ");
        Serial.println(buttonState == LOW ? "Pressed" : "Released");
 
-**Further Exploration**
+**进一步探索**
 
-* Mapping Analog Values to Actions:
+* 将模拟值映射为动作：
   
-  * Use the joystick's position to control servos, LEDs, or other actuators based on movement direction and magnitude.
+  * 根据移动方向和幅度，用摇杆位置控制舵机、LED 或其他执行器。
 
-* Dead Zone Implementation:
+* 实现死区：
   
-  * Implement a dead zone around the center position to prevent unintentional movements due to slight joystick fluctuations.
+  * 在中心位置附近设置死区，避免摇杆轻微抖动造成的误动作。
 
-* Combining with Other Sensors:
+* 与其他传感器结合：
   
-  * Integrate the joystick with other sensors (e.g., accelerometers, distance sensors) to create more complex interactions.
+  * 将摇杆与其他传感器（如加速度计、测距传感器）结合，实现更复杂的交互。
 
-* Creating a Game Controller:
+* 制作游戏手柄：
   
-  * Use multiple joysticks and buttons to build a custom game controller for simple games or robotic control.
+  * 使用多个摇杆和按键，自制用于简单游戏或机器人控制的游戏手柄。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to interface a joystick with the Raspberry Pi Pico to read analog values from the X and Y axes and detect button presses on the Z-axis. This setup can be used as an input method for various projects, including remote controls, robotics, and interactive installations. By understanding how to read and interpret the joystick's values, you can create responsive and dynamic applications.
+本课中，你学会了如何将摇杆与 Raspberry Pi Pico 连接，读取 X 轴和 Y 轴的模拟值并检测 Z 轴按键的按下。这一方案可作为各类项目的输入方式，包括遥控器、机器人和互动装置。掌握了如何读取和解析摇杆数值后，你就能做出响应灵敏、富有动态的应用。
 
 

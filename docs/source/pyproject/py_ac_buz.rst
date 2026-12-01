@@ -1,68 +1,68 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_ac_buz:
 
-3.1 Beep
+3.1 蜂鸣
 ==================
 
 
-In this lesson, we will learn how to make a **buzzer** beep using the Raspberry Pi Pico 2 W. A buzzer is a digital output device, just like an LED, and it's very simple to control. We'll use an **active buzzer** for this project, which generates sound when it receives a signal.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 让 **蜂鸣器** 发出蜂鸣声。蜂鸣器和 LED 一样是数字输出设备，控制起来非常简单。本项目我们将使用 **有源蜂鸣器**，它接收到信号就会发声。
 
 * :ref:`cpn_buzzer`
 
-**What is an Active Buzzer?**
+**什么是有源蜂鸣器？**
 
-An active buzzer has an internal oscillator that makes it easier to use. You only need to send a signal to the buzzer to make it beep—no complex frequency control is required. This is different from a **passive buzzer**, which requires an external signal to generate sound.
+有源蜂鸣器内置振荡器，使用起来更方便。你只需向蜂鸣器发送信号即可让它发声，无需复杂的频率控制。这与 **无源蜂鸣器** 不同，后者需要外部信号才能产生声音。
 
 |img_buzzer|
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -71,7 +71,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_transistor`
@@ -82,43 +82,43 @@ You can also buy them separately from the links below.
         - 1(1KΩ)
         - |link_resistor_buy|
     *   - 7
-        - Active :ref:`cpn_buzzer`
+        - 有源蜂鸣器 :ref:`cpn_buzzer`
         - 1
         - 
 
-**Schematic**
+**原理图**
 
 |sch_buzzer|
 
-In this circuit, the buzzer is powered through a transistor (**S8050** NPN). The transistor amplifies the current, making the buzzer sound louder than if it were connected directly to the Pico. 
+在该电路中，蜂鸣器通过一个三极管（**S8050** NPN）供电。三极管对电流进行放大，使蜂鸣器的声音比直接连接到 Pico 时更响亮。
 
-Here's what happens:
+具体过程如下：
 
-* **GP15** outputs a high signal to control the transistor.
-* When the transistor is activated, it allows current to flow through the buzzer, making it beep.
+* **GP15** 输出高电平信号，控制三极管。
+* 三极管导通后，电流流过蜂鸣器，使其发声。
 
-A **1kΩ resistor** is used to limit the current to protect the transistor.
+**1kΩ 电阻** 用于限制电流，保护三极管。
 
-**Wiring**
+**接线**
 
-Make sure you are using the **active buzzer**. You can tell it's the correct one by looking for the sealed back (as opposed to the exposed PCB, which is a passive buzzer).
+请确保使用的是 **有源蜂鸣器**。背面密封的即为正确型号（背面露出 PCB 的是无源蜂鸣器）。
 
 |img_buzzer|
 
-The buzzer needs to use a transistor when working, here we use S8050 (NPN Transistor).
+蜂鸣器工作时需要使用三极管，这里我们使用 S8050（NPN 三极管）。
 
 
 |wiring_beep|
 
 
-**Writing the Code**
+**编写代码**
 
-Let's write a simple MicroPython program to control the buzzer.
+让我们编写一个简单的 MicroPython 程序来控制蜂鸣器。
 
 .. note::
 
-    * Open the ``3.1_beep.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 打开 ``3.1_beep.py`` （位于 ``pico-2w-kit-main/micropython``），或将代码复制到 Thonny 中，然后点击“运行”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
     
 
 .. code-block:: python
@@ -138,30 +138,30 @@ Let's write a simple MicroPython program to control the buzzer.
             utime.sleep(0.3)  # Wait for 0.3 seconds
         utime.sleep(1)  # Longer pause before the next cycle
 
-When the code is running, you should hear:
+运行代码后，你应该会听到：
 
-* The buzzer will beep 4 times in a row, with a 0.3-second pause between each beep.
-* After the 4 beeps, there will be a longer 1-second pause before the cycle repeats.
+* 蜂鸣器将连续响 4 次，每次之间间隔 0.3 秒。
+* 响 4 次之后，会有 1 秒的较长停顿，然后循环重复。
 
-**Explanation of the Code**
+**代码解析**
 
-#. Buzzer Initialization:
+#. 蜂鸣器初始化：
 
-   * ``buzzer = machine.Pin(15, machine.Pin.OUT``): Initializes GP15 as the output pin to control the buzzer.
+   * ``buzzer = machine.Pin(15, machine.Pin.OUT``：将 GP15 初始化为输出引脚，用于控制蜂鸣器。
 
-#. Main Loop:
+#. 主循环：
 
-   * The ``while True``: loop ensures the code runs indefinitely.
-   * Inside the loop, the buzzer is turned on (``buzzer.value(1)``) and off (``buzzer.value(0)``) four times, each with a 0.3-second delay.
-   * After the four beeps, there is a 1-second pause before the cycle repeats.
+   * ``while True``：循环确保代码无限运行。
+   * 在循环中，蜂鸣器被打开（``buzzer.value(1)``）和关闭（``buzzer.value(0)``）四次，每次都有 0.3 秒的延时。
+   * 响完四次后，停顿 1 秒，然后循环重复。
 
 
-**Experimenting Further**
+**拓展实验**
 
-* **Change the Beep Duration**: Adjust the ``utime.sleep(0.3)`` values to make the beeps longer or shorter.
-* **Vary the Number of Beeps**: Change the number of iterations in the loop to make the buzzer beep more or fewer times.
-* **Add Button Control**: Try connecting a button to GP14, and modify the code to beep only when the button is pressed.
+* **改变蜂鸣时长**：调整 ``utime.sleep(0.3)`` 的值可以让蜂鸣时间变长或变短。
+* **改变蜂鸣次数**：修改循环的迭代次数，让蜂鸣器响更多次或更少次。
+* **添加按键控制**：尝试将一个按键连接到 GP14，并修改代码，使其仅在按键被按下时才蜂鸣。
 
-**Conclusion**
+**小结**
 
-In this lesson, you learned how to control an active buzzer using a transistor and the Raspberry Pi Pico 2 W. You now have a basic understanding of how to use a digital output device to create sound in your projects. The same principles can be applied to other output devices, like LEDs, motors, and more.
+在本课中，你学习了如何使用三极管和 Raspberry Pi Pico 2 W 控制有源蜂鸣器。你现在已经基本了解如何使用数字输出器件在项目中发出声音。相同的原理也可以应用于其他输出器件，例如 LED、电机等。

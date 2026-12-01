@@ -1,59 +1,59 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_10_second:
 
-7.5 Creating a "10 Second" Game
+7.5 制作“10 秒”游戏
 ======================================================
 
-In this engaging project, we'll build a fun game called **"10 Second"** using the Raspberry Pi Pico 2 W, a tilt switch, and a 4-digit 7-segment display. The objective of the game is to shake a magic wand (simulated using the tilt switch attached to a stick) to start a timer, and then shake it again to stop the timer as close to **10.00 seconds** as possible. It's a great way to test your timing skills and challenge friends to see who is the true time wizard!
+在这个有趣的项目中，我们将使用 Raspberry Pi Pico 2 W、倾斜开关和四位数码管制作一个名为 **“10 秒”** 的趣味游戏。游戏的目标是挥动魔法棒（用固定在木棍上的倾斜开关模拟）启动计时器，然后再次挥动，尽量把计时器停在接近 **10.00 秒** 的位置。这是检验你的计时技巧、并与朋友比拼谁才是真正时间巫师的好方法！
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -62,7 +62,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -81,34 +81,34 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Components**
+**了解各器件**
 
-* **Tilt Switch**: A sensor that detects orientation or movement. When tilted, it completes or breaks a circuit, allowing us to detect shaking or movement.
-* **4-Digit 7-Segment Display**: Displays numbers from 0000 to 9999. We'll use shift registers to control the display using fewer GPIO pins.
-* **74HC595 Shift Register**: 8-bit serial-in, parallel-out shift register that allow us to control multiple outputs with just a few GPIO pins.
+* **倾斜开关**：一种检测方向或运动的传感器。倾斜时，它会接通或断开电路，从而让我们检测到晃动或运动。
+* **四位数码管**：显示 0000 到 9999 的数字。我们将使用移位寄存器，以更少的 GPIO 引脚控制显示。
+* **74HC595 移位寄存器**：8 位串入并出移位寄存器，让我们只需少量 GPIO 引脚即可控制多个输出。
 
-**Schematic**
+**原理图**
 
 
 |sch_10_second|
 
 
-* This circuit is based on :ref:`py_74hc_4dig` with the addition of a tilt switch.
-* GP16 is high when the tilt switch is upright; low when tilted.
+* 本电路基于 :ref:`py_74hc_4dig`，并增加了一个倾斜开关。
+* 倾斜开关竖直时 GP16 为高电平；倾斜时为低电平。
 
-**Wiring**
+**接线**
 
 |wiring_game_10_second| 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script that:
+我们将编写一个 MicroPython 脚本，它可以：
 
-* Detects shaking using the tilt switch.
-* Starts and stops a timer based on the tilt switch.
-* Displays the elapsed time on the 4-digit 7-segment display.
-* Uses multiplexing and shift registers to control the display.
+* 使用倾斜开关检测晃动。
+* 根据倾斜开关启动和停止计时器。
+* 在四位数码管上显示经过的时间。
+* 使用多路复用和移位寄存器控制显示。
 
 .. code-block:: python
 
@@ -219,37 +219,37 @@ We'll write a MicroPython script that:
 
 
 
-When the code is running, the 4-digit 7-segment display should initialize and show 00.00.
+运行代码后，四位数码管应初始化并显示 00.00。
 
-* Start the Timer:
+* 启动计时器：
 
-  * Shake the wand or tilt the tilt switch to trigger the interrupt.
-  * The timer will start counting up from 00.00.
+  * 挥动魔法棒或倾斜倾斜开关以触发中断。
+  * 计时器将从 00.00 开始向上计数。
 
-* Stop the Timer:
+* 停止计时器：
 
-  * Shake the wand or tilt the switch again.
-  * The timer will stop, displaying the final time.
+  * 再次挥动魔法棒或倾斜开关。
+  * 计时器将停止，并显示最终时间。
 
-* Objective:
+* 目标：
 
-  * Try to stop the timer as close to 10.00 seconds as possible.
-  * Challenge friends to see who can get the closest!
+  * 尽量让计时器停在接近 10.00 秒的位置。
+  * 挑战朋友，看谁能最接近！
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Imports and Pin Definitions:
+#. 导入与引脚定义：
 
-   * ``machine.Pin``: For controlling GPIO pins.
-   * ``utime``: For timing functions.
-   * Define SDI, SRCLK, and RCLK pins for controlling the shift registers.
-   * Initialize the tilt switch on GP16 with a pull-down resistor.
+   * ``machine.Pin``：用于控制 GPIO 引脚。
+   * ``utime``：用于计时功能。
+   * 定义用于控制移位寄存器的 SDI、SRCLK 和 RCLK 引脚。
+   * 使用下拉电阻在 GP16 上初始化倾斜开关。
 
-#. Segment and Digit Codes:
+#. 段码与位码：
 
-   * ``SEGMENT_CODES``: A list containing the binary codes for displaying digits 0-9 on a 7-segment display.
-   * ``digit_pins``: Codes to select each digit of the display. Active LOW for common cathode displays.
+   * ``SEGMENT_CODES``：包含在七段数码管上显示数字 0-9 的二进制码的列表。
+   * ``digit_pins``：用于选择显示各位的码。共阴极数码管为低电平有效。
 
    .. code-block:: python
 
@@ -273,17 +273,17 @@ When the code is running, the 4-digit 7-segment display should initialize and sh
             machine.Pin(13, machine.Pin.OUT)   # Digit 4
         ]
 
-#. Variables for Timing:
+#. 计时变量：
 
-   * ``start_time``: Records the time when the timer starts.
-   * ``elapsed_time``: Stores the total elapsed time when the timer stops.
-   * ``counting``: A boolean flag indicating whether the timer is running.
+   * ``start_time``：记录计时器启动的时间。
+   * ``elapsed_time``：存储计时器停止时的总经过时间。
+   * ``counting``：表示计时器是否正在运行的布尔标志。
 
-#. Define the ``shift_out`` Function:
+#. 定义 ``shift_out`` 函数：
 
-   * Sends 8 bits of data to the 74HC595.
-   * Shifts out the data starting from the most significant bit (MSB).
-   * Pulses the shift and register clocks appropriately.
+   * 向 74HC595 发送 8 位数据。
+   * 从最高有效位（MSB）开始移出数据。
+   * 适当地产生移位时钟和寄存器时钟脉冲。
 
    .. code-block:: python
 
@@ -296,13 +296,13 @@ When the code is running, the 4-digit 7-segment display should initialize and sh
                 SRCLK.high()
             RCLK.high()
 
-#. Define the ``display_digit`` Function:
+#. 定义 ``display_digit`` 函数：
 
-   * Turns off all digits.
-   * Sends the segment code for the digit.
-   * Activates the specified digit by setting its pin low.
-   * Adds a small delay to make the digit visible.
-   * Turns off the digit after displaying.
+   * 关闭所有位。
+   * 发送该数字的段码。
+   * 通过将指定位的引脚拉低来激活该位。
+   * 添加一小段延时，使该位可见。
+   * 显示完成后关闭该位。
 
    .. code-block:: python
 
@@ -314,11 +314,11 @@ When the code is running, the 4-digit 7-segment display should initialize and sh
             utime.sleep_ms(5)
             digit_pins[position].high()
 
-#. ``display_time`` Function:
+#. ``display_time`` 函数：
 
-   * Converts the elapsed time from milliseconds to centiseconds (hundredths of a second).
-   * Splits the time into individual digits.
-   * Uses multiplexing to display each digit rapidly.
+   * 将经过时间从毫秒转换为厘秒（百分之一秒）。
+   * 将时间拆分为单个数字。
+   * 使用多路复用快速显示每一位数字。
 
    .. code-block:: python
 
@@ -340,12 +340,12 @@ When the code is running, the 4-digit 7-segment display should initialize and sh
             for i in range(4):
                 display_digit(i, digits[i])
 
-#. ``tilt_handler`` Function:
+#. ``tilt_handler`` 函数：
 
-   * Triggered by the tilt switch interrupt.
-   * Toggles the counting state.
-   * Records the ``start_time`` when counting starts.
-   * Calculates the ``elapsed_time`` when counting stops.
+   * 由倾斜开关中断触发。
+   * 切换计数状态。
+   * 开始计数时记录 ``start_time``。
+   * 停止计数时计算 ``elapsed_time``。
 
    .. code-block:: python
 
@@ -360,10 +360,10 @@ When the code is running, the 4-digit 7-segment display should initialize and sh
                 counting = False
                 elapsed_time = utime.ticks_diff(utime.ticks_ms(), start_time)
 
-#. Main Loop:
+#. 主循环：
 
-   * If counting is ``True``, continuously updates the display with the current elapsed time.
-   * If counting is ``False``, displays the final ``elapsed_time``.
+   * 如果 counting 为 ``True``，则持续用当前经过时间更新显示。
+   * 如果 counting 为 ``False``，则显示最终的 ``elapsed_time``。
 
    .. code-block:: python
 
@@ -376,52 +376,52 @@ When the code is running, the 4-digit 7-segment display should initialize and sh
                 # Display the final time
                 display_time(elapsed_time)
 
-**Troubleshooting**
+**故障排除**
 
-* Display Issues:
+* 显示问题：
 
-  * If the display is not showing numbers correctly, verify the segment and digit codes, and check the wiring connections.
-  * Ensure that the shift register is connected properly and that data is being shifted out in the correct order.
+  * 如果数码管显示数字不正确，请核对段码和位码，并检查接线。
+  * 确保移位寄存器连接正确，并且数据按正确顺序移出。
 
-* Tilt Switch Sensitivity:
+* 倾斜开关灵敏度：
 
-  * If the tilt switch is too sensitive or not sensitive enough, consider adjusting its orientation or replacing it with a different type.
-  * Ensure that the pull-down resistor is correctly connected to prevent false triggers.
+  * 如果倾斜开关过于灵敏或不够灵敏，可考虑调整其方向或更换其他类型。
+  * 确保下拉电阻连接正确，以防止误触发。
 
-* Timing Accuracy:
+* 计时精度：
 
-  * The timer relies on the system clock, which is reasonably accurate but may have slight variances.
-  * For improved accuracy, use an external real-time clock (RTC) module.
+  * 计时器依赖系统时钟，它相当准确，但可能存在轻微偏差。
+  * 如需更高精度，可使用外部实时时钟（RTC）模块。
 
-**Extensions and Enhancements**
+**拓展与增强**
 
-* Visual Effects:
+* 视觉效果：
 
-  * Add LEDs that flash or change color when the timer stops.
-  * Use a buzzer to provide audio feedback when starting and stopping the timer.
+  * 添加在计时器停止时闪烁或变色的 LED。
+  * 使用蜂鸣器，在启动和停止计时器时提供声音反馈。
 
-* High Score Tracking:
+* 最高分记录：
 
-  * Modify the code to store the best (closest to 10.00) time achieved.
-  * Display a congratulatory message or animation for new high scores.
+  * 修改代码，存储取得的最佳（最接近 10.00）时间。
+  * 为新的最高分显示祝贺信息或动画。
 
-* Multiplayer Mode:
+* 多人模式：
 
-  * Allow multiple players to take turns, storing each player's time.
-  * Display player numbers and their respective times.
+  * 允许多名玩家轮流挑战，并存储每位玩家的时间。
+  * 显示玩家编号及各自的时间。
 
-* Difficulty Levels:
+* 难度等级：
 
-  * Introduce different target times (e.g., 5.00 seconds, 15.00 seconds) to increase the challenge.
-  * Randomize the target time and display it at the beginning of each round.
+  * 引入不同的目标时间（例如 5.00 秒、15.00 秒）以增加挑战性。
+  * 随机生成目标时间，并在每轮开始时显示。
 
-* Alternate Input Methods:
+* 其他输入方式：
 
-  * Replace the tilt switch with a button or another sensor for starting and stopping the timer.
-  * Use a motion sensor to detect specific gestures.
+  * 用按键或其他传感器替换倾斜开关，用于启动和停止计时器。
+  * 使用运动传感器检测特定手势。
 
-**Conclusion**
+**小结**
 
-You've successfully built a "10 Second" Game using the Raspberry Pi Pico 2 W! This project combines sensor input, timing functions, and display control to create an interactive and entertaining game. It's an excellent example of how microcontrollers can be used to create fun and engaging experiences.
+你已经使用 Raspberry Pi Pico 2 W 成功制作了“10 秒”游戏！本项目结合传感器输入、计时功能和显示控制，创造出一个充满趣味的互动游戏。这是展示如何用微控制器创造有趣体验的优秀示例。
 
-Feel free to customize and expand upon this project. Whether it's adding new features, improving the design, or integrating additional components, the possibilities are endless.
+欢迎自定义并扩展本项目。无论是添加新功能、改进设计，还是集成更多器件，可能性都是无穷的。

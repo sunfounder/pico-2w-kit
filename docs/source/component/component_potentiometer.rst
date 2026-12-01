@@ -1,52 +1,52 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_potentiometer:
 
-Potentiometer
+电位器
 ===============
 
 |img_pot|
 
-A potentiometer is a variable resistor with three terminals, allowing its resistance value to be adjusted according to a specific pattern or mechanism.
+电位器是一种具有三个端子的可变电阻，可按特定的方式或机构调节其阻值。
 
-Potentiometers come in various shapes, sizes, and resistance values, but they share these common characteristics:
+电位器有各种形状、尺寸和阻值，但它们具有以下共同特点：
 
-* They have three terminals (or connection points).
-* They have a knob, screw, or slider that can be moved to vary the resistance between the middle terminal and either one of the outer terminals.
-* The resistance between the middle terminal and either one of the outer terminals varies from 0 Ω to the maximum resistance of the pot as the knob, screw, or slider is moved.
+* 它们有三个端子（或连接点）。
+* 它们有一个旋钮、螺丝或滑块，可以移动以改变中间端子与任一外侧端子之间的阻值。
+* 随着旋钮、螺丝或滑块的移动，中间端子与任一外侧端子之间的阻值从 0 Ω 变化到电位器的最大阻值。
 
-Here is the circuit symbol of potentiometer. 
+下面是电位器的电路符号。
 
 |img_pot_symbol|
 
 
-The functions of the potentiometer in the circuit are as follows: 
+电位器在电路中的作用如下：
 
-#. Serving as a voltage divider
+#. 用作分压器
 
-    Potentiometer is a continuously adjustable resistor. When you adjust the shaft or sliding handle of the potentiometer, the movable contact will slide on the resistor.  At this point, a voltage can be output depending on the voltage applied onto the potentiometer and the angle the movable arm has rotated to or the travel it has made. 
+    电位器是一种连续可调的电阻。当你调节电位器的转轴或滑柄时，动触点会在电阻体上滑动。此时，根据施加在电位器上的电压以及动臂旋转的角度或移动的行程，可以输出一个电压。
 
-#. Serving as a rheostat
+#. 用作变阻器
 
-    When the potentiometer is used as a rheostat, connect the middle pin and one of the other 2 pins in the circuit. Thus you can get a smoothly and continuously changed resistance value within the travel of the moving contact. 
+    当电位器用作变阻器时，在电路中将中间引脚与另外 2 个引脚之一连接。这样，你就可以在动触点的行程内获得平滑且连续变化的阻值。
 
-#. Serving as a current controller
+#. 用作电流控制器
 
-    When the potentiometer acts as a current controller, the sliding contact terminal must be connected as one of the output terminals.
+    当电位器作为电流控制器时，滑动触点端子必须作为输出端子之一接入。
 
-If you want to know more about potentiometer, refer to: `Potentiometer - Wikipedia <https://en.wikipedia.org/wiki/Potentiometer.>`_
+如果你想了解更多关于电位器的知识，请参考：`电位器 - 维基百科 <https://en.wikipedia.org/wiki/Potentiometer.>`_
 
 .. Example
 .. -------------------
@@ -55,9 +55,9 @@ If you want to know more about potentiometer, refer to: `Potentiometer - Wikiped
 .. * :ref:`Table Lamp` (For C/C++(Arduino) User)
 
 
-**Example**
+**示例**
 
-* :ref:`py_pot` (For MicroPython User)
-* :ref:`ar_pot` (For Arduino User)
+* :ref:`py_pot` （适用于 MicroPython 用户）
+* :ref:`ar_pot` （适用于 Arduino 用户）
 
 .. * :ref:`per_swing_servo` (For Piper Make User)

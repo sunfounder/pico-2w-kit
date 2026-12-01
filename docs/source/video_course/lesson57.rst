@@ -1,31 +1,31 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 57: Calibrating a Joystick in MicroPython
+第57课：在 MicroPython 中校准摇杆
 =============================================================================
 
-This tutorial covers calibrating a joystick with the Raspberry Pi Pico W:
+本教程介绍如何在 Raspberry Pi Pico W 上校准摇杆：
 
-* **Wiring Setup**: Connect ground to pin 38, 3.3V to pin 36, VRX to GPIO pin 27, and VRY to GPIO pin 26.
-* **Code Implementation**: Import ``machine``, ``time``, ``math``; set up ADC for joystick axes; read and print joystick values.
-* **Calibration**: Convert raw ADC values to a scale of -100 to +100, adjusting for neutral position noise.
-* **Homework Assignment**: Write a program to calculate and report the angle of the joystick based on its position.
-
-
+* **接线设置**：接地接 38 号引脚，3.3V 接 36 号引脚，VRX 接 GPIO27 引脚，VRY 接 GPIO26 引脚。
+* **代码实现**：导入 ``machine``、``time``、``math``；为摇杆各轴设置 ADC；读取并打印摇杆数值。
+* **校准**：将 ADC 原始值转换为 -100 到 +100 的范围，并补偿中间位置的噪声。
+* **作业**：编写程序，根据摇杆位置计算并输出其角度。
 
 
-**Video**
+
+
+**视频**
 
 .. raw:: html
 

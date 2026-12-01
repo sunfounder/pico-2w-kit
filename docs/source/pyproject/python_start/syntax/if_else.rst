@@ -1,21 +1,21 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-If Else
-=============
+if else 语句
+================
 
-Decision making is required when we want to execute a code only if a certain condition is satisfied.
+当我们希望仅在满足某个条件时才执行代码时，就需要做出判断。
 
 if
 --------------------
@@ -24,19 +24,19 @@ if
     if test expression:
         statement(s)
 
-Here, the program evaluates the ``test expression`` and executes the ``statement`` only when the ``test expression`` is True.
+这里，程序会求值 ``test expression``，仅当 ``test expression`` 为 True 时才执行 ``statement``。
 
-If ``test expression`` is False, then ``statement(s)`` will not be executed.
+如果 ``test expression`` 为 False，则 ``statement(s)`` 不会执行。
 
-In MicroPython, indentation means the body of the ``if`` statement. The body starts with an indentation and ends with the first unindented line.
+在 MicroPython 中，缩进表示 ``if`` 语句的语句体。语句体以缩进开始，到第一条未缩进的行结束。
 
-Python interprets non-zero values ​​as "True". None and 0 are interpreted as "False".
+Python 将非零值解释为“True”。None 和 0 被解释为“False”。
 
-**if Statement Flowchart**
+**if 语句流程图**
 
 .. image:: img/if_statement.png
 
-**Example**
+**示例**
 
 .. code-block:: python
 
@@ -45,9 +45,7 @@ Python interprets non-zero values ​​as "True". None and 0 are interpreted as
         print(num, "is a positive number.")
     print("End with this line")
 
->>> %Run -c $EDITOR_CONTENT
-8 is a positive number.
-End with this line
+>>> %Run -c $EDITOR_CONTENT 8 is a positive number. End with this line
 
 
 
@@ -61,15 +59,15 @@ if...else
     else:
         Body of else
 
-The ``if..else`` statement evaluates ``test expression`` and will execute the body of ``if`` only when the test condition is ``True``.
+``if..else`` 语句会求值 ``test expression``，仅当测试条件为 ``True`` 时才执行 ``if`` 的语句体。
 
-If the condition is ``False``, the body of ``else`` is executed. Indentation is used to separate the blocks.
+如果条件为 ``False``，则执行 ``else`` 的语句体。使用缩进来分隔这些代码块。
 
-**if...else Statement Flowchart**
+**if...else 语句流程图**
 
 .. image:: img/if_else.png
 
-**Example**
+**示例**
 
 .. code-block:: python
 
@@ -80,7 +78,7 @@ If the condition is ``False``, the body of ``else`` is executed. Indentation is 
         print(num, "is a negative number.")
 
 >>> %Run -c $EDITOR_CONTENT
--8 is a negative number.
+-8 是负数。
 
 
 
@@ -96,21 +94,21 @@ if...elif...else
     else: 
         Body of else
 
-``Elif`` is short for ``else if``. It allows us to check multiple expressions.
+``Elif`` 是 ``else if`` 的缩写。它允许我们检查多个表达式。
 
-If the condition of the ``if`` is False, the condition of the next elif block is checked, and so on.
+如果 ``if`` 的条件为 False，则检查下一个 elif 块的条件，依此类推。
 
-If all conditions are ``False``, the body of ``else`` is executed.
+如果所有条件都为 ``False``，则执行 ``else`` 的语句体。
 
-Only one of several ``if...elif...else`` blocks is executed according to the conditions.
+根据条件，多个 ``if...elif...else`` 块中只有一个会被执行。
 
-The ``if`` block can only have one ``else`` block. But it can have multiple ``elif`` blocks.
+``if`` 块只能有一个 ``else`` 块，但可以有多个 ``elif`` 块。
 
-**if...elif...else Statement Flowchart**
+**if...elif...else 语句流程图**
 
 .. image:: img/if_elif_else.png
 
-**Example**
+**示例**
 
 .. code-block:: python
 
@@ -124,16 +122,15 @@ The ``if`` block can only have one ``else`` block. But it can have multiple ``el
     else:
         print("x is greater than y")
 
->>> %Run -c $EDITOR_CONTENT
-x is greater than y
+>>> %Run -c $EDITOR_CONTENT x is greater than y
 
 
-Nested if
+嵌套 if
 ---------------------
 
-We can embed an if statement into another if statement, and then call it a nested if statement.
+我们可以将一个 if 语句嵌入到另一个 if 语句中，这称为嵌套 if 语句。
 
-**Example**
+**示例**
 
 .. code-block:: python
 
@@ -146,6 +143,4 @@ We can embed an if statement into another if statement, and then call it a neste
         else:
             print("but not above 20.")
 
->>> %Run -c $EDITOR_CONTENT
-Above ten,
-and also above 20!
+>>> %Run -c $EDITOR_CONTENT Above ten, and also above 20!

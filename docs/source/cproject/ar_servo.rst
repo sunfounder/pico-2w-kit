@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_servo:
 
-3.7 Swinging Servo
+3.7 摆动的舵机
 ===================
 
-In this lesson, we'll learn how to control a **servo motor** using the Raspberry Pi Pico 2 W. A servo motor is a device that can rotate to a specific angle between 0° and 180°. It's widely used in remote control toys, robots, and other applications that require precise position control.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 控制 **舵机**。舵机是一种可以旋转到 0° 到 180° 之间特定角度的器件。它广泛用于遥控玩具、机器人以及其他需要精确位置控制的应用中。
 
-Let's get started and make the servo swing back and forth!
+让我们开始，让舵机来回摆动吧！
 
 * :ref:`cpn_servo`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,40 +65,40 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_servo`
         - 1
         - |link_servo_buy|
 
-**Schematic**
+**原理图**
 
 |sch_servo|
 
-**Wiring**
+**接线**
 
 |wiring_servo|
 
-* Orange wire is signal and connected to GP15.
-* Red wire is VCC and connected to VBUS(5V).
-* Brown wire is GND and connected to GND.
+* 橙色线为信号线，连接到 GP15。
+* 红色线为 VCC，连接到 VBUS（5V）。
+* 棕色线为 GND，连接到 GND。
 
-Servos can draw significant current, especially under load. Since we're using a small servo and not putting it under heavy load, powering it from the Pico's VBUS pin is acceptable for this simple experiment. For larger servos or multiple servos, use an external power supply.
+舵机可能消耗较大电流，尤其是在带负载时。由于我们使用的是小型舵机且负载不重，在这个简单实验中用 Pico 的 VBUS 引脚供电是可以接受的。对于较大的舵机或多个舵机，请使用外部电源。
 
-**Setting Up the Servo Arm**
+**安装舵机臂**
 
-* Attach the servo arm (also called a horn) to the servo's output shaft.
-* Secure it with the small screw provided with the servo if necessary.
+* 将舵机臂（也称舵盘）安装到舵机的输出轴上。
+* 如有需要，用舵机附带的小螺丝固定。
 
-**Writing the Code**
+**编写代码**
 
 
 .. note::
 
-    * You can open the file ``3.7_swinging_servo.ino`` under the path of ``pico-2w-kit-main/arduino/3.7_swinging_servo``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/3.7_swinging_servo`` 下的文件 ``3.7_swinging_servo.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 .. code-block:: arduino
@@ -124,42 +124,41 @@ Servos can draw significant current, especially under load. Since we're using a 
       }
     }
 
-After uploading the code, the servo arm should start swinging smoothly from 0° to 180° and back.
-If the servo doesn't move or behaves erratically:
+上传代码后，舵机臂应从 0° 到 180° 再返回，平滑地来回摆动。如果舵机不转动或动作异常：
 
-* Check your wiring connections.
-* Ensure the servo is properly powered.
-* Make sure the servo is not mechanically blocked.
+* 检查接线。
+* 确保舵机供电正常。
+* 确认舵机没有被机械卡住。
 
-**Understanding the Code**
+**代码解析**
 
-#. Including the ``Servo`` Library:
+#. 引入 ``Servo`` 库：
 
-   Includes the ``Servo`` library, which provides functions to control the servo motor.
+   引入 ``Servo`` 库，该库提供控制舵机的函数。
 
    .. code-block:: arduino
 
         #include <Servo.h>
 
-#. Creating a ``Servo`` Object:
+#. 创建 ``Servo`` 对象：
 
-   Creates a ``Servo`` object named ``myServo`` to control the servo.
+   创建一个名为 ``myServo`` 的 ``Servo`` 对象来控制舵机。
 
    .. code-block:: arduino
 
         Servo myServo;
 
-#. Attaching the Servo to a Pin:
+#. 将舵机连接到引脚：
 
-   Attaches the servo to GPIO pin 15 on the Pico.
+   将舵机连接到 Pico 的 GPIO 15 引脚。
 
    .. code-block:: arduino
 
         myServo.attach(15);
 
-#. Moving the Servo:
+#. 转动舵机：
 
-   * Moves the servo from 0° to 180° in 1-degree increments. The delay(15) provides a small delay to allow the servo to reach each position smoothly.
+   * 以 1 度为步进，将舵机从 0° 转到 180°。delay(15) 提供短暂的延时，让舵机平稳到达每个位置。
    
    .. code-block:: arduino
 
@@ -168,7 +167,7 @@ If the servo doesn't move or behaves erratically:
           delay(15);
         }
 
-   * Reversing the Movement: Moves the servo back from 180° to 0°, creating a back-and-forth swinging motion.
+   * 反向转动：将舵机从 180° 转回 0°，形成来回摆动的动作。
 
    .. code-block:: arduino
 
@@ -177,22 +176,22 @@ If the servo doesn't move or behaves erratically:
           delay(15);
         }
 
-**Further Exploration**
+**进一步探索**
 
-* Adjusting Speed:
+* 调整速度：
 
-  Change the ``delay()`` value in the loops to make the servo move faster or slower.
+  修改循环中的 ``delay()`` 值，让舵机转得更快或更慢。
 
-* Controlling Position Directly:
+* 直接控制位置：
 
-  Use ``myServo.write(angle);`` with a specific angle to set the servo to a fixed position.
+  使用 ``myServo.write(angle);`` 并指定角度，把舵机固定在某个位置。
 
-* Interactive Control:
+* 交互控制：
 
-  Connect a potentiometer to control the servo angle interactively.
+  连接一个电位器，交互式地控制舵机角度。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control a servo motor using the Raspberry Pi Pico and the Servo library. By adjusting the code, you can set the servo to any angle between 0° and 180°, allowing for precise control in your projects.
+本课中，你学习了如何使用 Raspberry Pi Pico 和 Servo 库控制舵机。通过修改代码，你可以把舵机设置到 0° 到 180° 之间的任意角度，实现项目中的精确控制。
 
 

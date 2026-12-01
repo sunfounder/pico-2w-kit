@@ -1,32 +1,32 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 31: Sensorless Remote Weather Station Project
+第31课：无传感器的远程气象站项目
 =============================================================================
 
-This tutorial covers creating a sensorless weather station using the Raspberry Pi Pico W:
+本教程介绍如何使用 Raspberry Pi Pico W 制作一个无传感器的气象站：
 
-* **Connecting to WiFi**: Import libraries and connect to WiFi using a WLAN object.
-* **Fetching Weather Data**: Use OpenWeatherMap API to get real-time weather data, requiring an API key.
-* **Parsing JSON Data**: Extract temperature, humidity, pressure, sunrise, and sunset times from the JSON response.
-* **Code Explanation**: Use ``urequests.get()`` to fetch data, convert Unix time, and adjust pressure units.
-* **Displaying Weather Data**: Print temperature, humidity, pressure, conditions, and wind speed.
-* **Homework Assignment**: Add a display and create a portable, Power Pack-powered weather station.
+* **连接 WiFi**：导入库，并使用 WLAN 对象连接 WiFi。
+* **获取天气数据**：使用 OpenWeatherMap API 获取实时天气数据，需要 API Key。
+* **解析 JSON 数据**：从 JSON 响应中提取温度、湿度、气压、日出和日落时间。
+* **代码解析**：使用 ``urequests.get()`` 获取数据、转换 Unix 时间并调整气压单位。
+* **显示天气数据**：打印温度、湿度、气压、天气状况和风速。
+* **作业**：添加显示屏，制作一个可移动、由电池盒供电的气象站。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

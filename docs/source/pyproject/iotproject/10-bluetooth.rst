@@ -1,68 +1,68 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-8.10 Get started with bluetooth
+8.10 蓝牙入门
 =================================
 
-The Raspberry Pi Pico 2 W features an Infineon CYW43439 modem, providing 2.4GHz 802.11n Wi-Fi and Bluetooth 5.2 connectivity. In MicroPython, only Bluetooth Low Energy (BLE) is currently supported; classic Bluetooth isn't available.
+Raspberry Pi Pico 2 W 搭载 Infineon CYW43439 调制解调器，提供 2.4GHz 802.11n Wi-Fi 和 Bluetooth 5.2 连接能力。在 MicroPython 中，目前仅支持低功耗蓝牙（BLE），经典蓝牙不可用。
 
-Several BLE examples are provided to help you begin developing Bluetooth projects. Before starting, refer to the following article to familiarize yourself with the basic concepts of BLE.
+我们提供了几个 BLE 示例，帮助你开始开发蓝牙项目。开始之前，请参考下面的内容了解 BLE 的基本概念。
 
-Basic Concepts of Bluetooth Low Energy
+低功耗蓝牙的基本概念
 ++++++++++++++++++++++++++++++++++++++++++++++++
 
-**Bluetooth Low Energy (BLE)** is a low-power wireless communication technology, designed specifically for short-range interactions. Distinguished from classic Bluetooth, BLE focuses on power efficiency and rapid connection, making it an ideal choice for a range of applications including Internet of Things (IoT) devices and health monitoring equipment.
+**低功耗蓝牙（BLE）** 是一种低功耗无线通信技术，专为短距离交互而设计。与经典蓝牙不同，BLE 注重能效和快速连接，因此成为物联网（IoT）设备、健康监测设备等一系列应用的理想选择。
 
-BLE communications rely on two key protocols: **Generic Attribute Profile (GATT)** and **Generic Access Profile (GAP)**. GATT is used for data exchange, while GAP is responsible for device discovery and connection.
+BLE 通信依赖两个关键协议：**通用属性配置文件（GATT）** 和 **通用访问配置文件（GAP）**。GATT 用于数据交换，而 GAP 负责设备发现与连接。
 
 .. image:: img/ble.png
  :width: 100%
 
 
-Peripheral Devices (Typically GATT Servers)
+外围设备（通常是 GATT 服务器）
 --------------------------------------------------
 
-In the BLE network, **peripheral devices** primarily broadcast data to be discovered and accessed by central devices (typically acting as GATT clients). Such devices are usually sensors or small hardware like heart rate monitors, temperature sensors, or smart bulbs.
+在 BLE 网络中，**外围设备** 主要广播数据，供中心设备发现和访问（中心设备通常充当 GATT 客户端）。这类设备通常是传感器或小型硬件，例如心率监测器、温度传感器或智能灯泡。
 
-In the BLE communication model, peripheral devices often provide one or more **services**, each containing a set of **characteristics**. These services and characteristics collaboratively enable specific functionalities or use-cases, allowing central devices to read or manipulate relevant data.
+在 BLE 通信模型中，外围设备通常提供一个或多个 **服务**，每个服务包含一组 **特征**。这些服务与特征共同实现特定功能或用例，使中心设备能够读取或操作相关数据。
 
-- **Services**
+- **服务**
 
-  In BLE, Services act as high-level abstractions used to organize and encapsulate related Characteristics. Services in BLE can be categorized into standard services and custom services based on their origin and purpose.
+  在 BLE 中，服务是用于组织和封装相关特征的高层抽象。根据来源和用途，BLE 中的服务可分为标准服务和自定义服务。
 
-  - Standard Services: Defined by the Bluetooth SIG (Bluetooth Special Interest Group), these are intended for specific functions. For example, the heart rate service for heart rate monitors, device information service providing manufacturer, model, and version details, and battery service indicating battery level and status. Reference: |link_standard_service_uuids| 
-  - Custom Services: These are defined by developers or device manufacturers to meet the requirements of specific applications or devices. For instance, a smart home device manufacturer might define a custom service to control light color and brightness.
+  - 标准服务：由 Bluetooth SIG（蓝牙技术联盟）定义，用于特定功能。例如，用于心率监测器的心率服务、提供厂商、型号和版本信息的设备信息服务，以及指示电量与状态的电池服务。参考：|link_standard_service_uuids|
+  - 自定义服务：由开发者或设备厂商定义，以满足特定应用或设备的需求。例如，智能家居设备厂商可能定义一个自定义服务来控制灯光的颜色和亮度。
 
-- **Characteristics**
+- **特征**
 
-  Characteristics in BLE are the fundamental units of data exposed by the peripheral devices. They're enclosed within a Service and define various types of data and the operations that can be performed on them. Each characteristic is identified by a UUID and has a set of associated attributes like value, descriptor, and permissions.
+  BLE 中的特征是外围设备对外暴露的基本数据单元。它们包含在服务中，定义各种数据类型以及可对其执行的操作。每个特征由一个 UUID 标识，并带有一组相关属性，例如值、描述符和权限。
 
-  - Permissions: In BLE, each characteristic is associated with a set of permissions that dictate whether the characteristic is readable, writable, or notify-able. This helps in securing the data and defining how to interact with it.
+  - 权限：在 BLE 中，每个特征都关联一组权限，决定该特征是否可读、可写或可通知。这有助于保护数据安全，并定义与该数据交互的方式。
 
 - **UUID**
 
-  Services, characteristics, and descriptors are collectively identified as attributes, each having a unique UUID. The Bluetooth SIG has reserved a set of UUIDs for standard attributes. These UUIDs are usually represented as 16-bit or 32-bit identifiers in the BLE protocol for efficiency, rather than the 128 bits required for a full UUID. For instance, the Device Information service is represented by the short code 0x180A.
+  服务、特征和描述符统称为属性，每个属性都有唯一的 UUID。Bluetooth SIG 为标准属性保留了一组 UUID。为了提高效率，这些 UUID 在 BLE 协议中通常表示为 16 位或 32 位标识符，而不是完整 UUID 所需的 128 位。例如，设备信息服务用短码 0x180A 表示。
 
 
 
-Central Devices (Typically GATT Clients)
+中心设备（通常是 GATT 客户端）
 --------------------------------------------------
 
-**Central devices** in the BLE network scan for nearby peripheral devices and establish connections to acquire or control data. These devices are generally more complex and feature-rich, such as smartphones, tablets, or specialized gateway hardware. They're responsible for discovering peripheral devices, connecting to them, and accessing or subscribing to services and characteristics offered by the peripherals to serve various applications or solve specific problems.
+BLE 网络中的 **中心设备** 会扫描附近的外围设备并建立连接，以获取或控制数据。这类设备通常更复杂、功能更丰富，例如智能手机、平板电脑或专用网关硬件。它们负责发现外围设备、与其连接，并访问或订阅外围设备提供的服务和特征，以服务各种应用或解决特定问题。
 
-Central devices interact with characteristics in the following ways:
+中心设备通过以下方式与特征交互：
 
-- **Read**: Request the peripheral device to send the current value of a characteristic. This is commonly used for characteristics that don't change often, like configuration settings or version numbers.
-- **Write**: Modify the value of a characteristic, typically used for command-like operations, like instructing a peripheral device to turn a motor on or off.
-- **Subscribe**: Request the peripheral device to continuously send updated values of a characteristic, eliminating the need for the central device to repeatedly request this data.
+- **读取**：请求外围设备发送特征的当前值。常用于不经常变化的特征，例如配置设置或版本号。
+- **写入**：修改特征的值，通常用于类命令操作，例如指示外围设备开启或关闭电机。
+- **订阅**：请求外围设备持续发送特征的更新值，这样中心设备就无需反复请求这些数据。

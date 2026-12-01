@@ -1,14 +1,13 @@
 .. _projects_arduino:
 
-Arduino Projects
+Arduino 项目
 ======================
-This chapter includes installing Arduino IDE, 
-uploading code to Raspberry Pi with Arduino IDE and a dozen interesting and practical projects to help you learn Arduino code quickly.
+本章包括安装 Arduino IDE、使用 Arduino IDE 向 Raspberry Pi 上传代码，以及十几个有趣而实用的项目，帮助你快速学会 Arduino 代码。
 
-We recommend that you read the chapters in order.
+建议按顺序阅读各章。
 
 
-1. Get Started
+1. 快速开始
 ------------------------
 
 .. toctree::
@@ -19,7 +18,7 @@ We recommend that you read the chapters in order.
     arduino_start/install_pico_2w
     arduino_start/add_libraries_ar 
 
-2. Output & input
+2. 输出与输入
 ------------------------
 
 .. toctree::
@@ -42,7 +41,7 @@ We recommend that you read the chapters in order.
     ar_transistor
     ar_relay
 
-3. Sound & Display & Movement
+3. 声音、显示与运动
 --------------------------------
 
 .. toctree::
@@ -57,7 +56,7 @@ We recommend that you read the chapters in order.
     ar_servo
 
 
-4. Controller
+4. 控制器
 ------------------------
 
 .. toctree::
@@ -68,7 +67,7 @@ We recommend that you read the chapters in order.
     ar_mpr121
     ar_rfid
 
-5. Microchip
+5. 芯片
 ------------------------
 
 .. toctree::
@@ -79,7 +78,7 @@ We recommend that you read the chapters in order.
     ar_74hc595_4dig
     ar_74hc595_matrix
 
-6. Advanced
+6. 进阶
 ------------------------
 
 .. toctree::

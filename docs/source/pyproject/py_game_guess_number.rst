@@ -1,60 +1,60 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_guess_number:
 
-7.7 Creating a "Guess the Number" Game
+7.7 制作“猜数字”游戏
 =============================================================
 
-In this project, we'll build an interactive **Guess the Number** game using the Raspberry Pi Pico 2 W, a 4x4 matrix keypad, and an I2C LCD1602 display. The game generates a random number between 0 and 99, and players take turns guessing the number. After each guess, the game narrows down the range based on whether the guess was too high or too low, until someone guesses the correct number.
+在本项目中，我们将使用 Raspberry Pi Pico 2 W、4x4 矩阵键盘和 I2C LCD1602 显示屏制作一个互动式 **猜数字** 游戏。游戏会生成一个 0 到 99 之间的随机数，玩家轮流猜这个数字。每次猜完后，游戏会根据猜测偏大还是偏小缩小范围，直到有人猜中正确数字。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -63,7 +63,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -78,40 +78,40 @@ You can also buy them separately from the links below.
         - 1
         - |link_i2clcd1602_buy|
 
-**Understanding the Components**
+**了解各器件**
 
-* **4x4 Matrix Keypad**: A keypad with 16 buttons arranged in a 4-row by 4-column matrix. We'll use it to input numbers and commands.
-* **I2C LCD1602 Display**: A 16x2 character LCD display with an I2C interface, simplifying wiring by using only two data lines (SDA and SCL).
+* **4x4 矩阵键盘**：一个包含 16 个按键、按 4 行 4 列矩阵排列的键盘。我们将用它输入数字和命令。
+* **I2C LCD1602 显示屏**：带 I2C 接口的 16x2 字符型 LCD 显示屏，仅使用两条数据线（SDA 和 SCL），简化了接线。
 
-**Schematic**
+**原理图**
 
 
 |sch_guess_number|
 
-This circuit is based on :ref:`py_keypad` with the addition of an I2C LCD1602 to display the pressed keys.
+本电路基于 :ref:`py_keypad`，并增加了用于显示所按键的 I2C LCD1602。
 
 
-**Wiring**
+**接线**
 
 |wiring_game_guess_number| 
 
-To make the wiring easier, in the above diagram, the column row of the matrix keyboard and the 10K resistors are inserted into the holes where G10 ~ G13 are located at the same time.
+为了使接线更简单，在上图中，矩阵键盘的列引脚和 10K 电阻同时插入 G10 ~ G13 所在的孔位。
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program that:
+我们将编写一个 MicroPython 程序，它可以：
 
-* Generates a random number between 0 and 99.
-* Reads input from the keypad.
-* Updates the LCD display with hints and player inputs.
-* Narrows down the range after each guess.
+* 生成 0 到 99 之间的随机数。
+* 读取键盘输入。
+* 在 LCD 上更新提示和玩家输入。
+* 每次猜测后缩小范围。
 
 .. note::
 
-    * Open the ``7.7_game_guess_number.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
-    * Here you need to use the library called ``lcd1602.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 打开 ``pico-2w-kit-main/micropython`` 中的 ``7.7_game_guess_number.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+    * 这里需要使用名为 ``lcd1602.py`` 的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 .. code-block:: python
 
@@ -214,41 +214,41 @@ We'll write a MicroPython program that:
                     update_display("Hint not available")
         utime.sleep(0.1)
 
-After the code runs, follow these steps to play the game:
+代码运行后，按以下步骤进行游戏：
 
-* Start the Game:
+* 开始游戏：
 
-  Press the 'A' key on the keypad.
+  按下键盘上的 'A' 键。
 
-* Enter Guesses:
+* 输入猜测：
 
-  * Use the number keys to input your guess (0-99).
-  * Press 'D' to submit your guess.
+  * 使用数字键输入你的猜测（0-99）。
+  * 按 'D' 提交猜测。
 
-* Receive Feedback:
+* 获取反馈：
 
-  * The LCD will indicate if your guess is too high, too low, or correct.
-  * The range will adjust accordingly.
+  * LCD 会提示你的猜测偏大、偏小还是正确。
+  * 范围会相应调整。
 
-* Winning the Game:
+* 赢得游戏：
 
-  * When you guess the correct number, the LCD will display "Correct! Number is XX".
-  * The game resets automatically after a short delay.
+  * 当你猜中正确数字时，LCD 会显示“Correct! Number is XX”。
+  * 短暂延时后游戏会自动重置。
 
-**Understanding the Code**
+**代码解析**
 
-#. Imports and Initialization:
+#. 导入与初始化：
 
-   * ``lcd1602.LCD``: For controlling the LCD display.
-   * ``machine.Pin``: For interacting with GPIO pins.
-   * ``urandom``: For generating random numbers.
-   * Initialize I2C communication for the LCD1602 display.
+   * ``lcd1602.LCD``：用于控制 LCD 显示屏。
+   * ``machine.Pin``：用于操作 GPIO 引脚。
+   * ``urandom``：用于生成随机数。
+   * 为 LCD1602 显示屏初始化 I2C 通信。
 
-#. Keypad Scanning Function (``read_keypad``):
+#. 键盘扫描函数（``read_keypad``）：
 
-   * Sets each row high one at a time.
-   * Checks if any column reads high, indicating a button press.
-   * Returns the character corresponding to the pressed key.
+   * 依次将每一行置为高电平。
+   * 检查是否有列读到高电平，表示有按键被按下。
+   * 返回所按键对应的字符。
 
    .. code-block:: python
 
@@ -262,11 +262,11 @@ After the code runs, follow these steps to play the game:
                 row_pin.low()
             return None
 
-#. Game Variables and Initialization (``init_game``):
+#. 游戏变量与初始化（``init_game``）：
 
-   * ``target_number``: Random number between 0 and 99.
-   * ``lower_bound and upper_bound``: Start at 0 and 99 respectively.
-   * ``guess``: String to store the current guess input.
+   * ``target_number``：0 到 99 之间的随机数。
+   * ``lower_bound and upper_bound``：分别从 0 和 99 开始。
+   * ``guess``：用于存储当前猜测输入的字符串。
 
    .. code-block:: python
 
@@ -279,9 +279,9 @@ After the code runs, follow these steps to play the game:
             lcd.clear()
             lcd.message("Press A to Start")
 
-#. Display Update Function (``update_display``):
+#. 显示更新函数（``update_display``）：
 
-   Clears the LCD and displays the provided message.
+   清空 LCD 并显示提供的消息。
 
    .. code-block:: python
 
@@ -290,18 +290,18 @@ After the code runs, follow these steps to play the game:
             lcd.clear()
             lcd.message(message)
 
-#. Main Program Loop:
+#. 主程序循环：
 
-   * Waits for key presses and handles game logic.
-   * Key ``A``: Starts or restarts the game.
-   * Digits ``0``-``9``: Builds the current guess number.
-   * Key ``D``: Submits the guess and updates the range.
-   * Checks if the guess is within the current bounds.
-   * Updates ``lower_bound`` or ``upper_bound`` based on the guess.
-   * Resets guess for the next input.
-   * If the guess is correct, displays a success message and resets the game.
-   * Key ``B``: Clears the current guess.
-   * Key ``C``: Reserved for additional functionality (e.g., hints).
+   * 等待按键并处理游戏逻辑。
+   * 按键 ``A``：开始或重新开始游戏。
+   * 数字 ``0``-``9``：构建当前猜测的数字。
+   * 按键 ``D``：提交猜测并更新范围。
+   * 检查猜测是否在当前范围内。
+   * 根据猜测更新 ``lower_bound`` 或 ``upper_bound``。
+   * 重置猜测，以便进行下一次输入。
+   * 如果猜中，则显示成功消息并重置游戏。
+   * 按键 ``B``：清除当前猜测。
+   * 按键 ``C``：预留用于其他功能（例如提示）。
 
    .. code-block:: python
 
@@ -318,62 +318,62 @@ After the code runs, follow these steps to play the game:
         ...
             utime.sleep(0.1)
 
-#. Debouncing and Delays:
+#. 消抖与延时：
 
-   * ``utime.sleep(0.2)``: Short delay after a key press to debounce.
-   * ``utime.sleep(0.1)``: Small delay in the main loop to reduce CPU usage.
+   * ``utime.sleep(0.2)``：按键后短暂延时以消抖。
+   * ``utime.sleep(0.1)``：主循环中的小延时，以降低 CPU 占用。
 
-**Troubleshooting**
+**故障排除**
 
-* LCD Not Displaying Text:
+* LCD 不显示文字：
 
-  * Verify SDA and SCL connections (GP6 and GP7).
-  * Check that the LCD is powered correctly.
-  * Adjust the contrast potentiometer on the back of the LCD module.
+  * 检查 SDA 和 SCL 连接（GP6 和 GP7）。
+  * 检查 LCD 供电是否正常。
+  * 调节 LCD 模块背面的对比度电位器。
 
-* Keypad Not Responding:
+* 键盘无响应：
 
-  * Check all row and column connections.
-  * Ensure that pull-down resistors are connected if not using internal pull-downs.
-  * Verify that the keypad is functioning properly.
+  * 检查所有行和列的连接。
+  * 如果未使用内部下拉，请确保已连接下拉电阻。
+  * 确认键盘工作正常。
 
-* Random Number Not Changing:
+* 随机数不变化：
 
-  * Ensure that ``urandom`` is properly imported and used.
-  * The random seed may need to be initialized for better randomness.
+  * 确保 ``urandom`` 已被正确导入和使用。
+  * 可能需要初始化随机种子，以获得更好的随机性。
 
-* Game Logic Issues:
+* 游戏逻辑问题：
 
-  * Double-check the conditions and bounds when processing guesses.
-  * Ensure that the upper and lower bounds are updated correctly.
+  * 仔细检查处理猜测时的条件和边界。
+  * 确保上下边界被正确更新。
 
-**Enhancements and Extensions**
+**增强与拓展**
 
-* Add Multiplayer Support:
+* 添加多人支持：
 
-  * Keep track of the number of guesses each player makes.
-  * Rotate turns between players.
+  * 记录每位玩家的猜测次数。
+  * 在玩家之间轮流进行。
 
-* Implement Scoring System:
+* 实现计分系统：
 
-  * Award points based on how quickly the number is guessed.
-  * Display scores on the LCD.
+  * 根据猜中数字的快慢给予分数。
+  * 在 LCD 上显示分数。
 
-* Provide Hints:
+* 提供提示：
 
-  Use the 'C' key to give hints, such as "Number is even" or "Number is a multiple of 5".
+  使用 'C' 键给出提示，例如“Number is even”或“Number is a multiple of 5”。
 
-* Increase Range:
+* 扩大范围：
 
-  * Modify the game to guess numbers between 0 and 999.
-  * Adjust the display and input methods accordingly.
+  * 修改游戏，使其猜测 0 到 999 之间的数字。
+  * 相应地调整显示和输入方式。
 
-* Visual and Audio Feedback:
+* 视觉与声音反馈：
 
-  Add LEDs or a buzzer to provide additional feedback.
+  添加 LED 或蜂鸣器以提供额外反馈。
 
-**Conclusion**
+**小结**
 
-You've successfully built an interactive Guess the Number game using the Raspberry Pi Pico 2 W! This project combines user input, random number generation, and display output to create a fun and engaging game. It's an excellent way to practice working with keypads, LCD displays, and game logic in MicroPython.
+你已经使用 Raspberry Pi Pico 2 W 成功制作了一个互动式猜数字游戏！本项目结合用户输入、随机数生成和显示输出，创造出一个有趣而吸引人的游戏。这是练习在 MicroPython 中使用键盘、LCD 显示屏和游戏逻辑的优秀方式。
 
-Feel free to enhance the game further by adding new features or improving the interface. This project can serve as a foundation for more complex interactive applications.
+欢迎通过添加新功能或改进界面来进一步完善游戏。本项目可以作为更复杂交互应用的基础。

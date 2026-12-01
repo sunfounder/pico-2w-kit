@@ -1,33 +1,33 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_photoresistor:
 
-Photoresistor
+光敏电阻
 ==============
 
 |img_photoresistor|
 
-A photoresistor, also known as a photocell, is a light-sensitive variable resistor. Its resistance decreases as the intensity of incident light increases, a phenomenon known as photoconductivity.
+光敏电阻又称光电元件，是一种光敏可变电阻。其阻值随入射光强度的增加而减小，这种现象称为光电导效应。
 
-Photoresistors are commonly used in light-sensitive detection circuits and light- or dark-activated switching circuits, functioning as semiconductor resistors. In darkness, a photoresistor's resistance can reach several megaohms (MΩ), whereas under bright light, its resistance can drop to just a few hundred ohms.
+光敏电阻常用于光敏检测电路和光控、暗控开关电路，作为半导体电阻使用。在黑暗中，光敏电阻的阻值可达数兆欧（MΩ），而在强光下，其阻值可降至仅几百欧姆。
 
-Below is the electronic symbol for a photoresistor.
+下面是光敏电阻的电子符号。
 
 |img_photoresistor_symbol|
 
-* `Photoresistor - Wikipedia <https://en.wikipedia.org/wiki/Photoresistor#:~:text=A%20photoresistor%20(also%20known%20as,on%20the%20component's%20sensitive%20surface>`_
+* `光敏电阻 - 维基百科 <https://en.wikipedia.org/wiki/Photoresistor#:~:text=A%20photoresistor%20(also%20known%20as,on%20the%20component's%20sensitive%20surface>`_
 
 .. Example
 .. -------------------
@@ -35,10 +35,10 @@ Below is the electronic symbol for a photoresistor.
 .. :ref:`Light Theremin`
 
 
-**Example**
+**示例**
 
-* :ref:`py_photoresistor` (For MicroPython User)
-* :ref:`py_light_theremin` (For MicroPython User)
-* :ref:`ar_photoresistor` (For Arduino User)
+* :ref:`py_photoresistor` （适用于 MicroPython 用户）
+* :ref:`py_light_theremin` （适用于 MicroPython 用户）
+* :ref:`ar_photoresistor` （适用于 Arduino 用户）
 
 .. * :ref:`per_light_display` (For Piper Make User)

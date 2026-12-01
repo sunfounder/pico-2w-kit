@@ -1,64 +1,64 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_dht11:
 
 
-6.2 Measuring Temperature and Humidity with DHT11
+6.2 使用 DHT11 测量温度和湿度
 =======================================================
 
-In this lesson, we'll learn how to use a **DHT11 temperature and humidity sensor** with the Raspberry Pi Pico 2 W. The DHT11 is a basic, low-cost digital sensor that can measure ambient temperature and humidity, providing a calibrated digital output.
+本课中，我们将学习如何使用 **DHT11 温湿度传感器** 配合 Raspberry Pi Pico 2 W。DHT11 是一款基础的低成本数字传感器，可以测量环境温度和湿度，输出经过校准的数字信号。
 
 |img_Dht11|
 
 * :ref:`cpn_dht11`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -67,41 +67,41 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_dht11`
         - 1
         - |link_dht22_buy|
 
-**Understanding the DHT11 Sensor**
+**认识 DHT11 传感器**
 
-The **DHT11** sensor uses a capacitive humidity sensor and a thermistor to measure the surrounding air. It outputs a digital signal on the data pin, and it's fairly simple to use, but requires precise timing to read data.
+**DHT11** 传感器使用电容式湿度敏感元件和热敏电阻测量周围的空气。它在数据引脚上输出数字信号，使用相当简单，但需要精确的时序才能读取数据。
 
-* Temperature Range: 0–50 °C with ±2 °C accuracy
-* Humidity Range: 20–80% RH with ±5% accuracy
-* Sampling Rate: 1 Hz (once every second)
+* 温度范围：0–50 °C，精度 ±2 °C
+* 湿度范围：20–80% RH，精度 ±5%
+* 采样率：1 Hz（每秒一次）
 
-**Schematic**
+**原理图**
 
 |sch_dht11|
 
-**Wiring**
+**接线**
 
 |wiring_dht11|
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a program that reads temperature and humidity data from the DHT11 sensor and prints the values to the Serial Monitor.
+我们将编写一个程序，从 DHT11 传感器读取温度和湿度数据，并将数值打印到串口监视器。
 
 
 .. note::
 
-    * You can open the file ``6.2_dht11.ino`` under the path of ``pico-2w-kit-main/arduino/6.2_dht11``. 
-    * Or copy this code into **Arduino IDE**.
-    * Then select the Raspberry Pi Pico board and the correct port before clicking the Upload button.
-    * The ``DHT sensor library`` library is used here, you can install it from the **Library Manager**.
+    * 你可以打开 ``pico-2w-kit-main/arduino/6.2_dht11`` 路径下的 ``6.2_dht11.ino`` 文件。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 然后选择 Raspberry Pi Pico 开发板和正确的端口，再点击“上传”按钮。
+    * 这里使用了 ``DHT sensor library`` 库，你可以在 **库管理器** 中安装它。
 
       .. image:: img/lib_dht.png
 
@@ -168,7 +168,7 @@ We'll write a program that reads temperature and humidity data from the DHT11 se
       }
     }
 
-After uploading the code, the Serial Monitor should display the temperature and humidity readings every two seconds.
+上传代码后，串口监视器应每两秒显示一次温度和湿度读数。
 
 .. code-block::
 
@@ -177,16 +177,16 @@ After uploading the code, the Serial Monitor should display the temperature and 
     Humidity: 46.00%  Temperature: 25.50°C 78.00°F  Heat index: 25.50°C 78.00°F
     Humidity: 47.00%  Temperature: 26.00°C 79.00°F  Heat index: 26.00°C 79.00°F
 
-* **Humidity**: Expose the sensor to different humidity levels to see changes in readings.
-* **Temperature**: Change the temperature around the sensor to observe temperature measurements.
+* **湿度**：让传感器处于不同的湿度环境中，观察读数的变化。
+* **温度**：改变传感器周围的温度，观察温度测量值。
 
-**Understanding the Code**
+**代码解析**
 
-#. Including Libraries and Defining Constants:
+#. 引入库并定义常量：
 
-   * ``DHT.h``: Includes the DHT sensor library to simplify interactions with the sensor.
-   * ``DHTPIN``: Specifies the GPIO pin connected to the DHT11 data pin.
-   * ``DHTTYPE``: Defines the type of DHT sensor being used (DHT11 in this case).
+   * ``DHT.h``：引入 DHT 传感器库，简化与传感器的交互。
+   * ``DHTPIN``：指定连接 DHT11 数据引脚的 GPIO 引脚。
+   * ``DHTTYPE``：定义所使用的 DHT 传感器类型（此处为 DHT11）。
 
    .. code-block:: arduino
 
@@ -194,18 +194,18 @@ After uploading the code, the Serial Monitor should display the temperature and 
         #define DHTPIN 16       // GPIO 16 -> Data pin of DHT11
         #define DHTTYPE DHT11    // Define the sensor type
 
-#. Creating the ``DHT`` Object:
+#. 创建 ``DHT`` 对象：
 
-   Initializes a ``DHT`` object with the specified data pin and sensor type.
+   用指定的数据引脚和传感器类型初始化一个 ``DHT`` 对象。
 
    .. code-block:: arduino
 
         DHT dht(DHTPIN, DHTTYPE);
 
-#. Setup Function:
+#. Setup 函数：
 
-   * **Serial Communication**: Starts serial communication for debugging and data display.
-   * **DHT Sensor Initialization**: Prepares the DHT11 sensor for data reading.
+   * **串口通信**：启动串口通信，用于调试和数据显示。
+   * **DHT 传感器初始化**：让 DHT11 传感器准备好读取数据。
 
    .. code-block:: arduino
 
@@ -218,11 +218,11 @@ After uploading the code, the Serial Monitor should display the temperature and 
           dht.begin();
         }
 
-#. Loop Function:
+#. Loop 函数：
 
-   * Timing with ``millis()``: 
+   * 使用 ``millis()`` 定时：
    
-     Uses non-blocking timing to read the sensor every 2 seconds (interval = 2000 milliseconds).
+     使用非阻塞的定时方式，每 2 秒读取一次传感器（interval = 2000 毫秒）。
    
      .. code-block:: arduino
    
@@ -231,15 +231,15 @@ After uploading the code, the Serial Monitor should display the temperature and 
           ...
         }
    
-   * Reading Sensor Data:
+   * 读取传感器数据：
    
-     * ``dht.readHumidity()``: Reads the current humidity.
-     * ``dht.readTemperature()``: Reads the current temperature in Celsius.
-     * ``dht.readTemperature(true)``: Reads the current temperature in Fahrenheit.
+     * ``dht.readHumidity()``：读取当前湿度。
+     * ``dht.readTemperature()``：读取当前温度（摄氏度）。
+     * ``dht.readTemperature(true)``：读取当前温度（华氏度）。
    
-   * Error Handling:
+   * 错误处理：
    
-     Checks if any of the readings failed (returned NaN) and prints an error message if so.
+     检查是否有读数失败（返回 NaN），若有则打印错误信息。
    
      .. code-block:: arduino
    
@@ -248,14 +248,14 @@ After uploading the code, the Serial Monitor should display the temperature and 
           return;
         }
    
-   * Calculating Heat Index:
+   * 计算热指数：
    
-     * ``dht.computeHeatIndex(temperatureC, humidity, false)``: Calculates the heat index in Celsius.
-     * ``dht.computeHeatIndex(temperatureF, humidity)``: Calculates the heat index in Fahrenheit.
+     * ``dht.computeHeatIndex(temperatureC, humidity, false)``：计算摄氏温标下的热指数。
+     * ``dht.computeHeatIndex(temperatureF, humidity)``：计算华氏温标下的热指数。
    
-   * Displaying Data:
+   * 显示数据：
    
-     Prints humidity, temperature in Celsius and Fahrenheit, and heat index to the Serial Monitor.
+     将湿度、摄氏和华氏温度以及热指数打印到串口监视器。
    
      .. code-block:: arduino
    
@@ -271,42 +271,42 @@ After uploading the code, the Serial Monitor should display the temperature and 
         Serial.print(heatIndexF);
         Serial.println(F("°F"));
 
-**Troubleshooting**
+**故障排除**
 
-* No Readings Displayed:
+* 不显示读数：
 
-  * Check all wiring connections.
-  * Ensure the DHT11 sensor is receiving power.
-  * Verify that the correct GPIO pins are defined in the code.
+  * 检查所有接线连接。
+  * 确保 DHT11 传感器已供电。
+  * 确认代码中定义的是正确的 GPIO 引脚。
 
-* Incorrect Readings:
+* 读数不正确：
 
-  * Verify that the DHT11 sensor is not damaged.
-  * Check the sensor's datasheet for proper timing and signal requirements.
+  * 确认 DHT11 传感器没有损坏。
+  * 查阅传感器数据手册，确认时序和信号要求是否正确。
 
-* Sensor Interference:
+* 传感器干扰：
 
-  * Avoid placing the sensor near other electronic devices that might cause interference.
-  * Ensure there are no obstacles blocking the sensor's line of sight.
+  * 避免将传感器放在其他可能造成干扰的电子设备附近。
+  * 确保没有物体遮挡传感器的视线。
 
-**Further Exploration**
+**进一步探索**
 
-* Integrating with Displays:
+* 与显示屏集成：
 
-  Connect an LCD or OLED display to show temperature and humidity readings without using the Serial Monitor.
+  连接 LCD 或 OLED 显示屏，无需串口监视器即可显示温度和湿度读数。
 
-* Creating Alerts:
+* 创建提醒：
 
-  Implement buzzer or notification systems that trigger when temperature or humidity exceeds certain thresholds.
+  实现蜂鸣器或通知系统，在温度或湿度超过设定阈值时触发。
 
-* Combining with Other Sensors:
+* 与其他传感器结合：
 
-  Pair the DHT11 with motion sensors, light sensors, or other environmental sensors to create comprehensive monitoring systems.
+  将 DHT11 与人体红外传感器、光敏传感器或其他环境传感器搭配使用，构建全面的监测系统。
 
-* Building a Weather Station:
+* 搭建气象站：
 
-  Expand the project by adding additional sensors like barometric pressure sensors, rain gauges, and wind speed sensors to build a full-fledged weather station.
+  通过添加气压传感器、雨量计和风速传感器等额外的传感器来扩展项目，搭建一个完整的气象站。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use a DHT11 temperature and humidity sensor with the Raspberry Pi Pico to measure and display ambient temperature and humidity levels. By leveraging the DHT library, you can easily integrate environmental sensing into your projects. The optional LED indicator provides a simple way to add visual feedback based on sensor readings, enhancing the interactivity of your system.
+本课中，你学习了如何使用 DHT11 温湿度传感器配合 Raspberry Pi Pico 测量并显示环境温度和湿度。借助 DHT 库，你可以轻松地将环境感知集成到项目中。可选的 LED 指示灯提供了一种简单的方式，可以根据传感器读数给出视觉反馈，增强系统的交互性。

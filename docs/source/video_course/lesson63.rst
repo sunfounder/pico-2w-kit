@@ -1,28 +1,28 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 63: Object Oriented Programming in MicroPython with Classes and Methods
+第 63 课：在 MicroPython 中使用类与方法进行面向对象编程
 ===================================================================================
 
-This tutorial covers object-oriented programming (OOP) with the Raspberry Pi Pico W:
+本教程介绍 Raspberry Pi Pico W 上的面向对象编程（OOP）：
 
-* **Task Overview**: Introduce modular programming and transition to object-oriented programming with classes. Create a ``Rectangle`` class to calculate area, perimeter, and diagonal.
-* **Key Steps**: Define the ``Rectangle`` class, use ``__init__`` to initialize attributes, implement methods, create and modify objects.
-* **Homework Assignment**: Write a program using the ``Rectangle`` class to create, modify, and recalculate multiple rectangle objects.
+* **任务概述**：介绍模块化编程，并过渡到使用类的面向对象编程。创建一个 ``Rectangle`` 类来计算面积、周长和对角线。
+* **关键步骤**：定义 ``Rectangle`` 类，使用 ``__init__`` 初始化属性，实现方法，创建并修改对象。
+* **课后作业**：编写一个使用 ``Rectangle`` 类的程序，创建、修改并重新计算多个矩形对象。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

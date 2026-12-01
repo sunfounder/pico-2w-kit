@@ -1,52 +1,52 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-1.5 Quick Guide on Thonny
+1.5 Thonny 快速指南
 ==================================
 
 .. _open_run_code_py:
 
-Open and Run Code Directly
+直接打开并运行代码
 ---------------------------------------------
 
-The code section in the projects tells you exactly which code is used, so double-click on the ``.py`` file with the serial number in the ``pico-2w-kit-main/micropython/`` path to open it. 
+项目中的代码部分会明确告诉你使用的是哪一个代码，因此双击 ``pico-2w-kit-main/micropython/`` 路径下带编号的 ``.py`` 文件即可打开。
 
-However, you must first download the package and upload the library, as described in :ref:`add_libraries_py`.
+不过，你必须先下载代码包并上传库，具体步骤请参见 :ref:`add_libraries_py`。
 
-#. Open code.
+#. 打开代码。
 
-    For example, ``2.1_hello_led.py``.
+    例如，``2.1_hello_led.py``。
 
-    If you double click on it, a new window will open on the right. You can open more than one code at the same time.
+    双击后，右侧会打开一个新窗口。你可以同时打开多个代码文件。
 
     |open_code|
 
-#. Select correct interpreter
+#. 选择正确的解释器
 
-    Use a micro USB cable to connect the Pico 2 W to your computer and select the "MicroPython (Raspberry Pi Pico)" interpreter.
+    使用 micro USB 数据线将 Pico 2 W 连接到电脑，并选择“MicroPython (Raspberry Pi Pico)”解释器。
 
     |sec_inter|
 
-#. Run the code
+#. 运行代码
 
-    To run the script, click the **Run current script** button or press F5.
+    要运行脚本，点击 **Run current script** 按钮或按 F5。
 
     |run_it|
 
-    If the code contains any information that needs to be printed, it will appear in the Shell; otherwise, only the following information will appear.
+    如果代码中包含需要打印的信息，它会显示在 Shell 中；否则只会显示以下信息。
 
-    Click **View** -> **Edit** to open the Shell window if it doesn't appear on your Thonny.
+    如果 Thonny 中没有显示 Shell 窗口，请点击 **View** -> **Edit** 打开它。
 
         .. code-block::
 
@@ -55,83 +55,81 @@ However, you must first download the package and upload the library, as describe
             Type "help()" for more information.
             >>> %Run -c $EDITOR_CONTENT
 
-    * The first line shows the version of MicroPython, the date, and your device information.
-    * The second line prompts you to enter "help()" to get some help.
-    * The third line is a command from Thonny telling the MicroPython interpreter on your Pico 2 W to run the contents of the script area - "EDITOR_CONTENT".
-    * If there is any message after the third line, it is usually a message that you tell MicroPython to print, or an error message for the code.
+    * 第一行显示 MicroPython 的版本、日期和设备信息。
+    * 第二行提示你输入“help()”以获取帮助。
+    * 第三行是 Thonny 发出的命令，通知 Pico 2 W 上的 MicroPython 解释器运行脚本区的内容 - “EDITOR_CONTENT”。
+    * 如果第三行之后还有信息，通常是你让 MicroPython 打印的信息，或代码的错误信息。
 
 
-#. Stop running
+#. 停止运行
 
     |stop_it|
 
-    To stop the running code, click the **Stop/Restart backend** button. The **%RUN -c $EDITOR_CONTENT** command will disappear after stopping.
+    要停止正在运行的代码，请点击 **Stop/Restart backend** 按钮。停止后 **%RUN -c $EDITOR_CONTENT** 命令会消失。
 
-#. Save or save as
+#. 保存或另存为
 
-    You can save changes made to the open example by pressing **Ctrl+S** or clicking the **Save** button on Thonny.
+    按 **Ctrl+S** 或点击 Thonny 上的 **Save** 按钮，即可保存对已打开示例所做的修改。
 
-    The code can be saved as a separate file within the Raspberry Pi Pico 2 W by clicking on **File** -> **Save As**.
+    点击 **File** -> **Save As**，可以将代码另存为 Raspberry Pi Pico 2 W 中的单独文件。
 
     |save_as|
 
-    Select **Raspberry Pi Pico**.
+    选择 **Raspberry Pi Pico**。
 
     |sec_pico|
 
-    Then click **OK** after entering the file name and extension **.py**. On the Raspberry Pi Pico 2 W drive, you will see your saved file.
+    输入文件名和扩展名 **.py** 后点击 **OK**。在 Raspberry Pi Pico 2 W 的驱动器上，你将看到已保存的文件。
 
     |sec_name|
 
     .. note::
-        Regardless of what name you give your code, it's best to describe what type of code it is, and not give it a meaningless name like ``abc.py``.
-        When you save the code as ``main.py``, it will run automatically when the power is turned on.
+        无论给代码起什么名字，最好能描述它是哪种代码，而不要起 ``abc.py`` 这样毫无意义的名字。如果将代码保存为 ``main.py``，它在通电时会自动运行。
 
 
-Create File and Run it
+创建文件并运行
 ---------------------------
 
 
-The code is shown directly in the code section. You can copy it to Thonny and run it as follows.
+代码会直接显示在代码部分。你可以按以下步骤将其复制到 Thonny 并运行。
 
-#. Create a new file
+#. 创建新文件
 
-    Open Thonny IDE, click **New** button to create a new blank file.
+    打开 Thonny IDE，点击 **New** 按钮创建一个新的空白文件。
 
     |new_file|
 
-#. Copy code
+#. 复制代码
 
-    Copy the code from the project to the Thonny IDE.
+    将项目中的代码复制到 Thonny IDE。
 
     |copy_file|
 
-#. Select correct interpreter
+#. 选择正确的解释器
 
-    Plug the Pico 2 W into your computer with a micro USB cable and select the "MicroPython (Raspberry Pi Pico)" interpreter in the bottom right corner.
+    用 micro USB 数据线将 Pico 2 W 连接到电脑，并在右下角选择“MicroPython (Raspberry Pi Pico)”解释器。
 
     |sec_inter|
 
-#. Run and save the code
+#. 运行并保存代码
 
-    You need click **Run Current Script** or simply press F5 to run it. If your code has not been saved, a window will pop up asking to save to **This computer** or **Raspberry Pi Pico**.
+    你需要点击 **Run Current Script** 或直接按 F5 来运行。如果代码尚未保存，会弹出一个窗口，询问保存到 **This computer** 还是 **Raspberry Pi Pico**。
 
     |where_save|
 
     .. note::
-        Thonny saves your program on the Raspberry Pi Pico 2 W hen you tell him to, so if you unplug the Pico 2 W and plug it into someone else's computer, your program remains intact.
+        当你发出保存指令时，Thonny 会将程序保存到 Raspberry Pi Pico 2 W 上，因此即使你拔下 Pico 2 W 再插到别人的电脑上，你的程序依然完好。
 
-    Click OK after selecting the location, naming the file and adding the extension **.py**.
+    选择保存位置、命名文件并添加扩展名 **.py** 后，点击 OK。
 
     |sec_name|
 
     .. note::
-        Regardless of what name you give your code, it's best to describe what type of code it is, and not give it a meaningless name like ``abc.py``.
-        When you save the code as ``main.py``, it will run automatically when the power is turned on.
+        无论给代码起什么名字，最好能描述它是哪种代码，而不要起 ``abc.py`` 这样毫无意义的名字。如果将代码保存为 ``main.py``，它在通电时会自动运行。
 
-    Once your program is saved, it will run automatically and you will see the following information in the Shell area.
+    程序保存后会自动运行，你将在 Shell 区域看到以下信息。
 
-    Click **View** -> **Edit** to open the Shell window if it does not appear on your Thonny.
+    如果 Thonny 中没有显示 Shell 窗口，请点击 **View** -> **Edit** 打开它。
 
 
     .. code-block::
@@ -142,22 +140,22 @@ The code is shown directly in the code section. You can copy it to Thonny and ru
         >>> %Run -c $EDITOR_CONTENT
 
 
-    * The first line shows the version of MicroPython, the date, and your device information.
-    * The second line prompts you to enter "help()" to get some help.
-    * The third line is a command from Thonny telling the MicroPython interpreter on your Pico 2 W to run the contents of the script area - "EDITOR_CONTENT".
-    * If there is any message after the third line, it is usually a message that you tell MicroPython to print, or an error message for the code.
+    * 第一行显示 MicroPython 的版本、日期和设备信息。
+    * 第二行提示你输入“help()”以获取帮助。
+    * 第三行是 Thonny 发出的命令，通知 Pico 2 W 上的 MicroPython 解释器运行脚本区的内容 - “EDITOR_CONTENT”。
+    * 如果第三行之后还有信息，通常是你让 MicroPython 打印的信息，或代码的错误信息。
 
 
-#. Stop running
+#. 停止运行
 
     |stop_it|
 
-    To stop the running code, click the **Stop/Restart backend** button. The **%RUN -c $EDITOR_CONTENT** command will disappear after stopping.
+    要停止正在运行的代码，请点击 **Stop/Restart backend** 按钮。停止后 **%RUN -c $EDITOR_CONTENT** 命令会消失。
 
-#. Open file
+#. 打开文件
 
-    Here are two ways to open a saved code file.
+    打开已保存的代码文件有两种方法。
 
-    * The first method is to click the open icon on the Thonny toolbar, just like when you save a program, you will be asked if you want to open it from **this computer** or **Raspberry Pi Pico**, for example, click **Raspberry Pi Pico** and you will see a list of all the programs you have saved on the Pico 2 W.
-    * The second is to open the file preview directly by clicking **View**-> **File**-> and then double-clicking on the corresponding ``.py`` file to open it.
+    * 第一种方法是点击 Thonny 工具栏上的打开图标，与保存程序时一样，系统会询问你要从 **this computer** 还是 **Raspberry Pi Pico** 打开，例如点击 **Raspberry Pi Pico**，你将看到保存在 Pico 2 W 上的所有程序列表。
+    * 第二种是点击 **View**-> **File**-> 直接打开文件预览，然后双击对应的 ``.py`` 文件即可打开。
 

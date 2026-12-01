@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_photoresistor:
 
-2.12 Feel the Light
+2.12 感知光线
 =============================
 
-In this lesson, we'll learn how to use a **photoresistor** (also known as a light-dependent resistor or LDR) with the Raspberry Pi Pico 2 W to measure light intensity. A photoresistor changes its resistance based on the amount of light it receives: the brighter the light, the lower the resistance. This makes it ideal for detecting changes in ambient light.
+本课中，我们将学习如何使用 **光敏电阻** （也称为光依赖电阻，LDR）配合 Raspberry Pi Pico 2 W 测量光照强度。光敏电阻的阻值会随接收到的光量变化：光线越亮，阻值越小。因此它非常适合检测环境光的变化。
 
 
 * :ref:`cpn_photoresistor`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,7 +65,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -77,16 +77,16 @@ You can also buy them separately from the links below.
         - |link_photoresistor_buy|
 
 
-**Schematic**
+**原理图**
 
 |sch_photoresistor|
 
-In this circuit, a 10K resistor and a photoresistor are connected in series, forming a voltage divider. GP28 reads the voltage across the photoresistor, while the 10K resistor provides protection by limiting current.
+在本电路中，一个 10K 电阻与光敏电阻串联，构成分压电路。GP28 读取光敏电阻两端的电压，10K 电阻则通过限流起到保护作用。
 
-* **Bright Light**: The photoresistor's resistance decreases, lowering its voltage and the GP28 reading. In strong light, its resistance approaches zero, and GP28 reads close to 0. At this time, the 10K resistor plays a protective role, so that 3.3V and GND are not connected together, resulting in a short circuit.
-* **Darkness**: The photoresistor's resistance increases, raising its voltage and the GP28 value. In complete darkness, its resistance is nearly infinite (the 10K resistor is negligible), and GP28 reads close to 65535.
+* **强光**：光敏电阻的阻值减小，其两端电压降低，GP28 的读数也随之降低。在强光下，其阻值接近零，GP28 读数接近 0。此时 10K 电阻起到保护作用，使 3.3V 与 GND 不会直接连通而造成短路。
+* **黑暗**：光敏电阻的阻值增大，其电压和 GP28 的值也随之升高。在完全黑暗的环境中，它的阻值几乎为无穷大（10K 电阻可以忽略不计），GP28 的读数接近 65535。
 
-The calculation formula is shown below.
+计算公式如下所示。
 
 .. code-block::
 
@@ -94,19 +94,19 @@ The calculation formula is shown below.
 
 
 
-**Wiring**
+**接线**
 
 |wiring_photoresistor|
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program to read the analog value from the photoresistor and display it.
+我们将编写一个 MicroPython 程序，读取光敏电阻的模拟值并显示出来。
 
 .. note::
 
-  * Open the ``2.12_feel_the_light.py`` file under the path ``pico-2w-kit-main/micropython`` or copy the code below into Thonny. Then click "Run Current Script" or press **F5** to run it.
-  * Ensure that the "MicroPython (Raspberry Pi Pico).COMxx" interpreter is selected in the bottom right corner of Thonny.
-  * For detailed instructions, refer to :ref:`open_run_code_py`.
+  * 打开路径 ``pico-2w-kit-main/micropython`` 下的 ``2.12_feel_the_light.py`` 文件，或把下面的代码复制到 Thonny 中。然后点击 "Run Current Script" 或按 **F5** 运行。
+  * 确保 Thonny 右下角已选择 "MicroPython (Raspberry Pi Pico).COMxx" 解释器。
+  * 详细说明请参考 :ref:`open_run_code_py`。
 
 .. code-block:: python
 
@@ -122,35 +122,32 @@ We'll write a MicroPython program to read the analog value from the photoresisto
         print("Light value:", light_value)
         utime.sleep(0.5)
 
-When the code is running, observe the values printed in the console.
+运行代码后，观察控制台打印的数值。
 
-* Cover the photoresistor with your hand to simulate darkness; the value should increase.
-* Shine a light or a flashlight on the photoresistor; the value should decrease.
+* 用手遮住光敏电阻来模拟黑暗环境，数值应当增大。
+* 用灯光或手电筒照射光敏电阻，数值应当减小。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to hardware-related functions.
-   * ``utime``: Allows us to use time-related functions like sleep.
+   * ``machine``：提供对硬件相关功能的访问。
+   * ``utime``：让我们可以使用与时间相关的函数，例如 sleep。
 
-#. Initialize the ADC Pin:
+#. 初始化 ADC 引脚：
 
-   * ``photoresistor = machine.ADC(28)``: Sets up GP28 as an analog input to read voltage levels.
+   * ``photoresistor = machine.ADC(28)``：将 GP28 设置为模拟输入，用于读取电压水平。
 
-#. Main Loop:
+#. 主循环：
 
-   ``while True``: Starts an infinite loop.
-   ``light_value = photoresistor.read_u16()``: Reads the analog value from the photoresistor. The value ranges from 0 (0V) to 65535 (3.3V).
-   ``print("Light value:", light_value)``: Outputs the light value to the console.
-   ``utime.sleep(0.5)``: Pauses the loop for 0.5 seconds before the next reading.
+   ``while True``：启动一个无限循环。 ``light_value = photoresistor.read_u16()``：读取光敏电阻的模拟值，取值范围为 0（0V）到 65535（3.3V）。 ``print("Light value:", light_value)``：将光照值输出到控制台。 ``utime.sleep(0.5)``：在下次读取前暂停循环 0.5 秒。
 
 
-**Experimenting Further**
+**拓展实验**
 
-* Calibrating the Readings: 
+* 校准读数：
 
-  Map the analog values to a percentage or a more meaningful scale.
+  将模拟值映射为百分比或更有意义的刻度。
 
   .. code-block:: python
   
@@ -165,9 +162,9 @@ When the code is running, observe the values printed in the console.
           print("Light level: {:.2f}%".format(light_percentage))
           utime.sleep(0.5)
 
-* Control an LED Based on Light Intensity:
+* 根据光照强度控制 LED：
 
-  Use the light sensor to turn an LED on in the dark and off in bright light.
+  使用光传感器在黑暗中点亮 LED，在光照充足时将其熄灭。
 
   .. code-block:: python
 
@@ -185,10 +182,10 @@ When the code is running, observe the values printed in the console.
             led.value(0)  # Turn off LED in bright light
         utime.sleep(0.5)
 
-* Create a Light-Activated Alarm or Notification: Trigger an action when light levels change significantly.
+* 制作光控报警器或提示装置：当光照水平发生明显变化时触发一个动作。
 
-**Conclusion**
+**小结**
 
-By using a photoresistor with the Raspberry Pi Pico 2 W, you've learned how to read analog inputs and respond to changes in environmental light. This knowledge can be applied to various projects, such as automatic lighting systems, light-following robots, or security devices that react to changes in lighting.
+通过将光敏电阻与 Raspberry Pi Pico 2 W 配合使用，你已经学会了如何读取模拟输入并响应环境光照的变化。这些知识可以应用到各种项目中，例如自动照明系统、追光机器人，或对光照变化做出反应的安全设备。
 
 

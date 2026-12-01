@@ -1,52 +1,48 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_ws2812:
 
-WS2812 RGB 8 LEDs Strip
+WS2812 RGB 8 灯珠灯带
 ============================
 
 |img_ws2812|
 
-The WS2812 RGB 8 LEDs Strip is composed of 8 RGB LEDs. 
-Only one pin is required to control all the LEDs. Each RGB LED has a WS2812 chip, which can be controlled independently. 
-It can realize 256-level brightness display and complete true color display of 16,777,216 colors. 
-At the same time, the pixel contains an intelligent digital interface data latch signal shaping amplifier drive circuit, 
-and a signal shaping circuit is built in to effectively ensure the color height of the pixel point light Consistent.
+WS2812 RGB 8 灯珠灯带由 8 颗 RGB LED 组成，只需一个引脚就能控制全部 LED。每颗 RGB LED 都带有 WS2812 芯片，可独立控制。它能实现 256 级亮度显示和 16,777,216 种颜色的全真彩显示。同时，像素点内集成了智能数字接口数据锁存、信号整形放大驱动电路，并内置信号整形电路，有效保证各像素点色彩高度一致。
 
-It is flexible, can be docked, bent, and cut at will, and the back is equipped with adhesive tape, which can be fixed on the uneven surface at will, and can be installed in a narrow space.
+它质地柔软，可任意对接、弯折和剪断，背面配有胶带，可随意固定在凹凸不平的表面上，也能安装到狭窄空间中。
 
-**Features**
+**特性**
 
-* Work Voltage: DC5V
-* IC: One IC drives one RGB LED
-* Consumption: 0.3w each LED
-* Working Temperature: -15-50
-* Color: Full color RGB
-* RGB Type: 5050RGB(Built-in IC WS2812B)
-* Light Strip Thickness: 2mm
-* Each LED can be controlled individually
+* 工作电压：DC5V
+* IC：一颗 IC 驱动一颗 RGB LED
+* 功耗：每颗 LED 0.3w
+* 工作温度：-15-50
+* 颜色：全彩 RGB
+* RGB 类型：5050RGB（内置 IC WS2812B）
+* 灯带厚度：2mm
+* 每颗 LED 均可单独控制
 
-**WS2812B Introduction**
+**WS2812B 简介**
 
-* `WS2812B Datasheet <https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf>`_
+* `WS2812B 数据手册 <https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf>`_
 
-The WS2812B is an intelligent LED light source that integrates a control circuit and an RGB chip within a 5050 package. It includes an intelligent digital port data latch, a signal reshaping amplification drive circuit, a precision internal oscillator, and a programmable constant-current control component for 12V voltage. These features ensure consistent and accurate color rendering across pixel points.
+WS2812B 是一种智能 LED 光源，在 5050 封装内集成了控制电路和 RGB 芯片。它包含智能数字端口数据锁存器、信号整形放大驱动电路、高精度内部振荡器，以及用于 12V 电压的可编程恒流控制元件。这些特性保证了各像素点色彩渲染的一致与准确。
 
-The data transfer protocol uses a single NZR communication mode. After a power-on reset, the DIN port receives data from the controller. The first pixel processes the initial 24-bit data and stores it in its internal data latch. Remaining data is reshaped by the internal signal reshaping amplification circuit and transmitted to the next pixel via the DO port. With each pixel, the signal is reduced by 24 bits. The pixel employs auto-reshaping transmission technology, which allows an unlimited number of pixels to be cascaded. The only limitation is the speed of signal transmission.
+数据传输协议采用单线 NZR 通信方式。上电复位后，DIN 端口接收来自控制器的数据。第一个像素处理最初的 24 位数据并存入内部数据锁存器，其余数据经内部信号整形放大电路整形后，通过 DO 端口传送到下一个像素。每经过一个像素，信号就减少 24 位。该像素采用自动整形转发技术，可级联数量不限的像素，唯一的限制是信号的传输速度。
 
-The LED offers several advantages, including low driving voltage, energy efficiency, environmental friendliness, high brightness, a wide light-scattering angle, excellent consistency, low power consumption, and long lifespan. The integration of the control chip within the LED simplifies circuit design, reduces size, and facilitates convenient installation.
+这种 LED 具有多项优点：驱动电压低、节能环保、亮度高、发光角度大、一致性好、功耗低、寿命长。把控制芯片集成到 LED 内部，可以简化电路设计、减小体积，并便于安装。
 
 .. Example
 .. -------------------
@@ -54,11 +50,11 @@ The LED offers several advantages, including low driving voltage, energy efficie
 .. :ref:`RGB LED Strip`
 
 
-**Example**
+**示例**
 
-* :ref:`py_neopixel` (For MicroPython User)
-* :ref:`py_music_player` (For MicroPython User)
-* :ref:`py_iot_cheerlights` (For MicroPython User)
-* :ref:`ar_neopixel` (For Arduino User)
+* :ref:`py_neopixel` （适用于 MicroPython 用户）
+* :ref:`py_music_player` （适用于 MicroPython 用户）
+* :ref:`py_iot_cheerlights` （适用于 MicroPython 用户）
+* :ref:`ar_neopixel` （适用于 Arduino 用户）
 
 .. * :ref:`per_flowing_leds` (For Piper Make User)

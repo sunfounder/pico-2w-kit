@@ -1,48 +1,47 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-1.1 Introduction of MicroPython
+1.1 MicroPython 简介
 ======================================
 
-MicroPython is a software implementation of a programming language largely compatible with Python 3, written in C, that is optimized to run on a microcontroller.
+MicroPython 是用 C 语言编写的、与 Python 3 高度兼容的编程语言的软件实现，并针对在微控制器上运行做了优化。
 
-MicroPython consists of a Python compiler to bytecode and a runtime interpreter of that bytecode. The user is presented with an interactive prompt (the REPL) to execute supported commands immediately. Included are a selection of core Python libraries; MicroPython includes modules which give the programmer access to low-level hardware.
+MicroPython 由将 Python 编译为字节码的编译器以及该字节码的运行时解释器组成。用户会看到一个交互式提示符（REPL），可立即执行支持的命令。它还包含一组精选的核心 Python 库；MicroPython 提供的模块可让程序员访问底层硬件。
 
-* Reference: `MicroPython - Wikipedia <https://en.wikipedia.org/wiki/MicroPython>`_
+* 参考：`MicroPython - 维基百科 <https://en.wikipedia.org/wiki/MicroPython>`_
 
-The Story Starts Here
+故事从这里开始
 --------------------------------
 
-Things changed in 2013 when Damien George launched a crowdfunding campaign (Kickstarter).
+2013 年，Damien George 发起了一场众筹活动（Kickstarter），情况从此改变。
 
-Damien was an undergraduate student at Cambridge University and an avid robotics programmer. He wanted to reduce the world of Python from a gigabyte machine to a kilobyte. His Kickstarter campaign was to support his development while he turned his proof of concept into a finished implementation.
+Damien 当时是剑桥大学的本科生，也是一位热衷机器人编程的开发者。他想把 Python 的世界从 GB 级机器缩小到 KB 级。他的 Kickstarter 众筹活动旨在支持他的开发工作，让他把概念验证变成完整的实现。
 
-MicroPython is supported by a diverse Pythonista community that has a keen interest in seeing the project succeed.
+MicroPython 得到了一个多元的 Pythonista 社区的支持，他们非常希望看到该项目取得成功。
 
-Apart from testing and supporting the code base, the developers provided tutorials, code libraries, and hardware porting, so Damien was able to focus on other aspects of the project.
+除了测试和支持代码库之外，开发者们还提供了教程、代码库和硬件移植，因此 Damien 能够专注于项目的其他方面。
 
-* Reference: `realpython <https://realpython.com/micropython/>`_
+* 参考：`realpython <https://realpython.com/micropython/>`_
 
-Why MicroPython？
-------------------
+为什么选择 MicroPython？
+----------------------------
 
-Although the original Kickstarter campaign released MicroPython as a development board "pyboard" with STM32F4, MicroPython supports many ARM-based product architectures. The mainline supported ports are ARM Cortex-M (many STM32 boards, TI CC3200/WiPy, Teensy boards, Nordic nRF series, SAMD21 and SAMD51), ESP8266, ESP32, 16bit PIC, Unix, Windows, Zephyr and JavaScript.
-Second, MicroPython allows for fast feedback. This is because you can use REPL to enter commands interactively and get responses. You can even tweak code and run it immediately instead of traversing the code-compile-upload-execute cycle.
+尽管最初的 Kickstarter 众筹活动将 MicroPython 以搭载 STM32F4 的开发板“pyboard”形式发布，但 MicroPython 支持许多基于 ARM 的产品架构。主线支持的移植包括 ARM Cortex-M（多种 STM32 开发板、TI CC3200/WiPy、Teensy 开发板、Nordic nRF 系列、SAMD21 和 SAMD51）、ESP8266、ESP32、16 位 PIC、Unix、Windows、Zephyr 和 JavaScript。其次，MicroPython 可以实现快速反馈，因为你可以使用 REPL 交互式输入命令并获得响应。你甚至可以修改代码并立即运行，而不必经历代码—编译—上传—执行的循环。
 
-While Python has the same advantages, for some Microcontroller boards like the Raspberry Pi Pico, they are small, simple and have little memory to run the Python language at all. That's why MicroPython has evolved, keeping the main Python features and adding a bunch of new ones to work with these Microcontroller boards.
+虽然 Python 也有这些优势，但对于 Raspberry Pi Pico 这类微控制器开发板来说，它们体积小、结构简单、内存有限，根本无法运行完整的 Python。这就是 MicroPython 出现的原因：它保留了 Python 的主要特性，并新增了许多特性以适配这些微控制器开发板。
 
-Next you will learn to install MicroPython into the Raspberry Pi Pico.
+接下来你将学习如何将 MicroPython 安装到 Raspberry Pi Pico。
 
-* Reference: `MicroPython - Wikipedia <https://en.wikipedia.org/wiki/MicroPython>`_
-* Reference: `realpython <https://realpython.com/micropython/>`_
+* 参考：`MicroPython - 维基百科 <https://en.wikipedia.org/wiki/MicroPython>`_
+* 参考：`realpython <https://realpython.com/micropython/>`_

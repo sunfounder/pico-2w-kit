@@ -1,32 +1,32 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 16:  Sequence of Colors in RGB LED With Micropython
+第 16 课：用 MicroPython 让 RGB LED 依次显示颜色序列
 =============================================================================
 
-This tutorial covers using for loops in MicroPython with the Raspberry Pi Pico W to control an RGB LED:
+本教程介绍在 Raspberry Pi Pico W 上使用 MicroPython 的 for 循环控制 RGB LED：
 
-* **Introduction**: Overview of using for loops and PWM to control RGB LED brightness and color.
-* **Circuit Setup**: Wiring the RGB LED to GPIO pins 13, 14, and 15, using 330 Ohm resistors.
-* **PWM Setup**: Setting up PWM on each LED channel with a frequency of 1000 Hz for smooth transitions.
-* **Color Sequence Input**: Prompting the user for a color sequence, storing inputs in an array.
-* **Color Control Logic**: Using if statements to assign PWM values for colors like red, green, blue, cyan, magenta, yellow, orange, and off.
-* **Continuous Loop**: Cycling through the color sequence using a while true loop with sleep statements.
+* **简介**：概述如何使用 for 循环和 PWM 控制 RGB LED 的亮度和颜色。
+* **电路搭建**：将 RGB LED 连接到 GPIO 引脚 13、14 和 15，使用 330 Ohm 电阻。
+* **PWM 设置**：在每个 LED 通道上设置频率为 1000 Hz 的 PWM，以实现平滑过渡。
+* **颜色序列输入**：提示用户输入颜色序列，并将输入存储在数组中。
+* **颜色控制逻辑**：使用 if 语句为红、绿、蓝、青、品红、黄、橙和关闭等颜色分配 PWM 值。
+* **持续循环**：使用带 sleep 语句的 while true 循环循环显示颜色序列。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

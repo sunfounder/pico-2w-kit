@@ -1,60 +1,60 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_joystick:
 
-4.1 Toggle the Joystick
+4.1 拨动摇杆
 ================================
 
-In this lesson, we'll learn how to use a **joystick** with the Raspberry Pi Pico 2 W to read analog values and detect button presses. A joystick is a common input device that allows you to control movement along two axes (X and Y) and often includes a button when pressed down (Z-axis).
+本课中，我们将学习如何将 **摇杆** 与 Raspberry Pi Pico 2 W 配合使用，读取模拟值并检测按键按下。摇杆是一种常见的输入设备，可控制沿两个轴（X 轴和 Y 轴）的移动，通常还带有一个按下时触发的按键（Z 轴）。
 
 * :ref:`cpn_joystick`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -63,7 +63,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -74,37 +74,37 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Joystick**
+**认识摇杆**
 
-A typical joystick module consists of two potentiometers positioned at right angles to each other:
+典型的摇杆模块由两个互成直角的电位器组成：
 
-* **X-axis potentiometer**: Measures left-right movement.
-* **Y-axis potentiometer**: Measures up-down movement.
-* **Z-axis (Switch)**: A digital button activated when you press down on the joystick.
+* **X 轴电位器**：测量左右方向的移动。
+* **Y 轴电位器**：测量上下方向的移动。
+* **Z 轴（开关）**：按下摇杆时触发的数字按键。
 
-By reading the analog values from the X and Y axes, you can determine the position of the joystick. The Z-axis button allows you to detect when the joystick is pressed down.
+通过读取 X 轴和 Y 轴的模拟值，可以确定摇杆的位置。Z 轴按键则可用于检测摇杆是否被按下。
 
 
-**Schematic**
+**原理图**
 
 |sch_joystick|
 
-The SW pin is connected to a 10K pull-up resistor, the reason is to be able to get a stable high level on the SW pin (Z axis) when the joystick is not pressed; otherwise the SW is in a suspended state and the output value may vary between 0/1.
+SW 引脚连接了一个 10K 上拉电阻，这样在摇杆未被按下时，SW 引脚（Z 轴）才能获得稳定的高电平；否则 SW 处于悬空状态，输出值可能在 0/1 之间变化。
 
-**Wiring**
+**接线**
 
 |wiring_joystick|
 
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython program to read the joystick's X and Y positions and detect button presses.
+让我们编写一个 MicroPython 程序，读取摇杆的 X 和 Y 位置并检测按键按下。
 
 .. note::
 
-    * Open the ``4.1_toggle_the_joystick.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+    * 打开 ``pico-2w-kit-main/micropython`` 中的 ``4.1_toggle_the_joystick.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
 
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
     
 
@@ -135,35 +135,35 @@ Let's write a MicroPython program to read the joystick's X and Y positions and d
         utime.sleep(0.2)
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to hardware-related functions.
-   * ``utime``: Contains time-related functions for delays.
+   * ``machine``：提供对硬件相关功能的访问。
+   * ``utime``：包含用于延时的与时间相关的函数。
 
-#. Initialize the ADC Inputs:
+#. 初始化 ADC 输入：
 
-   We set up analog-to-digital converters (ADC) on pins GP27 and GP26 to read the joystick's X and Y positions.
+   我们在 GP27 和 GP26 引脚上设置模数转换器（ADC），以读取摇杆的 X 和 Y 位置。
 
    .. code-block:: python
 
       x_adc = machine.ADC(27)  # X-axis connected to GP27
       y_adc = machine.ADC(26)  # Y-axis connected to GP26
 
-#. Initialize the Digital Input:
+#. 初始化数字输入：
 
-   * Configure GP22 as a digital input with an internal pull-up resistor for the joystick's button (Z-axis).
-   * The ``machine.Pin.PULL_UP`` parameter ensures the pin reads high (1) when not pressed and low (0) when pressed.
+   * 将 GP22 配置为带内部上拉电阻的数字输入，用于摇杆的按键（Z 轴）。
+   * ``machine.Pin.PULL_UP`` 参数确保按键未按下时引脚读到高电平（1），按下时读到低电平（0）。
 
    .. code-block:: python
 
       z_button = machine.Pin(22, machine.Pin.IN, machine.Pin.PULL_UP)
 
-#. Main Loop to Read Values:
+#. 读取数值的主循环：
 
-   * Read Analog Values: ``read_u16()`` reads a 16-bit value (0 to 65535) representing the voltage level.
-   * Print the Values: Displays the X and Y positions and the button state in the console.
+   * 读取模拟值：``read_u16()`` 读取表示电压水平的 16 位数值（0 到 65535）。
+   * 打印数值：在控制台中显示 X、Y 位置和按键状态。
 
    .. code-block:: python
 
@@ -176,30 +176,30 @@ Let's write a MicroPython program to read the joystick's X and Y positions and d
           
           utime.sleep(0.2)
 
-After running the program, open the Shell or REPL window in Thonny.
+运行程序后，打开 Thonny 中的 Shell 或 REPL 窗口。
 
-* You should see the X, Y, and Button values being printed.
-* Move the joystick in different directions and press the button to see the values change.
+* 你应该能看到 X、Y 和 Button 的值被打印出来。
+* 向不同方向移动摇杆并按下按键，观察数值的变化。
 
-**Interpreting the Values**
+**数值含义**
 
-* X and Y Values:
+* X 和 Y 值：
 
-  * Range from 0 to 65535.
-  * Center Position: Around 32768.
-  * Full Left or Up: Close to 0.
-  * Full Right or Down: Close to 65535.
+  * 范围为 0 到 65535。
+  * 居中位置：约 32768。
+  * 最左或最上：接近 0。
+  * 最右或最下：接近 65535。
 
-* Button State:
+* 按键状态：
 
-  * Not Pressed: 1.
-  * Pressed: 0.
+  * 未按下：1。
+  * 按下：0。
 
-**Experimenting Further**
+**拓展实验**
 
-* Normalize the Values:
+* 归一化数值：
 
-  Convert the raw ADC values to a range of -100 to 100 for easier interpretation.
+  将原始 ADC 值转换为 -100 到 100 的范围，便于解读。
 
   .. code-block:: python
 
@@ -236,16 +236,16 @@ After running the program, open the Shell or REPL window in Thonny.
         utime.sleep(0.2)
 
 
-* Control an Output:
+* 控制输出：
 
-  Use the joystick input to control an LED, servo, or motor. For example, move an object left or right based on the X-axis value.
+  使用摇杆输入控制 LED、舵机或电机。例如，根据 X 轴数值左右移动物体。
 
-* Create a Game Controller:
+* 制作游戏手柄：
 
-  Combine the joystick inputs to control a simple game or graphical output.
+  结合摇杆输入来控制简单的游戏或图形输出。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to read analog and digital inputs from a joystick using the Raspberry Pi Pico 2 W. This knowledge allows you to incorporate joystick controls into your projects, enabling interactive applications like robots, games, or remote controls.
+在本课中，你已学会如何使用 Raspberry Pi Pico 2 W 读取摇杆的模拟和数字输入。这些知识让你可以将摇杆控制集成到项目中，实现机器人、游戏或遥控器等交互应用。
 
 

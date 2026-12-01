@@ -1,64 +1,64 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_neopixel:
 
-3.3 Controlling an RGB LED Strip
+3.3 控制 RGB 灯带
 ===========================================================
 
-In this lesson, we'll learn how to control an **RGB LED strip** (specifically the WS2812 type) using the Raspberry Pi Pico 2 W and MicroPython.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 和 MicroPython 控制 **RGB 灯带** （具体为 WS2812 型号）。
 
-The WS2812 is a smart LED that integrates a control circuit and an RGB chip into a 5050-sized LED package. Each LED has its own built-in controller, which allows us to control each LED individually using a single data line. This means we can change the color and brightness of each LED on the strip independently.
+WS2812 是一种智能 LED，它将控制电路和 RGB 芯片集成在 5050 尺寸的 LED 封装中。每个 LED 都有内置控制器，因此我们可以用一根数据线单独控制每个 LED。这意味着可以独立改变灯带上每个 LED 的颜色和亮度。
 
 
 
 * :ref:`cpn_ws2812`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -67,32 +67,32 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_ws2812`
         - 1
         - |link_ws2812_buy|
 
-**Schematic**
+**原理图**
 
 |sch_ws2812|
 
-**Wiring**
+**接线**
 
 |wiring_ws2812|
 
-Be cautious with the current draw. While the Pico's VBUS pin can supply power for a small number of LEDs (like 8), using more LEDs may require an external power supply to prevent overloading the Pico.
+注意电流消耗。Pico 的 VBUS 引脚可以为少量 LED（例如 8 个）供电，但使用更多 LED 时可能需要外部电源，以免使 Pico 过载。
 
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * You can open the file ``3.3_rgb_led_strip.ino`` under the path of ``pico-2w-kit-main/arduino/3.3_rgb_led_strip``. 
-    * Or copy this code into **Arduino IDE**.
-    * Then select the Raspberry Pi Pico board and the correct port before clicking the Upload button.
-    * The ``Adafruit_NeoPixel`` library is used here, you can install it from the **Library Manager**.
+    * 你可以在 ``pico-2w-kit-main/arduino/3.3_rgb_led_strip`` 路径下打开文件 ``3.3_rgb_led_strip.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 然后选择 Raspberry Pi Pico 开发板和正确的端口，再点击“上传”按钮。
+    * 这里使用了 ``Adafruit_NeoPixel`` 库，你可以在 **Library Manager** 中安装它。
 
       .. image:: img/lib_neopixel.png
 
@@ -131,47 +131,47 @@ Be cautious with the current draw. While the Pico's VBUS pin can supply power fo
     delay(1000);   // Wait for a second
   }
 
-After uploading the code, you should see the LEDs light up with different colors, stay on for a second, then turn off for a second.
+上传代码后，应能看到 LED 以不同颜色点亮，保持 1 秒后再熄灭 1 秒。
 
-**Understanding the Code**
+**代码解析**
 
-#. Include the Library:
+#. 引入库：
 
    .. code-block:: arduino
     
       #include <Adafruit_NeoPixel.h>
 
-#. Define Constants:
+#. 定义常量：
 
-   * ``PIXEL_PIN``: The GPIO pin connected to the data input of the LED strip (GP0).
-   * ``PIXEL_COUNT``: The number of LEDs on the strip.
+   * ``PIXEL_PIN``：连接到灯带数据输入的 GPIO 引脚（GP0）。
+   * ``PIXEL_COUNT``：灯带上 LED 的数量。
 
-#. Initialize the Strip:
+#. 初始化灯带：
 
-   ``NEO_GRB + NEO_KHZ800``: Specifies the color order and communication speed.
+   ``NEO_GRB + NEO_KHZ800``：指定颜色顺序和通信速率。
 
    .. code-block:: arduino
     
       Adafruit_NeoPixel strip(PIXEL_COUNT, PIXEL_PIN, NEO_GRB + NEO_KHZ800);
       
-#. In ``setup()`` function:
+#. 在 ``setup()`` 函数中：
 
-   * ``strip.begin()``: Initializes the NeoPixel library.
-   * ``strip.show()``: Ensures all pixels are off.
+   * ``strip.begin()``：初始化 NeoPixel 库。
+   * ``strip.show()``：确保所有像素关闭。
 
-#. In ``loop()`` function:
+#. 在 ``loop()`` 函数中：
 
-   * ``strip.setPixelColor(index, color)``: Sets the color of a specific pixel.
-   * ``strip.Color(r, g, b)``: Creates a 24-bit color value from red, green, and blue components (0-255).
-   * ``strip.show()``: Sends the updated color data to the strip.
-   * ``strip.clear()``: Clears the pixel data in memory (turns off the pixels on the next ``show()``).
+   * ``strip.setPixelColor(index, color)``：设置指定像素的颜色。
+   * ``strip.Color(r, g, b)``：由红、绿、蓝分量（0-255）生成 24 位颜色值。
+   * ``strip.show()``：将更新后的颜色数据发送到灯带。
+   * ``strip.clear()``：清除内存中的像素数据（在下一次 ``show()`` 时关闭像素）。
 
-**Advanced Example: Color Wipe Animation**
+**进阶示例：颜色擦除动画**
 
-Let's create a simple animation where each LED lights up in sequence.
+我们来制作一个简单的动画，让每个 LED 依次点亮。
 
-* ``colorWipe()``: Lights up each pixel in sequence with the specified color.
-* Calls ``colorWipe()`` with different colors to create an animation.
+* ``colorWipe()``：以指定颜色依次点亮每个像素。
+* 用不同颜色调用 ``colorWipe()``，形成动画效果。
 
 .. code-block:: arduino
     
@@ -201,13 +201,13 @@ Let's create a simple animation where each LED lights up in sequence.
     }
   }
 
-After uploading the code, you should see the LEDs light up one by one in red, then green, then blue.
+上传代码后，应能看到 LED 依次以红色、绿色、蓝色逐个点亮。
 
-**Advanced Example: Rainbow Cycle Animation**
+**进阶示例：彩虹循环动画**
 
-* ``rainbowCycle()`` Function: Cycles through the colors of the rainbow across all pixels.
-* The nested loops create a smooth transition of colors.
-* ``Wheel()`` Function: Generates rainbow colors across 0-255 positions.
+* ``rainbowCycle()`` 函数：在所有像素上循环显示彩虹的各种颜色。
+* 嵌套循环使颜色平滑过渡。
+* ``Wheel()`` 函数：在 0-255 位置上生成彩虹颜色。
 
 .. code-block:: arduino
     
@@ -253,37 +253,37 @@ After uploading the code, you should see the LEDs light up one by one in red, th
     }
   }
 
-After uploading the code, the LED strip should display a rainbow of colors cycling smoothly.
+上传代码后，灯带应平滑循环显示彩虹色。
 
-**Further Exploration**
+**进一步探索**
 
-* Create Custom Animations:
+* 制作自定义动画：
 
-  * Experiment with different colors and animations.
-  * Combine multiple animation functions.
+  * 尝试不同的颜色和动画。
+  * 组合多个动画函数。
 
-* Respond to Sensors:
+* 响应传感器：
 
-  Use input from sensors to change the LED colors or patterns.
+  利用传感器的输入改变 LED 的颜色或图案。
 
-* Build a Visualizer:
+* 制作可视化效果：
 
-  Create a music visualizer that changes the LEDs based on sound input.
+  制作一个音乐可视化程序，根据声音输入改变 LED。
 
-**Power Considerations**
+**供电注意事项**
 
-* Current Draw:
+* 电流消耗：
 
-  * Each LED can draw up to 60mA at full brightness.
-  * For 8 LEDs, that's up to 480mA.
-  * Ensure your power source can supply the required current.
+  * 每个 LED 在全亮时最多可消耗 60mA。
+  * 8 个 LED 最多可达 480mA。
+  * 确保电源能够提供所需电流。
 
-* External Power Supply:
+* 外部电源：
 
-  * For larger strips or higher brightness, use an external 5V power supply.
-  * Connect the ground of the external power supply to the Pico's ground.
+  * 对于更长的灯带或更高亮度，请使用外部 5V 电源。
+  * 将外部电源的接地端连接到 Pico 的接地。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control a WS2812 RGB LED strip using the Raspberry Pi Pico and the Adafruit NeoPixel library. By manipulating individual pixels, you can create stunning visual effects for your projects.
+本课中，你学习了如何使用 Raspberry Pi Pico 和 Adafruit NeoPixel 库控制 WS2812 RGB 灯带。通过操作单个像素，你可以为项目制作出色的视觉效果。
 

@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_rfid:
 
 
-6.5 Interfacing RFID
+6.5 连接 RFID
 ===========================================
 
-In this lesson, we'll explore how to use **Radio Frequency Identification (RFID)** technology with the Raspberry Pi Pico 2 W. RFID allows for wireless communication between a reader and tags, which can be used for identification, authentication, and data storage.
+本课中，我们将探索如何将 **射频识别（RFID）** 技术用于 Raspberry Pi Pico 2 W。RFID 允许读写器与标签之间进行无线通信，可用于识别、认证和数据存储。
 
 * :ref:`cpn_mfrc522`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,49 +65,49 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_mfrc522`
         - 1
         - |link_rfid_buy|
 
-**Understanding RFID**
+**了解 RFID**
 
-RFID technology uses electromagnetic fields to automatically identify and track tags attached to objects. The tags contain electronically stored information, which can be read from a distance without direct line-of-sight.
+RFID 技术利用电磁场自动识别和跟踪附着在物体上的标签。标签内包含以电子方式存储的信息，可以在一定距离外读取，无需直视。
 
-* **RFID Reader (MFRC522):** A device that emits radio waves to communicate with RFID tags.
-* **RFID Tag:** A small object, such as a card or key fob, that contains a microchip and antenna. It can be passive (no battery) or active (battery-powered).
+* **RFID 读写器（MFRC522）：** 一种发射无线电波与 RFID 标签通信的设备。
+* **RFID 标签：** 一种小型物体，例如卡片或钥匙扣，内含微芯片和天线。它可以是无源的（不带电池），也可以是有源的（由电池供电）。
 
-**Schematic**
+**原理图**
 
 |sch_rfid|
 
 
-**Wiring**
+**接线**
 
 |wiring_rfid|
 
-**Writing the Code**
+**编写代码**
 
-We'll write two programs that initializes the MFRC522 RFID reader, listens for RFID tags, and reads their unique identifiers (UID).
+我们将编写两个程序，用于初始化 MFRC522 RFID 读写器、监听 RFID 标签并读取其唯一标识符（UID）。
 
-**Code**
+**代码**
 
 .. note::
 
-   * The ``MFRC522`` library is used here, you can install it from the **Library Manager**.
+   * 这里使用 ``MFRC522`` 库，你可以从 **库管理器** 中安装。
 
       .. image:: img/lib_mfrc522.png
 
 
-1. Writing Information to RFID Tags:
+1. 向 RFID 标签写入信息：
 
    .. note::
    
-      * You can open the file ``6.5_rfid_read.ino`` from ``pico-2w-kit-main/arduino/6.5_rfid_read``. 
-      * Or copy this code into **Arduino IDE**.
-      * Select the **Raspberry Pi Pico 2 W** board and the correct port, then click "Upload".
+      * 可以打开 ``pico-2w-kit-main/arduino/6.5_rfid_read`` 中的文件 ``6.5_rfid_read.ino``。
+      * 或者把这段代码复制到 **Arduino IDE** 中。
+      * 选择 **Raspberry Pi Pico 2 W** 开发板和正确的端口，然后单击“上传”。
    
    .. code-block:: arduino
    
@@ -186,34 +186,34 @@ We'll write two programs that initializes the MFRC522 RFID reader, listens for R
          }
        }
 
-   After uploading the code, the following occurs:
+   上传代码后，将发生以下情况：
    
-   * In the Serial Monitor, you will see:
+   * 在串口监视器中，你将看到：
    
      .. code-block::
 
         RFID Reader Initialized!
         Place your RFID tag near the reader...
    
-   * Input the data you want to write to the RFID tag, ending with the ``#`` character. For example:
+   * 输入要写入 RFID 标签的数据，以 ``#`` 字符结尾。例如：
    
      .. code-block::
    
         Hello World#
    
-   * Place the RFID tag near the reader. Observe the confirmation message in the Serial Monitor:
+   * 将 RFID 标签靠近读写器。观察串口监视器中的确认信息：
    
      .. code-block::
        
         Data written successfully!
 
-2. Reading RFID Tags:
+2. 读取 RFID 标签：
 
    .. note::
    
-      * You can open the file ``6.5_rfid_read.ino`` from ``pico-2w-kit-main/arduino/6.5_rfid_read``. 
-      * Or copy this code into **Arduino IDE**.
-      * Select the **Raspberry Pi Pico 2 W** board and the correct port, then click "Upload".
+      * 可以打开 ``pico-2w-kit-main/arduino/6.5_rfid_read`` 中的文件 ``6.5_rfid_read.ino``。
+      * 或者把这段代码复制到 **Arduino IDE** 中。
+      * 选择 **Raspberry Pi Pico 2 W** 开发板和正确的端口，然后单击“上传”。
    
    .. code-block:: arduino
 
@@ -269,62 +269,61 @@ We'll write two programs that initializes the MFRC522 RFID reader, listens for R
           }
         }
 
-   After uploading the code, the following occurs:
+   上传代码后，将发生以下情况：
    
-   * In the Serial Monitor, you will see:
+   * 在串口监视器中，你将看到：
    
      .. code-block::
    
         RFID Reader Initialized!
    
-   * Place an RFID tag (e.g., a key fob or card) near the MFRC522 RFID module. The Serial Monitor should display both the UID and the data stored on the tag:
+   * 将 RFID 标签（例如钥匙扣或卡片）靠近 MFRC522 RFID 模块。串口监视器应同时显示 UID 和标签中存储的数据：
    
      .. code-block::
    
         UID tag : 04 A3 1B 7C 3E
         Data on tag: HelloWorld
 
-**Troubleshooting**
+**故障排除**
 
-* No Readings Displayed:
+* 不显示读数：
 
-  * Check all wiring connections, especially the SPI lines (SCK, MOSI, MISO, SS).
-  * Ensure the RFID module is receiving power (VCC and GND connections).
-  * Verify that the correct GPIO pins are defined in the code.
+  * 检查所有接线，特别是 SPI 线路（SCK、MOSI、MISO、SS）。
+  * 确保 RFID 模块已通电（VCC 和 GND 连接正常）。
+  * 确认代码中定义的是正确的 GPIO 引脚。
 
-* Incorrect Readings:
+* 读数不正确：
 
-  * Ensure that the RFID tags are compatible with the MFRC522 module.
-  * Use a different RFID tag to rule out tag-specific issues.
+  * 确保 RFID 标签与 MFRC522 模块兼容。
+  * 换一个 RFID 标签，以排除标签本身的问题。
 
-* Write Failures:
+* 写入失败：
 
-  * Ensure the RFID tag is not locked or write-protected.
-  * Verify that the authentication key matches the tag's key.
-  * Check that the data buffer is correctly formatted and does not exceed 16 bytes.
+  * 确保 RFID 标签未被锁定或写保护。
+  * 验证认证密钥与标签的密钥是否一致。
+  * 检查数据缓冲区格式是否正确，且不超过 16 字节。
 
-* Signal Interference:
+* 信号干扰：
 
-  * Avoid placing the RFID module near other electronic devices that might cause interference.
-  * Ensure there are no physical obstructions blocking the RFID tag's communication with the reader.
+  * 避免将 RFID 模块放置在其他可能造成干扰的电子设备附近。
+  * 确保没有物理障碍物阻碍 RFID 标签与读写器之间的通信。
 
-**Further Exploration**
+**进一步探索**
 
-* Access Control Systems: 
+* 门禁系统：
 
-  Implement door lock mechanisms controlled by RFID tags.
+  实现由 RFID 标签控制的门锁机构。
 
-* Inventory Management: 
+* 库存管理：
 
-  Track and manage inventory items using RFID tags for automated counting and monitoring.
+  使用 RFID 标签跟踪和管理库存物品，实现自动计数和监控。
 
-* RFID-Based Authentication:
-  Create secure authentication systems for user login or device access.
+* 基于 RFID 的认证：创建用于用户登录或设备访问的安全认证系统。
 
-* Combining with Other Sensors:
+* 与其他传感器结合：
 
-  Integrate RFID with other sensors like temperature or motion sensors for comprehensive monitoring systems.
+  将 RFID 与温度传感器或运动传感器等其他传感器结合，构建全面的监控系统。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to interface an RFID system using the MFRC522 RFID module with the Raspberry Pi Pico. By leveraging the SPI communication protocol and the MFRC522 library, you can effortlessly read and write data to RFID tags, enabling a wide range of applications such as access control systems, inventory management, and interactive projects.
+本课中，你学习了如何使用 MFRC522 RFID 模块与 Raspberry Pi Pico 连接 RFID 系统。借助 SPI 通信协议和 MFRC522 库，你可以轻松地读写 RFID 标签中的数据，从而实现门禁系统、库存管理以及互动项目等多种应用。

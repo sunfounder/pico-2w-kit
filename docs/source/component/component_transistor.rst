@@ -1,51 +1,50 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_transistor:
 
-Transistor
+三极管
 ============
 
 |img_NPN&PNP|
 
-Transistor is a semiconductor device that controls current by current. It functions by amplifying weak signal to larger amplitude signal and is also used for non-contact switch. 
+三极管是一种用电流控制电流的半导体器件。它的作用是把微弱信号放大为幅度更大的信号，也常用作无触点开关。
 
-A transistor is a three-layer structure composed of P-type and N-type semiconductors. They form the three regions internally. The thinner in the middle is the base region; the other two are both N-type or P-type ones – the smaller region with intense majority carriers is the emitter region, when the other one is the collector region. This composition enables the transistor to be an amplifier. 
-From these three regions, three poles are generated respectively, which are base (b), emitter (e), and collector (c). They form two P-N junctions, namely, the emitter junction and collection junction. The direction of the arrow in the transistor circuit symbol indicates that of the emitter junction. 
+三极管是由 P 型和 N 型半导体构成的三层结构，内部形成三个区域。中间较薄的是基区；另外两个同为 N 型或同为 P 型，其中多数载流子浓度较高、面积较小的区域是发射区，另一个则是集电区。这种结构使三极管能够作为放大器使用。这三个区域分别引出三个电极，即基极（b）、发射极（e）和集电极（c）。它们构成两个 P-N 结，即发射结和集电结。三极管电路符号中箭头的方向表示发射结的方向。
 
-* `P–N junction - Wikipedia <https://en.wikipedia.org/wiki/P-n_junction>`_
+* `PN 结 - 维基百科 <https://en.wikipedia.org/wiki/P-n_junction>`_
 
-Based on the semiconductor type, transistors can be divided into two groups, the NPN and PNP ones. From the abbreviation, we can tell that the former is made of two N-type semiconductors and one P-type and that the latter is the opposite. See the figure below. 
+按半导体类型，三极管可分为 NPN 和 PNP 两组。从缩写就能看出，前者由两个 N 型半导体和一个 P 型半导体构成，后者正好相反。见下图。
 
 .. note::
-    s8550 is PNP transistor and the s8050 is the NPN one, They look very similar, and we need to check carefully to see their labels.
+    s8550 是 PNP 三极管，s8050 是 NPN 三极管。两者外形非常相似，需要仔细查看它们的标识。
 
 |img_transistor_symbol|
 
-When a High level signal goes through an NPN transistor, it is energized. But a PNP one needs a Low level signal to manage it. Both types of transistor are frequently used for contactless switches, just like in this experiment.
+NPN 三极管在通过高电平信号时导通，而 PNP 三极管需要低电平信号才能控制。两类三极管都常用于无触点开关，就像本实验一样。
 
 
-* `S8050 Transistor Datasheet <https://components101.com/asset/sites/default/files/component_datasheet/S8050%20Transistor%20Datasheet.pdf>`_
-* `S8550 Transistor Datasheet <https://www.mouser.com/datasheet/2/149/SS8550-118608.pdf>`_
+* `S8050 三极管数据手册 <https://components101.com/asset/sites/default/files/component_datasheet/S8050%20Transistor%20Datasheet.pdf>`_
+* `S8550 三极管数据手册 <https://www.mouser.com/datasheet/2/149/SS8550-118608.pdf>`_
 
-Put the label side facing us and the pins facing down. The pins from left to right are emitter(e), base(b), and collector(c).
+把标识面朝向自己、引脚朝下，从左到右的引脚依次是发射极（e）、基极（b）和集电极（c）。
 
 |img_ebc|
 
 .. note::
-    * The base is the gate controller device for the larger electrical supply. 
-    * In the NPN transistor, the collector is the larger electrical supply and the emitter is the outlet for that supply, the PNP transistor is just the opposite.
+    * 基极是较大电源回路的控制端。
+    * 在 NPN 三极管中，集电极接入较大的电源，发射极是该电源的出口；PNP 三极管则正好相反。
 
 
 .. Example
@@ -54,21 +53,21 @@ Put the label side facing us and the pins facing down. The pins from left to rig
 .. :ref:`Two Kinds of Transistors`
 
 
-**Example**
+**示例**
 
-* :ref:`py_transistor` (For MicroPython User)
-* :ref:`py_relay` (For MicroPython User)
-* :ref:`py_ac_buz` (For MicroPython User)
-* :ref:`py_pa_buz` (For MicroPython User)
-* :ref:`py_light_theremin` (For MicroPython User)
-* :ref:`py_alarm_lamp` (For MicroPython User)
-* :ref:`py_music_player` (For MicroPython User)
-* :ref:`py_fruit_piano` (For MicroPython User)
-* :ref:`py_reversing_aid` (For MicroPython User)
-* :ref:`ar_ac_buz` (For Arduino User)
-* :ref:`ar_pa_buz` (For Arduino User)
-* :ref:`ar_transistor` (For Arduino User)
-* :ref:`ar_relay` (For Arduino User)
+* :ref:`py_transistor` （适用于 MicroPython 用户）
+* :ref:`py_relay` （适用于 MicroPython 用户）
+* :ref:`py_ac_buz` （适用于 MicroPython 用户）
+* :ref:`py_pa_buz` （适用于 MicroPython 用户）
+* :ref:`py_light_theremin` （适用于 MicroPython 用户）
+* :ref:`py_alarm_lamp` （适用于 MicroPython 用户）
+* :ref:`py_music_player` （适用于 MicroPython 用户）
+* :ref:`py_fruit_piano` （适用于 MicroPython 用户）
+* :ref:`py_reversing_aid` （适用于 MicroPython 用户）
+* :ref:`ar_ac_buz` （适用于 Arduino 用户）
+* :ref:`ar_pa_buz` （适用于 Arduino 用户）
+* :ref:`ar_transistor` （适用于 Arduino 用户）
+* :ref:`ar_relay` （适用于 Arduino 用户）
 
 .. * :ref:`per_service_bell` (For Piper Make User)
 .. * :ref:`per_reversing_system` (For Piper Make User)

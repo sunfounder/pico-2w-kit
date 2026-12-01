@@ -1,23 +1,23 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _syntax_list:
 
-Lists
+列表
 ===================
 
-Lists are used to store multiple items in a single variable, and are created using square brackets:
+列表用于在单个变量中存储多个项目，通过方括号创建：
 
 .. code-block:: python
 
@@ -25,8 +25,7 @@ Lists are used to store multiple items in a single variable, and are created usi
     print(B_list)
 
 
-List items are changeable, ordered, and allow duplicate values.
-The list items are indexed, with the first item having index [0], the second item having index [1], and so on.
+列表项可修改、有序，且允许重复值。列表项带有索引，第一个项目的索引为 [0]，第二个项目的索引为 [1]，依此类推。
 
 .. code-block:: python
 
@@ -37,73 +36,64 @@ The list items are indexed, with the first item having index [0], the second ite
     C_list[2] = "Purple"     # changeable
     print(C_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Red', 'Blue', 'Green', 'Blue']
-Red
-Blue
-['Red', 'Blue', 'Purple', 'Blue']
+>>> %Run -c $EDITOR_CONTENT ['Red', 'Blue', 'Green', 'Blue'] Red Blue ['Red', 'Blue', 'Purple', 'Blue']
 
 
-A list can contain different data types:
+列表可以包含不同的数据类型：
 
 .. code-block:: python
 
     A_list = ["Banana", 255, False, 3.14]
     print(A_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Banana', 255, False, 3.14]
+>>> %Run -c $EDITOR_CONTENT ['Banana', 255, False, 3.14]
 
 
-List Length
+列表长度
 ------------------
-To determine how many items are in the list, use the len() function.
+要确定列表中有多少个项目，请使用 len() 函数。
 
 .. code-block:: python
 
     A_list = ["Banana", 255, False, 3.14]
     print(len(A_list))
 
->>> %Run -c $EDITOR_CONTENT
-4
+>>> %Run -c $EDITOR_CONTENT 4
 
-Check List items
+检查列表项
 -----------------------
 
-Print the second item of the list:
+打印列表的第二个项目：
 
 .. code-block:: python
 
     A_list = ["Banana", 255, False, 3.14]
     print(A_list[1])
 
->>> %Run -c $EDITOR_CONTENT
-[255]
+>>> %Run -c $EDITOR_CONTENT [255]
 
-Print the last one item of the list:
+打印列表的最后一个项目：
 
 .. code-block:: python
 
     A_list = ["Banana", 255, False, 3.14]
     print(A_list[-1])
 
->>> %Run -c $EDITOR_CONTENT
-[3.14]
+>>> %Run -c $EDITOR_CONTENT [3.14]
 
-Print the second, third item:
+打印第二个和第三个项目：
 
 .. code-block:: python
 
     A_list = ["Banana", 255, False, 3.14]
     print(A_list[1:3])
 
->>> %Run -c $EDITOR_CONTENT
-[255, False]
+>>> %Run -c $EDITOR_CONTENT [255, False]
 
 
-Change List Items
+修改列表项
 ----------------------
-Change the second, third item:
+修改第二个和第三个项目：
 
 .. code-block:: python
 
@@ -111,10 +101,9 @@ Change the second, third item:
     A_list[1:3] = [True,"Orange"] 
     print(A_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Banana', True, 'Orange', 3.14]
+>>> %Run -c $EDITOR_CONTENT ['Banana', True, 'Orange', 3.14]
 
-Change the second value by replacing it with two values:
+将第二个值替换为两个值：
 
 .. code-block:: python
 
@@ -122,14 +111,13 @@ Change the second value by replacing it with two values:
     A_list[1:2] = [True,"Orange"] 
     print(A_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Banana', True, 'Orange', False, 3.14]
+>>> %Run -c $EDITOR_CONTENT ['Banana', True, 'Orange', False, 3.14]
 
 
-Add List Items
+添加列表项
 -------------------
 
-Using the append() method to add an item:
+使用 append() 方法添加一个项目：
 
 .. code-block:: python
 
@@ -137,10 +125,9 @@ Using the append() method to add an item:
     C_list.append("Orange")
     print(C_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Red', 'Blue', 'Green', 'Orange']
+>>> %Run -c $EDITOR_CONTENT ['Red', 'Blue', 'Green', 'Orange']
 
-Insert an item as the second position:
+在第二个位置插入一个项目：
 
 .. code-block:: python
 
@@ -148,15 +135,14 @@ Insert an item as the second position:
     C_list.insert(1, "Orange")
     print(C_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Red', 'Orange', 'Blue', 'Green']
+>>> %Run -c $EDITOR_CONTENT ['Red', 'Orange', 'Blue', 'Green']
 
 
 
-Remove List Items
+删除列表项
 -----------------------
 
-The remove() method removes the specified item.
+remove() 方法会删除指定的项目。
 
 .. code-block:: python
 
@@ -164,10 +150,9 @@ The remove() method removes the specified item.
     C_list.remove("Blue")
     print(C_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Red', 'Green']
+>>> %Run -c $EDITOR_CONTENT ['Red', 'Green']
 
-The pop() method removes the specified index. If you do not specify the index, the pop() method removes the last item.
+pop() 方法会删除指定索引处的项目。如果没有指定索引，pop() 方法会删除最后一个项目。
 
 .. code-block:: python
 
@@ -177,13 +162,9 @@ The pop() method removes the specified index. If you do not specify the index, t
     A_list.pop()
     print(A_list)
 
->>> %Run -c $EDITOR_CONTENT
-255
-['Banana', False, 3.14, True, 'Orange']
-'Orange'
-['Banana', False, 3.14, True]
+>>> %Run -c $EDITOR_CONTENT 255 ['Banana', False, 3.14, True, 'Orange'] 'Orange' ['Banana', False, 3.14, True]
 
-The ``del`` keyword also removes the specified index:
+``del`` 关键字也可以删除指定索引处的项目：
 
 .. code-block:: python
 
@@ -191,10 +172,9 @@ The ``del`` keyword also removes the specified index:
     del C_list[1]
     print(C_list)
 
->>> %Run -c $EDITOR_CONTENT
-['Red', 'Green']
+>>> %Run -c $EDITOR_CONTENT ['Red', 'Green']
 
-The clear() method empties the list. The list still remains, but it has no content.
+clear() 方法会清空列表。列表仍然存在，但没有任何内容。
 
 .. code-block:: python
 
@@ -202,5 +182,4 @@ The clear() method empties the list. The list still remains, but it has no conte
     C_list.clear()
     print(C_list)
 
->>> %Run -c $EDITOR_CONTENT
-[]
+>>> %Run -c $EDITOR_CONTENT []

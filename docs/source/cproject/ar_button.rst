@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_button:
 
-2.5 Reading Button Value
+2.5 读取按键值
 =============================
 
-In this lesson, we'll learn how to read input from a pushbutton using the Raspberry Pi Pico 2 W. So far, we've used the GPIO pins mainly for output, like lighting up LEDs. Now, we'll use a GPIO pin as an input to detect when a button is pressed. This is a fundamental skill for creating interactive projects.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 读取按键的输入。到目前为止，我们主要把 GPIO 引脚用于输出，例如点亮 LED。现在，我们将把一个 GPIO 引脚用作输入，来检测按键是否被按下。这是制作交互式项目的一项基本技能。
 
 * :ref:`cpn_button`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -75,30 +75,30 @@ You can also buy them separately from the links below.
         - 1
         - |link_button_buy|
 
-**Schematic**
+**原理图**
 
 |sch_button|
 
-As long as one side of the button pin is connected to 3.3v, and the other side pin is connected to GP14, then when the button is pressed, GP14 will be high. However, when the button is not pressed, GP14 is in a suspended state and may be high or low. In order to get a stable low level when the button is not pressed, GP14 needs to be reconnected to GND through a 10K pull-down resistor.
+只要按键一端接 3.3v，另一端接 GP14，那么按下按键时 GP14 就会变为高电平。然而，按键未按下时，GP14 处于悬空状态，可能是高电平也可能是低电平。为了在按键未按下时获得稳定的低电平，需要通过一个 10K 下拉电阻将 GP14 再次连接到 GND。
 
-* **Button Not Pressed**: The GP14 pin is connected to GND through the resistor, so it reads **LOW (0)**.
-* **Button Pressed**: The GP14 pin is connected to 3.3V through the button, so it reads **HIGH (1)**.
+* **按键未按下**：GP14 引脚通过电阻连接到 GND，因此读数为 **LOW (0)**。
+* **按键按下**：GP14 引脚通过按键连接到 3.3V，因此读数为 **HIGH (1)**。
 
-**Wiring**
+**接线**
 
-A four-pin button is shaped like an H. Its left two pins or right two pins are connected, which means that when it crosses the central gap, it connects two half rows with the same row number. (For example, in my circuit, E23 and F23 are already connected, as are E25 and F25).
+四脚按键的形状像字母 H。它左侧的两个引脚或右侧的两个引脚是相连的，也就是说，当它跨过中间的空隙时，会把同一行号的两半行连接起来。（例如在我的电路中，E23 和 F23 已经相连，E25 和 F25 也是如此。）
 
-Until the button is pressed, the left and right pins are independent of each other and current cannot flow from one side to the other.
+在按键被按下之前，左右两侧的引脚彼此独立，电流无法从一侧流向另一侧。
 
 |wiring_button|
 
-**Code**
+**代码**
 
 .. note::
 
-    * You can open the file ``2.5_reading_button_value.ino`` under the path of ``pico-2w-kit-main/arduino/2.5_reading_button_value``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 你可以打开 ``pico-2w-kit-main/arduino/2.5_reading_button_value`` 路径下的 ``2.5_reading_button_value.ino`` 文件。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 .. code-block:: Arduino
@@ -120,42 +120,42 @@ Until the button is pressed, the left and right pins are independent of each oth
    }
 
 
-* After uploading the code, click on the magnifying glass icon(Serial Monitor) in the top-right corner of the Arduino IDE.
-* Set the baud rate to 115200 to match the ``Serial.begin(115200);`` line in your code.
-* Each time you press the button, "You pressed the button!" should appear in the Serial Monitor.
+* 上传代码后，点击 Arduino IDE 右上角的放大镜图标（串口监视器）。
+* 将波特率设置为 115200，与代码中的 ``Serial.begin(115200);`` 行保持一致。
+* 每次按下按键，串口监视器中应显示“You pressed the button!”（你按下了按键！）。
 
 .. image:: ../img/serial_monitor.png
 
-**Understanding the Code**
+**代码解析**
 
-#. Initializing Serial Communication:
+#. 初始化串口通信：
 
-   Starts serial communication at a baud rate of 115200. This allows us to print messages to the Serial Monitor.
+   以 115200 的波特率启动串口通信。这样我们就能向串口监视器打印信息。
 
    .. code-block:: Arduino
 
         Serial.begin(115200);
 
-#. Setting Up the Button Pin:
+#. 设置按键引脚：
 
-   Configures ``buttonPin`` (GP14) as an input to read the button state.
+   将 ``buttonPin`` （GP14）配置为输入，以读取按键状态。
 
    .. code-block:: Arduino
 
         pinMode(buttonPin, INPUT);
 
-#. Reading the Button State:
+#. 读取按键状态：
 
-   Reads the current state of the button. It will be ``HIGH`` when pressed and ``LOW`` when not pressed.
+   读取按键的当前状态。按下时为 ``HIGH``，未按下时为 ``LOW``。
 
    .. code-block:: Arduino
 
         int buttonState = digitalRead(buttonPin);
 
 
-#. Responding to Button Press:
+#. 响应按键按下：
 
-   If the button is pressed, print a message to the Serial Monitor.
+   如果按键被按下，就向串口监视器打印一条消息。
 
    .. code-block:: Arduino
 
@@ -164,22 +164,22 @@ Until the button is pressed, the left and right pins are independent of each oth
         }
 
 
-**Alternative: Pull-Up Resistor Configuration**
+**替代方案：上拉电阻配置**
 
-You can also wire the button using a pull-up resistor. In this configuration:
+你也可以使用上拉电阻来接按键。在这种配置下：
 
-* **Button Not Pressed**: GP14 reads HIGH (1) due to the pull-up resistor connected to 3.3V.
-* **Button Pressed**: GP14 is connected to GND when the button is pressed, so it reads LOW (0).
+* **按键未按下**：由于上拉电阻连接到 3.3V，GP14 读数为 HIGH (1)。
+* **按键按下**：按键按下时 GP14 连接到 GND，因此读数为 LOW (0)。
 
-* Wiring Instructions:
+* 接线说明：
 
-  * Connect a 10KΩ resistor from GP14 to 3.3V.
-  * Connect one side of the button to GP14.
-  * Connect the other side of the button to GND.
+  * 将 10KΩ 电阻从 GP14 连接到 3.3V。
+  * 将按键的一端连接到 GP14。
+  * 将按键的另一端连接到 GND。
 
-* Code Modification:
+* 修改代码：
 
-  Change the condition in the ``if`` statement:
+  修改 ``if`` 语句中的条件：
 
   .. code-block:: Arduino
 
@@ -187,23 +187,23 @@ You can also wire the button using a pull-up resistor. In this configuration:
           Serial.println("You pressed the button!");
         }
 
-**Using Internal Pull-Up Resistor**
+**使用内部上拉电阻**
 
-The Raspberry Pi Pico 2 allows you to enable internal pull-up resistor, eliminating the need for external resistor.
+Raspberry Pi Pico 2 允许你启用内部上拉电阻，从而无需外部电阻。
 
-Using internal resistor simplifies wiring and saves space by eliminating the need for additional external resistor on the breadboard.
+使用内部电阻可以简化接线，并省去面包板上额外的外部电阻，从而节省空间。
 
-* **Button Not Pressed**: GP14 reads HIGH (1) due to the internal pull-up resistor.
-* **Button Pressed**: GP14 is connected to GND when the button is pressed, so it reads LOW (0).
+* **按键未按下**：由于内部上拉电阻，GP14 读数为 HIGH (1)。
+* **按键按下**：按键按下时 GP14 连接到 GND，因此读数为 LOW (0)。
 
-* Wiring Instructions:
+* 接线说明：
 
-  * Remove the 10KΩ resistor.
+  * 移除 10KΩ 电阻。
 
-* Code Modification:
+* 修改代码：
 
-  * Set the button pin as input with an internal pull-up resistor.
-  * Change the condition in the ``if`` statement.
+  * 将按键引脚设置为带内部上拉电阻的输入。
+  * 修改 ``if`` 语句中的条件。
 
   .. code-block:: Arduino
 
@@ -224,12 +224,12 @@ Using internal resistor simplifies wiring and saves space by eliminating the nee
      }
 
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to read input from a pushbutton using the Raspberry Pi Pico. This fundamental skill allows you to create interactive projects where the program responds to user input.
+本课中，你学习了如何使用 Raspberry Pi Pico 读取按键的输入。这项基本技能让你可以制作能响应用户输入的交互式项目。
 
-**Further Exploration**
+**进一步探索**
 
-* **Control an LED**: Modify the code to turn an LED on when the button is pressed.
-* **Debouncing**: Implement code to handle button bouncing for more reliable input.
-* **Multiple Buttons**: Try reading input from multiple buttons to perform different actions.
+* **控制 LED**：修改代码，使按键按下时点亮 LED。
+* **消抖**：编写代码处理按键抖动，获得更可靠的输入。
+* **多个按键**：尝试读取多个按键的输入，执行不同的操作。

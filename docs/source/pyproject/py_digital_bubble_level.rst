@@ -1,59 +1,59 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_bubble_level:
 
-7.12 Building a Digital Bubble Level
+7.12 制作数字气泡水平仪
 ==========================================
 
-In this project, we'll create a **Digital Bubble Level** using the Raspberry Pi Pico 2 W, an MPU6050 accelerometer and gyroscope module, and an 8x8 LED matrix display controlled by two 74HC595 shift registers. This device functions similarly to a traditional spirit level, indicating the tilt of a surface. As you tilt the MPU6050, a "bubble" represented by LEDs on the matrix will move accordingly, allowing you to visualize the levelness of a surface.
+在本项目中，我们将使用 Raspberry Pi Pico 2 W、MPU6050 加速度计和陀螺仪模块，以及由两片 74HC595 移位寄存器控制的 8x8 LED 点阵显示屏，制作一个 **数字气泡水平仪**。该设备的功能类似于传统的水准仪，用于指示表面的倾斜程度。当你倾斜 MPU6050 时，点阵上由 LED 表示的 “气泡” 会相应移动，让你可以直观地看到表面的水平程度。
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -62,7 +62,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_dot_matrix`
@@ -77,42 +77,42 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Components**
+**了解各器件**
 
-* **MPU6050 Accelerometer and Gyroscope**: Provides acceleration and angular velocity data along three axes (X, Y, Z), which we'll use to calculate the tilt angles.
-* **8x8 LED Matrix Display**: An array of LEDs arranged in 8 rows and 8 columns, allowing us to display patterns or images by controlling individual LEDs.
-* **74HC595 Shift Registers**: Allows us to control multiple outputs (in this case, the rows and columns of the LED matrix) using fewer GPIO pins on the Pico.
+* **MPU6050 加速度计和陀螺仪**：提供沿三个轴（X、Y、Z）的加速度和角速度数据，我们将用它来计算倾斜角度。
+* **8x8 LED 点阵显示屏**：由 8 行 8 列排列的 LED 阵列，通过控制单个 LED 来显示图案或图像。
+* **74HC595 移位寄存器**：让我们可以用更少的 Pico GPIO 引脚控制多个输出（在本例中是 LED 点阵的行和列）。
 
-**Schematic**
+**原理图**
 
 |sch_bubble_level|
 
-The MPU6050 takes the acceleration values in each direction and calculates the attitude angle.
+MPU6050 获取各方向的加速度值，并计算姿态角。
 
-As a result, the program draws a 2x2 dot on the dot matrix based on data from the two 74HC595 chips.
+因此，程序根据两片 74HC595 芯片的数据，在点阵上绘制一个 2x2 的点。
 
-As the attitude angle changes, the program sends different data to the 74HC595 chips, and the position of the dot changes, creating a bubble effect.
+随着姿态角的变化，程序向 74HC595 芯片发送不同的数据，点的位置随之改变，从而形成气泡效果。
 
-**Wiring**
+**接线**
 
 
 |wiring_digital_bubble_level| 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script that:
+我们将编写一个 MicroPython 脚本，它可以：
 
-* Reads acceleration data from the MPU6050.
-* Calculates the tilt angles along the X and Y axes.
-* Maps the tilt angles to positions on the 8x8 LED matrix.
-* Displays a "bubble" (a 2x2 pixel representation) that moves according to the tilt.
+* 从 MPU6050 读取加速度数据。
+* 计算沿 X 轴和 Y 轴的倾斜角。
+* 将倾斜角映射到 8x8 LED 点阵上的位置。
+* 显示一个随倾斜而移动的 “气泡”（2x2 像素的表示）。
 
 .. note::
 
-    * Open the ``7.12_digital_bubble_level.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
-    * Here you need to use the ``imu.py`` and ``vector3d.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 打开 ``7.12_digital_bubble_level.py`` （位于 ``pico-2w-kit-main/micropython``），或将代码复制到 Thonny 中，然后点击“运行”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+    * 这里你需要使用 ``imu.py`` 和 ``vector3d.py``，请检查它们是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 .. code-block:: python
 
@@ -217,170 +217,167 @@ We'll write a MicroPython script that:
         display(matrix_2_glyph(matrix))  # Display the matrix on the LED grid
         time.sleep(0.1)  # Add a small delay to slow down updates
 
-When the code runs, place the setup on a level surface.
-The bubble (a 2x2 pixel area) should appear at the center of the LED matrix.
-Tilt the breadboard or the MPU6050 module.
-Observe the bubble moving on the LED matrix in the direction of the tilt, simulating a real bubble level.
+运行代码后，将该装置放在水平表面上。气泡（2x2 像素区域）应出现在 LED 点阵的中心。倾斜面包板或 MPU6050 模块，观察气泡沿倾斜方向在 LED 点阵上移动，模拟真实的气泡水平仪。
 
-**Understanding the Code**
+**代码解析**
 
-This code reads data from an MPU6050 accelerometer and gyroscope sensor to determine the tilt of the device and displays a "bubble" on an 8x8 LED matrix, simulating a digital bubble level.
+这段代码从 MPU6050 加速度计和陀螺仪传感器读取数据，以确定设备的倾斜度，并在 8x8 LED 点阵上显示一个 “气泡”，模拟数字气泡水平仪。
 
-#. Imports and Initializations:
+#. 导入与初始化：
 
-   * ``machine``: Access to the microcontroller's hardware components.
-   * ``I2C``, ``Pin``: For I2C communication and GPIO pin manipulation.
-   * ``time``: Timing functions for delays.
-   * ``math``: Mathematical functions for calculations.
-   * ``MPU6050`` from ``imu``: Library to interface with the MPU6050 sensor.
+   * ``machine``：访问微控制器的硬件组件。
+   * ``I2C``、``Pin``：用于 I2C 通信和 GPIO 引脚操作。
+   * ``time``：用于延时的定时函数。
+   * ``math``：用于计算的数学函数。
+   * ``MPU6050`` （来自 ``imu``）：与 MPU6050 传感器对接的库。
 
-#. I2C Initialization:
+#. I2C 初始化：
 
-   * Sets up I2C communication on bus 1 with SDA on Pin 6 and SCL on Pin 7.
-   * The frequency is set to 400 kHz for fast data transfer.
-   * An ``mpu`` object is created to interact with the MPU6050 sensor.
+   * 在总线 1 上设置 I2C 通信，SDA 在引脚 6，SCL 在引脚 7。
+   * 频率设为 400 kHz，以实现快速数据传输。
+   * 创建一个 ``mpu`` 对象，用于与 MPU6050 传感器交互。
 
-#. Mathematical Functions:
+#. 数学函数：
 
-   * ``dist(a, b)`` Function:
+   * ``dist(a, b)`` 函数：
 
-     * Calculates the Euclidean distance between two values.
-     * Used to compute the magnitude component in angle calculations.
+     * 计算两个值之间的欧几里得距离。
+     * 用于计算角度计算中的幅值分量。
 
    * ``get_y_rotation(x, y, z)``:
      
-     * Calculates the rotation around the Y-axis in degrees.
-     * Uses ``math.atan2`` to compute the arctangent of x and the distance between y and z.
-     * The result is negated to match the desired orientation.
+     * 计算绕 Y 轴的旋转角度（以度为单位）。
+     * 使用 ``math.atan2`` 计算 x 的反正切以及 y 与 z 之间的距离。
+     * 结果取负，以匹配所需的朝向。
 
    * ``get_x_rotation(x, y, z)``:
 
-     * Calculates the rotation around the X-axis in degrees.
-     * Similar to ``get_y_rotation`` but computes the arctangent of y and the distance between x and z.
+     * 计算绕 X 轴的旋转角度（以度为单位）。
+     * 与 ``get_y_rotation`` 类似，但计算 y 的反正切以及 x 与 z 之间的距离。
 
    * ``get_angle()``:
 
-     * Retrieves the current acceleration data from the MPU6050 sensor.
-     * Computes the X and Y rotation angles using the accelerometer data.
+     * 从 MPU6050 传感器获取当前加速度数据。
+     * 使用加速度计数据计算 X 和 Y 旋转角。
 
-#. Shift Register Functions:
+#. 移位寄存器函数：
 
-   * Pin Definitions:
+   * 引脚定义：
 
-     * ``sdi``: Serial Data Input pin for the shift register (Pin 18).
-     * ``rclk``: Register Clock (latch) pin for the shift register (Pin 19).
-     * ``srclk``: Shift Register Clock pin for the shift register (Pin 20).
+     * ``sdi``：移位寄存器的串行数据输入引脚（引脚 18）。
+     * ``rclk``：移位寄存器的寄存器时钟（锁存）引脚（引脚 19）。
+     * ``srclk``：移位寄存器的移位寄存器时钟引脚（引脚 20）。
 
-   * ``hc595_in(dat)`` Function:
+   * ``hc595_in(dat)`` 函数：
 
-     * Shifts an 8-bit data byte into the shift register.
-     * Iterates over each bit from MSB to LSB.
-     * Controls ``srclk`` and ``sdi`` to clock in the data bits.
+     * 将 8 位数据字节移入移位寄存器。
+     * 从 MSB 到 LSB 遍历每一位。
+     * 控制 ``srclk`` 和 ``sdi`` 将数据位时钟输入。
 
    * ``hc595_out()``:
 
-     * Latches the shifted data to the output pins of the shift register.
-     * Toggles the ``rclk`` pin to transfer the data from the shift register to the storage register.
+     * 将移位后的数据锁存到移位寄存器的输出引脚。
+     * 翻转 ``rclk`` 引脚，将数据从移位寄存器传送到存储寄存器。
 
-#. LED Matrix Display Functions:
+#. LED 点阵显示函数：
 
-   * ``display(glyph)`` Function:
+   * ``display(glyph)`` 函数：
 
-     * Displays an 8x8 glyph on the LED matrix.
-     * Iterates through each row of the glyph.
-     * Shifts in the row data and the corresponding column selector.
-     * Calls ``hc595_out()`` to update the display.
+     * 在 LED 点阵上显示 8x8 字形。
+     * 遍历字形的每一行。
+     * 移入行数据以及相应的列选择信号。
+     * 调用 ``hc595_out()`` 更新显示。
 
-   * ``matrix_2_glyph(matrix)`` Function:
+   * ``matrix_2_glyph(matrix)`` 函数：
 
-     * Converts an 8x8 2D matrix of 0s and 1s into an 8-byte glyph.
-     * Each byte in the glyph represents a row in the LED matrix.
-     * Bits in each byte correspond to the LEDs in that row.
+     * 将 8x8 的 0 和 1 二维矩阵转换为 8 字节字形。
+     * 字形中的每个字节代表 LED 点阵中的一行。
+     * 每个字节中的位对应该行中的 LED。
 
-#. Utility Functions:
+#. 工具函数：
 
-   * ``clamp_number(val, min_val, max_val)`` Function:
+   * ``clamp_number(val, min_val, max_val)`` 函数：
 
-     * Ensures that ``val`` stays within the specified ``min_val`` and ``max_val`` range.
-     * Prevents the bubble from moving outside the LED matrix boundaries.
+     * 确保 ``val`` 保持在指定的 ``min_val`` 和 ``max_val`` 范围内。
+     * 防止气泡移出 LED 点阵的边界。
 
-   * ``interval_mapping(x, in_min, in_max, out_min, out_max)`` Function:
+   * ``interval_mapping(x, in_min, in_max, out_min, out_max)`` 函数：
 
-     * Maps a value ``x`` from one numerical range to another.
-     * Used to translate angle measurements to matrix positions.
+     * 将值 ``x`` 从一个数值范围映射到另一个范围。
+     * 用于将角度测量值转换为点阵位置。
 
-#. Bubble Position Calculation:
+#. 气泡位置计算：
 
-   * Sensitivity Settings:
+   * 灵敏度设置：
 
-     * ``sensitivity = 4``: Determines how responsive the bubble is to tilt changes.
-     * ``matrix_range = 7``: The maximum index for the 8x8 matrix (0 to 7).
-     * ``point_range = matrix_range - 1``: Adjusted range to keep the bubble within bounds (0 to 6).
+     * ``sensitivity = 4``：决定气泡对倾斜变化的响应程度。
+     * ``matrix_range = 7``：8x8 点阵的最大索引（0 到 7）。
+     * ``point_range = matrix_range - 1``：调整后的范围，用于将气泡保持在边界内（0 到 6）。
 
-   * ``bubble_position()`` Function:
+   * ``bubble_position()`` 函数：
 
-     * Retrieves the current X and Y rotation angles.
-     * Maps the angles to positions on the LED matrix using ``interval_mapping``.
-     * Clamps the positions to ensure they stay within the matrix.
+     * 获取当前的 X 和 Y 旋转角。
+     * 使用 ``interval_mapping`` 将角度映射到 LED 点阵上的位置。
+     * 对位置进行限幅，确保它们保持在点阵范围内。
 
-#. Bubble Display Function:
+#. 气泡显示函数：
 
-   * ``drop_bubble(matrix, bubble)`` Function:
+   * ``drop_bubble(matrix, bubble)`` 函数：
 
-     * Modifies the LED matrix to represent the bubble at the given position.
-     * Turns off a 2x2 block of LEDs centered at the bubble's coordinates.
-     * Updates the matrix to create the visual effect of a bubble moving.
+     * 修改 LED 点阵，以在指定位置表示气泡。
+     * 关闭以气泡坐标为中心的 2x2 LED 块。
+     * 更新点阵，形成气泡移动的视觉效果。
 
-#. Main Loop
+#. 主循环
 
-   * Continuously runs to update the display based on sensor input.
-   * Initializes a fresh 8x8 matrix with all LEDs turned on (value ``1``).
-   * Gets the current bubble position from ``bubble_position()``.
-   * Updates the matrix with ``drop_bubble()`` to reflect the bubble's new position.
-   * Converts the matrix to a glyph using ``matrix_2_glyph()``.
-   * Displays the glyph on the LED matrix with ``display()``.
-   * Waits for 0.1 seconds before repeating to control the update rate.
+   * 持续运行，根据传感器输入更新显示。
+   * 初始化一个全新的 8x8 点阵，所有 LED 均点亮（值为 ``1``）。
+   * 从 ``bubble_position()`` 获取当前气泡位置。
+   * 使用 ``drop_bubble()`` 更新点阵，以反映气泡的新位置。
+   * 使用 ``matrix_2_glyph()`` 将点阵转换为字形。
+   * 使用 ``display()`` 在 LED 点阵上显示该字形。
+   * 等待 0.1 秒后重复，以控制更新速率。
 
-**Troubleshooting**
+**故障排除**
 
-* LED Matrix Not Displaying Correctly:
+* LED 点阵显示不正确：
 
-  * Check all wiring connections between the shift registers and the LED matrix.
-  * Ensure that the shift registers are connected properly to the Pico.
-  * Verify that the common anode or cathode configuration of your LED matrix matches the code logic.
+  * 检查移位寄存器与 LED 点阵之间的所有接线连接。
+  * 确保移位寄存器与 Pico 连接正确。
+  * 确认你的 LED 点阵的共阳极或共阴极配置与代码逻辑一致。
 
-* Incorrect Bubble Movement:
+* 气泡移动不正确：
 
-  * Ensure the MPU6050 is properly connected and functioning.
-  * Check that the MPU6050 is correctly oriented.
+  * 确保 MPU6050 连接正确且工作正常。
+  * 检查 MPU6050 的朝向是否正确。
 
-* Program Errors:
+* 程序报错：
 
-  * Ensure that ``imu.py`` and ``vector3d.py`` are correctly uploaded.
-  * Check for typos or indentation errors in the code.
+  * 确保 ``imu.py`` 和 ``vector3d.py`` 已正确上传。
+  * 检查代码中是否有拼写错误或缩进错误。
 
-**Experimenting Further**
+**拓展实验**
 
-* Adjust Sensitivity:
+* 调整灵敏度：
 
-  Modify the mapping of angles to positions to change the sensitivity of the bubble movement.
+  修改角度到位置的映射，以改变气泡移动的灵敏度。
 
-* Display Enhancements:
+* 显示增强：
 
-  * Change the size or shape of the bubble.
-  * Add visual effects, such as trails or different patterns.
+  * 改变气泡的大小或形状。
+  * 添加视觉效果，例如拖尾或不同的图案。
 
-* Calibration:
+* 校准：
 
-  Implement a calibration routine to set the zero point when the device is placed on an uneven surface.
+  实现一个校准程序，在设备置于不平整表面时设置零点。
 
-* Alternative Displays:
+* 替代显示：
 
-  Use an OLED or LCD display to show numerical angle values in addition to the visual bubble.
+  除可视化气泡外，使用 OLED 或 LCD 显示屏显示角度数值。
 
-**Conclusion**
+**小结**
 
-You've successfully built a Digital Bubble Level using the Raspberry Pi Pico 2 W! This project demonstrates how accelerometer data can be used to visualize orientation and tilt, and how to control an LED matrix display using shift registers.
+你已经成功使用 Raspberry Pi Pico 2 W 制作了一个数字气泡水平仪！本项目演示了如何使用加速度计数据来实现朝向与倾斜的可视化，以及如何使用移位寄存器控制 LED 点阵显示屏。
 
-Feel free to expand upon this project by adding new features or integrating it into larger systems.
+欢迎通过添加新功能或将其集成到更大的系统中来扩展这个项目。
 

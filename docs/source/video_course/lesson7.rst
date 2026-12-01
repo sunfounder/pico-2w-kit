@@ -1,29 +1,29 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 7:  Controlling 3 LED with a Potentiometer in Micropython
+第 7 课：在 MicroPython 中使用电位器控制 3 个 LED
 ====================================================================
 
-This tutorial covers using a potentiometer to control three LEDs (green, yellow, and red) with the Raspberry Pi Pico W:
+本教程介绍如何使用电位器通过 Raspberry Pi Pico W 控制三个 LED（绿色、黄色和红色）：
 
-* **Homework Solution Review**: Recap of connecting a potentiometer and three LEDs, mapping readings from 0 to 100.
-* **Circuit Setup**: Wiring diagram for connecting the potentiometer and LEDs to the Raspberry Pi Pico W.
-* **Reading and Mapping Values**: Reading analog values and mapping them from 432-65,535 to a 0-100 scale.
-* **LED Control**: Using if statements to control LEDs based on the potentiometer's position (green for 0-79, yellow for 80-94, red for 95-100).
-* **Practical Demonstration**: Showcasing the circuit and code in action.
+* **作业解答回顾**：回顾连接电位器和三个 LED 的过程，并将读数映射到 0 到 100 的范围。
+* **电路搭建**：将电位器和 LED 连接到 Raspberry Pi Pico W 的接线图。
+* **读取并映射数值**：读取模拟值，并将其从 432-65,535 映射到 0-100 的范围。
+* **LED 控制**：使用 if 语句根据电位器的位置控制 LED（0-79 为绿色，80-94 为黄色，95-100 为红色）。
+* **实际演示**：展示电路和代码的实际运行效果。
 
-**Video**
+**视频**
 
 .. raw:: html
 

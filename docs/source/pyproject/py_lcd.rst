@@ -1,73 +1,73 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_lcd:
 
-3.4 Liquid Crystal Display
+3.4 液晶显示屏
 ===============================
 
-LIn this lesson, we will learn how to use a **1602 LCD** with the Raspberry Pi Pico 2 W to display text. The LCD1602 is a character-based liquid crystal display that can show 16 characters on 2 lines, making it ideal for projects that need to display information like messages, sensor readings, or status updates.
+在本课中，我们将学习如何在 Raspberry Pi Pico 2 W 上使用 **1602 LCD** 显示文字。LCD1602 是一种基于字符的液晶显示屏，可在 2 行上显示 16 个字符，非常适合需要显示消息、传感器读数或状态更新等信息的项目。
 
-Connecting an LCD directly to a microcontroller typically requires many GPIO pins, which can limit the functionality of your project. To solve this problem, we can use an LCD1602 module that has an **I2C interface**. The I2C protocol uses only two data lines (SDA and SCL), allowing you to control the LCD with just two GPIO pins, freeing up other pins for additional sensors or devices.
+直接将 LCD 连接到微控制器通常需要大量 GPIO 引脚，会限制项目功能的发挥。为解决这个问题，我们可以使用带有 **I2C 接口** 的 LCD1602 模块。I2C 协议只使用两根数据线（SDA 和 SCL），因此只需两个 GPIO 引脚就能控制 LCD，把其他引脚留给额外的传感器或设备。
 
 * :ref:`cpn_i2c_lcd`
 
 
-**Understanding I2C on the Raspberry Pi Pico 2 W**
+**认识 Raspberry Pi Pico 2 W 上的 I2C**
 
-The Raspberry Pi Pico 2 W supports I2C communication through multiple GPIO pins, providing flexibility for your projects. It has two I2C buses, I2C0 and I2C1, and each can be mapped to several sets of pins.
+Raspberry Pi Pico 2 W 支持通过多个 GPIO 引脚进行 I2C 通信，为项目提供灵活性。它有两个 I2C 总线，I2C0 和 I2C1，每个总线都可以映射到多组引脚。
 
-Here's a breakdown of the I2C-capable pins on the Pico cpn_pico_2w:
+以下是 Pico cpn_pico_2w 上支持 I2C 的引脚说明：
 
 |pin_i2c|
 
-You can choose any matching pair of SDA and SCL pins for either I2C0 or I2C1. This flexibility allows you to avoid pin conflicts with other peripherals in your project.
+你可以为 I2C0 或 I2C1 选择任意一组匹配的 SDA 和 SCL 引脚。这种灵活性让你可以避免与项目中外设的引脚冲突。
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -76,30 +76,30 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_i2c_lcd`
         - 1
         - |link_i2clcd1602_buy|
 
-**Schematic**
+**原理图**
 
 |sch_lcd|
 
-**Wiring**
+**接线**
 
 |wiring_lcd|
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython program to display messages on the LCD1602.
+让我们编写一个 MicroPython 程序，在 LCD1602 上显示消息。
 
 .. note::
 
-   * Open the ``3.4_liquid_crystal_display.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-   * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx.  
-   * Here you need to use the library called ``lcd1602.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+   * 打开 ``pico-2w-kit-main/micropython`` 中的 ``3.4_liquid_crystal_display.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+   * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+   * 这里需要使用名为 ``lcd1602.py`` 的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 
 .. code-block:: python
@@ -126,55 +126,55 @@ Let's write a MicroPython program to display messages on the LCD1602.
    # Clear the display
    lcd.clear()
 
-When the code is running, you will see:
+运行代码后，你将看到：
 
-* The LCD should display "Hello, World!" on the first line.
-* After 2 seconds, the second line will display "LCD1602 with I2C".
-* After 5 more seconds, the display will clear.
+* LCD 第一行应显示“Hello, World!”。
+* 2 秒后，第二行将显示“LCD1602 with I2C”。
+* 再过 5 秒后，显示内容会被清空。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to the hardware.
-   * ``lcd1602``: Custom library to control the LCD.
-   * ``utime``: Time-related functions for delays.
+   * ``machine``：提供对硬件的访问。
+   * ``lcd1602``：用于控制 LCD 的自定义库。
+   * ``utime``：用于延时的与时间相关的函数。
 
-#. Initialize I2C Communication:
+#. 初始化 I2C 通信：
 
    .. code-block:: python
    
       i2c = I2C(0, sda=Pin(4), scl=Pin(5), freq=400000)
    
-   * ``I2C(0, ...)``: Uses I2C0 bus.
-   * ``sda=Pin(4)``: Sets GP4 as SDA.
-   * ``scl=Pin(5)``: Sets GP5 as SCL.
-   * ``freq=400000``: Sets the I2C frequency to 400kHz.
+   * ``I2C(0, ...)``：使用 I2C0 总线。
+   * ``sda=Pin(4)``：将 GP4 设为 SDA。
+   * ``scl=Pin(5)``：将 GP5 设为 SCL。
+   * ``freq=400000``：将 I2C 频率设置为 400kHz。
 
-#. Create an LCD Object:
+#. 创建 LCD 对象：
 
-   * ``lcd = LCD(i2c)``: Creates an instance of the LCD class, passing the I2C object.
+   * ``lcd = LCD(i2c)``：创建 LCD 类的实例，并传入 I2C 对象。
 
-#. Display Messages:
+#. 显示消息：
 
-   * ``lcd.clear()``: Clears any existing text on the display.
-   * ``lcd.message("Hello, World!")``: Displays the string "Hello, World!" on the LCD.
-   * ``utime.sleep(2)``: Waits for 2 seconds before executing the next command.
+   * ``lcd.clear()``：清除显示屏上的现有文字。
+   * ``lcd.message("Hello, World!")``：在 LCD 上显示字符串“Hello, World!”。
+   * ``utime.sleep(2)``：等待 2 秒后执行下一条命令。
 
-#. Move Cursor and Display More Text:
+#. 移动光标并显示更多文字：
 
-   * ``lcd.write(0, 1,"LCD1602 with I2C")``: Moves the cursor to the first column of the second line and displays the string on the second line.
+   * ``lcd.write(0, 1,"LCD1602 with I2C")``：将光标移到第二行第一列，并在第二行显示该字符串。
 
-#. Final Delay and Clear:
+#. 最后的延时与清屏：
 
-   * ``utime.sleep(5)``: Waits for 5 seconds
-   * ``lcd.clear()``: Clears the display.
+   * ``utime.sleep(5)``：等待 5 秒
+   * ``lcd.clear()``：清除显示。
 
-**Experimenting Further**
+**拓展实验**
 
-* **Display Custom Messages**: Modify the strings in ``lcd.message()`` to display your own messages.
-* **Use Line Breaks**: Since the LCD1602 has two lines, you can move the cursor to the second line using ``(0, 1, message[i:i+16])``.
-* **Create Scrolling Text**: You can create a scrolling effect by updating the display within a loop.
+* **显示自定义消息**：修改 ``lcd.message()`` 中的字符串，以显示你自己的消息。
+* **使用换行**：由于 LCD1602 有两行，你可以使用 ``(0, 1, message[i:i+16])`` 将光标移到第二行。
+* **制作滚动文字**：你可以通过在循环中更新显示来创建滚动效果。
 
   .. code-block:: python
 
@@ -195,24 +195,24 @@ When the code is running, you will see:
             lcd.write(0, 0, message[i:i+16])  # Display 16 characters at a time
             utime.sleep(0.3)
 
-**Troubleshooting Tips**
+**故障排除提示**
 
-* Incorrect Characters or No Display:
+* 字符错误或不显示：
 
-  * Ensure that the wiring is correct, especially the SDA and SCL connections.
-  * Make sure the I2C address in the lcd1602 library matches your LCD's address. The default is often 0x27 or 0x3F.
+  * 确保接线正确，尤其是 SDA 和 SCL 连接。
+  * 确保 lcd1602 库中的 I2C 地址与你的 LCD 地址一致。常见默认值为 0x27 或 0x3F。
 
-* Adjust Contrast:
+* 调整对比度：
 
-  Some LCD modules have a contrast adjustment potentiometer. If nothing appears on the screen, try adjusting it.
+  有些 LCD 模块带有对比度调节电位器。如果屏幕上什么都不显示，可以尝试调节它。
 
-* Power Supply:
+* 电源：
 
-  Ensure the LCD is receiving adequate power. If using 5V, connect to the Pico's VSYS pin (if powered via USB) or an external 5V supply.
+  确保 LCD 供电充足。如果使用 5V，请连接到 Pico 的 VSYS 引脚（若通过 USB 供电）或外部 5V 电源。
 
-* Understanding I2C Addresses
+* 了解 I2C 地址
 
-  If your LCD does not display text, it's possible that it uses a different I2C address. You can scan for devices on the I2C bus:
+  如果你的 LCD 不显示文字，可能是它使用了不同的 I2C 地址。你可以扫描 I2C 总线上的设备：
 
   .. code-block:: python
   
@@ -223,8 +223,8 @@ When the code is running, you will see:
       # Print the I2C addresses in hexadecimal format
       print("I2C addresses found:", [hex(device) for device in devices])
 
-  This will print the addresses of devices connected to the I2C bus. Update the lcd1602.py library or your code to use the correct address.
+  这会打印连接到 I2C 总线的设备地址。请更新 lcd1602.py 库或你的代码，使用正确的地址。
 
-**Conclusion**
+**小结**
 
-You've successfully learned how to control an LCD1602 display using the I2C interface with your Raspberry Pi Pico 2! This skill allows you to add visual output to your projects, making them more interactive and informative.
+你已经成功学会如何使用 Raspberry Pi Pico 2 的 I2C 接口控制 LCD1602 显示屏！这项技能让你可以为项目添加视觉输出，使其更具交互性且信息更丰富。

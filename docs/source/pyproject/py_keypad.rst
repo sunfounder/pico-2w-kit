@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_keypad:
 
-4.2 4x4 Keypad
+4.2 4x4 矩阵键盘
 ========================
 
-In this lesson, we'll learn how to interface a **4x4 matrix keypad** with the Raspberry Pi Pico 2 W to detect which keys are pressed. Matrix keypads are commonly used in devices like calculators, telephones, vending machines, and security systems for numerical input.
+本课中，我们将学习如何将 **4x4 矩阵键盘** 与 Raspberry Pi Pico 2 W 连接，检测哪些按键被按下。矩阵键盘常用于计算器、电话、自动售货机和安防系统等设备中进行数字输入。
 
 * :ref:`cpn_keypad`
-* `E.161 - Wikipedia <https://en.wikipedia.org/wiki/E.161>`_
+* `E.161 - 维基百科 <https://en.wikipedia.org/wiki/E.161>`_
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,7 +65,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -76,45 +76,45 @@ You can also buy them separately from the links below.
         - 1
         - |link_keypad_buy|
 
-**Understanding the 4x4 Keypad**
+**认识 4x4 矩阵键盘**
 
-A 4x4 keypad consists of:
+4x4 矩阵键盘由以下部分组成：
 
-* **16 keys** arranged in 4 rows and 4 columns.
-* **8 pins**: 4 connected to rows and 4 connected to columns.
+* **16 个按键**，按 4 行 4 列排列。
+* **8 个引脚**：4 个连接行，4 个连接列。
 
-When you press a key, it connects a specific row and column, allowing us to identify the key based on the row and column numbers.
+按下某个按键时，它会连通特定的行和列，我们就能根据行号和列号确定是哪个按键。
 
-Here's how the keys are arranged:
+按键的排列方式如下：
 
 |img_keypad|
 
-**Schematic**
+**原理图**
 
 |sch_keypad|
 
-4 pull-down resistors are connected to each of the columns of the matrix keyboard, so that G6 ~ G9 get a stable low level when the keys are not pressed.
+矩阵键盘的每一列都连接了一个下拉电阻（共 4 个），使 G6 ~ G9 在按键未按下时保持稳定的低电平。
 
-The rows of the keyboard (G2 ~ G5) are programmed to go high; if one of G6 ~ G9 is read high, then we know which key is pressed.
+将键盘的各行（G2 ~ G5）依次置为高电平；如果读到 G6 ~ G9 中某一个为高电平，就能知道按下的是哪个按键。
 
-For example, if G6 is read high, then numeric key 1 is pressed; this is because the control pins of numeric key 1 are G2 and G6, when numeric key 1 is pressed, G2 and G6 will be connected together and G6 is also high.
+例如，如果读到 G6 为高电平，说明数字键 1 被按下；这是因为数字键 1 的控制引脚是 G2 和 G6，按下数字键 1 时 G2 与 G6 连通，G6 也就变为高电平。
 
 
-**Wiring**
+**接线**
 
 |wiring_keypad|
 
-To make the wiring easier, in the above diagram, the column row of the matrix keyboard and the 10K resistors are inserted into the holes where G6 ~ G9 are located at the same time.
+为了使接线更简单，在上图中，矩阵键盘的列引脚和 10K 电阻同时插入 G6 ~ G9 所在的孔位。
 
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython program to read which key is pressed.
+让我们编写一个 MicroPython 程序，读取被按下的是哪个键。
 
 .. note::
 
-    * Open the ``4.2_4x4_keypad.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 打开 ``pico-2w-kit-main/micropython`` 中的 ``4.2_4x4_keypad.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
     
 
 .. code-block:: python
@@ -164,11 +164,11 @@ Let's write a MicroPython program to read which key is pressed.
             last_key = key
         time.sleep(0.1)
 
-**Understanding the Code**
+**代码解析**
 
-#. Define Keypad Characters
+#. 定义键盘字符
 
-   This 2D list represents the keypad layout, matching the physical arrangement.
+   这个二维列表表示键盘布局，与物理排列相对应。
 
    .. code-block:: python
 
@@ -180,7 +180,7 @@ Let's write a MicroPython program to read which key is pressed.
         ]
 
 
-#. Initialize Pins:
+#. 初始化引脚：
 
    .. code-block:: python
 
@@ -193,9 +193,9 @@ Let's write a MicroPython program to read which key is pressed.
         # Initialize columns as inputs with pull-down resistors
         cols = [machine.Pin(pin_num, machine.Pin.IN, machine.Pin.PULL_DOWN) for pin_num in col_pins]
 
-#. Define the Keypad Scanning Function:
+#. 定义键盘扫描函数：
 
-    The function scans each row by setting it high and checking if any column reads high, indicating a key press at that row and column.
+    该函数通过将每一行置为高电平，并检查是否有列读到高电平来扫描，从而判断该行该列有按键按下。
 
    .. code-block:: python
 
@@ -213,11 +213,11 @@ Let's write a MicroPython program to read which key is pressed.
                         return keys[i][j]
             return None
 
-#. Main Loop to Detect Key Presses
+#. 检测按键的主循环
 
-   * The loop continuously scans for key presses.
-   * It checks if the current key is different from the last key to prevent multiple detections of the same key press (debouncing).
-   * Prints the key when a new key press is detected.
+   * 循环会持续扫描按键。
+   * 它会检查当前按键是否与上一个按键不同，以防止同一次按键被多次检测（消抖）。
+   * 检测到新的按键时打印该键。
 
    .. code-block:: python
 
@@ -231,30 +231,30 @@ Let's write a MicroPython program to read which key is pressed.
                 last_key = key
             time.sleep(0.1)
 
-After running the program, Press different keys on the keypad. The corresponding key character should be printed in the Thonny Shell.
+运行程序后，按下键盘上的不同按键。Thonny Shell 中应打印出对应的按键字符。
 
-**Troubleshooting Tips**
+**故障排除提示**
 
-* No Output When Pressing Keys:
+* 按下按键时没有输出：
 
-  * Ensure all connections are correct.
-  * Verify that the pull-down resistors are properly connected between the column pins and GND.
+  * 确保所有连接正确。
+  * 确认下拉电阻已正确连接在列引脚与 GND 之间。
 
-* Incorrect Key Detected:
+* 检测到的按键不正确：
 
-  * Double-check the keys array to ensure it matches your keypad's layout.
-  * Make sure the row and column pins in the code match the physical connections.
+  * 仔细检查 keys 数组，确保它与你的键盘布局一致。
+  * 确保代码中的行、列引脚与实际连接一致。
 
-* Multiple Keys Detected:
+* 检测到多个按键：
 
-  Mechanical keypads may sometimes detect ghosting (false key presses) if multiple keys are pressed simultaneously. For this basic setup, avoid pressing multiple keys at once.
+  如果同时按下多个按键，机械键盘有时会出现鬼键（误报按键）。在此基础设置中，请避免同时按下多个按键。
 
-**Experimenting Further**
+**拓展实验**
 
-* **Implement a Simple Password Lock**: Store a sequence of key presses and compare them to a preset password.
-* **Add an LCD Display**: Display the keys pressed on an LCD screen.
-* **Create a Calculator**: Use the keypad to input numbers and perform basic arithmetic operations.
+* **实现简单的密码锁**：存储一系列按键，并与预设密码比较。
+* **添加 LCD 显示屏**：在 LCD 屏幕上显示所按的键。
+* **制作计算器**：使用键盘输入数字并执行基本算术运算。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to connect and program a 4x4 matrix keypad with the Raspberry Pi Pico 2 W. You can now detect key presses and use them to interact with your projects, opening up possibilities for creating interactive devices like locks, calculators, and control interfaces.
+在本课中，你已学会如何将 4x4 矩阵键盘连接到 Raspberry Pi Pico 2 W 并为其编程。现在你可以检测按键，并用它们与项目交互，为实现密码锁、计算器和控制界面等交互设备带来更多可能。

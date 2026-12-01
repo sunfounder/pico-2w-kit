@@ -1,27 +1,27 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 66:  Create Your Own Libraries in Micropython
+第 66 课：在 MicroPython 中创建你自己的库
 ===================================================================================
 
-This tutorial covers creating and using a Servo library with the Raspberry Pi Pico W:
+本教程介绍如何在 Raspberry Pi Pico W 上创建并使用 Servo 库：
 
-* **Task Overview**: Control a servo using a custom ``Servo`` class saved as a library.
-* **Key Steps**: Define the ``Servo`` class, initialize the servo with ``__init__``, implement the ``pos`` method, save the class as ``ServoLib.py``, and import it for use in code.
-* **Homework Assignment**: Create a library for another component like an LED for easier future usage.
+* **任务概述**：使用保存为库的自定义 ``Servo`` 类控制舵机。
+* **关键步骤**：定义 ``Servo`` 类，使用 ``__init__`` 初始化舵机，实现 ``pos`` 方法，将类保存为 ``ServoLib.py``，然后导入以在代码中使用。
+* **课后作业**：为其他元件（例如 LED）创建一个库，方便日后使用。
 
-**Video**
+**视频**
 
 .. raw:: html
 

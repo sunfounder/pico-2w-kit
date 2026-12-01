@@ -1,58 +1,58 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_ir_receiver:
 
-Infrared Receiver
+红外接收头
 =================================
 
-IR Receiver
+红外接收头
 ----------------------------
 
 |img_irrecv|
 
-* S: Signal output
-* +: VCC
-* -: GND
+* S：信号输出
+* +：VCC
+* -：GND
 
-An infrared receiver is a component designed to receive infrared signals and output TTL-compatible signals. It resembles a standard plastic-packaged transistor in size and is ideal for various infrared remote control and transmission applications.
+红外接收头是一种用于接收红外信号并输出 TTL 兼容信号的元件。它的尺寸与普通塑料封装三极管相近，非常适合各种红外遥控与红外传输应用。
 
-Infrared (IR) communication is a widely used, cost-effective, and user-friendly wireless communication technology. Infrared light, with a slightly longer wavelength than visible light, is invisible to the human eye, making it perfect for wireless communication. A common modulation method used in IR communication is 38 kHz modulation.
+红外（IR）通信是一种应用广泛、成本低廉且简单易用的无线通信技术。红外光的波长略长于可见光，人眼不可见，因此非常适合用于无线通信。红外通信中常用的一种调制方式是 38 kHz 调制。
 
-* Adopted HX1838 IR Receiver Sensor, high sensitivity
-* Can be used for remote control
-* Power Supply: 3.3~5V
-* Interface: Digital
-* Modulate Frequency: 38Khz
+* 采用 HX1838 红外接收传感器，灵敏度高
+* 可用于遥控
+* 电源：3.3~5V
+* 接口：数字
+* 调制频率：38Khz
 
 
-Remote Control
+遥控器
 -------------------------
 
 |img_controller|
 
-This is a Mini thin infrared wireless remote control with 21 function buttons and a transmitting distance of up to 8 meters, which is suitable for operating a wide range of devices in a kid's room.
+这是一款迷你轻薄的红外无线遥控器，具有 21 个功能按键，发射距离最远可达 8 米，适合在儿童房里操作各种设备。
 
-* Size: 85x39x6mm
-* Remote control range: 8-10m
-* Battery: 3V button type lithium manganese battery
-* Infrared carrier frequency: 38KHz
-* Surface paste material: 0.125mm PET
-* Effective life: more than 20,000 times
+* 尺寸：85x39x6mm
+* 遥控距离：8-10m
+* 电池：3V 纽扣式锂锰电池
+* 红外载波频率：38KHz
+* 表面贴膜材质：0.125mm PET
+* 有效寿命：20000 次以上
 
 
-**Example**
+**示例**
 
-* :ref:`py_irremote` (For MicroPython User)
-* :ref:`ar_irremote` (For Arduino User)
+* :ref:`py_irremote` （适用于 MicroPython 用户）
+* :ref:`ar_irremote` （适用于 Arduino 用户）

@@ -1,24 +1,23 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Print()
+print()
 =====================
 
-The ``print()`` function prints the specified message to the screen, or other standard output device.
-The message can be a string, or any other object, the object will be converted into a string before written to the screen.
+``print()`` 函数将指定的消息输出到屏幕或其他标准输出设备。消息可以是字符串，也可以是任意其他对象，对象在写入屏幕之前会被转换为字符串。
 
-Print multiple objects:
+打印多个对象：
 
 
 
@@ -26,10 +25,9 @@ Print multiple objects:
 
     print("Welcome!", "Enjoy yourself!")
 
->>> %Run -c $EDITOR_CONTENT
-Welcome! Enjoy yourself!
+>>> %Run -c $EDITOR_CONTENT Welcome! Enjoy yourself!
 
-Print tuples:
+打印元组：
 
 
 
@@ -38,10 +36,9 @@ Print tuples:
     x = ("pear", "apple", "grape")
     print(x)
 
->>> %Run -c $EDITOR_CONTENT
-('pear', 'apple', 'grape')
+>>> %Run -c $EDITOR_CONTENT ('pear', 'apple', 'grape')
 
-Print two messages and specify the separator:
+打印两条消息并指定分隔符：
 
 
 
@@ -49,5 +46,4 @@ Print two messages and specify the separator:
 
     print("Hello", "how are you?", sep="---")
 
->>> %Run -c $EDITOR_CONTENT
-Hello---how are you?
+>>> %Run -c $EDITOR_CONTENT Hello---how are you?

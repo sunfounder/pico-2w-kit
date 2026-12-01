@@ -1,55 +1,55 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_relay:
 
-Relay
+继电器
 ==========================================
 
 |img_relay|
 
-A relay is a device that connects two or more points or devices in response to an input signal. Essentially, relays provide isolation between the controller and the device, as the device may operate on either AC or DC power. Relays are necessary because microcontrollers, which typically operate on DC, require a mechanism to interface with and control devices operating on different electrical standards.
+继电器是一种响应输入信号而将两个或多个点或设备连接起来的器件。本质上，继电器在控制器和设备之间提供隔离，因为设备可能使用交流或直流电源工作。继电器之所以必要，是因为通常使用直流电工作的微控制器需要一种机制来连接并控制使用不同电气标准的设备。
 
-Relays are particularly useful for controlling large currents or voltages with small electrical signals, making them invaluable in many applications.
+继电器特别适用于用小电信号控制大电流或大电压，因此在许多应用中不可或缺。
 
-Every relay consists of five main components:
+每个继电器都由五个主要部件组成：
 
-**Electromagnet** - It consists of an iron core wrapped with a coil of wire. When electricity flows through the coil, it generates a magnetic field, turning the core into an electromagnet.
+**电磁铁**：由绕有线圈的铁芯组成。当电流通过线圈时，会产生磁场，使铁芯变成电磁铁。
 
-**Armature** - The movable magnetic strip, known as the armature, interacts with the coil when current flows through it. The energized coil generates a magnetic field, enabling the armature to make or break connections at the normally open (N/O) or normally closed (N/C) contact points. The armature can operate with both direct current (DC) and alternating current (AC).
+**衔铁**：可移动的磁条称为衔铁，当电流通过线圈时与线圈相互作用。通电的线圈产生磁场，使衔铁在常开（N/O）或常闭（N/C）触点处接通或断开连接。衔铁可在直流（DC）和交流（AC）下工作。
 
-**Spring** - When no current flows through the electromagnet's coil, the spring pulls the armature away, preventing the circuit from being completed.
+**弹簧**：当电磁铁线圈中没有电流流过时，弹簧将衔铁拉开，防止电路接通。
 
-Set of electrical **contacts** - There are two contact points:
+一组电气 **触点**：共有两个触点：
 
--  Normally open - connected when the relay is activated, and disconnected when it is inactive.
+- 常开 - 继电器动作时接通，不动作时断开。
 
--  Normally close - not connected when the relay is activated, and connected when it is inactive.
+- 常闭 - 继电器动作时断开，不动作时接通。
 
-**Molded frame** - Relays are covered with plastic for protection.
+**模制外壳**：继电器用塑料包覆以起到保护作用。
 
-The working principle of a relay is straightforward. When power is supplied to the relay, current flows through the control coil, energizing the electromagnet. This causes the armature to be attracted to the coil, pulling the moving contact down to connect with the normally open (N/O) contact, thereby energizing the load circuit.
+继电器的工作原理很简单。当继电器通电时，电流流经控制线圈，使电磁铁励磁。这使衔铁被线圈吸引，将动触点拉下与常开（N/O）触点连接，从而使负载电路通电。
 
-To break the circuit, the process is reversed. When the power is removed, the spring pulls the moving contact back to its original position, reconnecting it with the normally closed (N/C) contact. This mechanism enables the relay to control the on/off state of a load circuit efficiently.
+要断开电路，过程则相反。当断电时，弹簧将动触点拉回原位，使其重新与常闭（N/C）触点连接。这一机制使继电器能够高效地控制负载电路的通断状态。
 
 |img_relay_sche|
 
 
-* `Relay - Wikipedia <https://en.wikipedia.org/wiki/Relay>`_
+* `继电器 - 维基百科 <https://en.wikipedia.org/wiki/Relay>`_
 
-**Example**
+**示例**
 
-* :ref:`py_relay` (For MicroPython User)
-* :ref:`py_iot_ble_relay` (For MicroPython User)
-* :ref:`ar_relay` (For Arduino User)
+* :ref:`py_relay` （适用于 MicroPython 用户）
+* :ref:`py_iot_ble_relay` （适用于 MicroPython 用户）
+* :ref:`ar_relay` （适用于 Arduino 用户）

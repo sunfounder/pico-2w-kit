@@ -1,31 +1,31 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 34: Convert HSV to RGB in Micropython
+第34课：在 MicroPython 中将 HSV 转换为 RGB
 =============================================================================
-This tutorial covers converting HSV (Hue, Saturation, Value) color values to RGB (Red, Green, Blue) values and displaying them on an RGB LED using the Raspberry Pi Pico W:
+本教程介绍如何将 HSV（色调、饱和度、明度）颜色值转换为 RGB（红、绿、蓝）值，并使用 Raspberry Pi Pico W 在 RGB LED 上显示：
 
-* **Introduction to the HSV Color Wheel**: Explains the HSV color wheel and its use for smooth color transitions, especially for visualizing temperature data.
-* **Project Setup and Goal**: Recap of the weather station project and the goal of adding RGB LED color representation for temperature.
-* **Understanding HSV to RGB Conversion**: Describes the HSV color wheel's mathematical representation, zones, and RGB conversion.
-* **Algorithm Development**: Creates a function to convert HSV to RGB values and sets up the RGB LED with PWM on the Raspberry Pi Pico W.
-* **Code Implementation**: Walkthrough of Python code for PWM control and HSV to RGB conversion, including a library function.
-* **Practical Demonstration**: Shows RGB LED color changes based on HSV, and assigns the task of integrating the LED into the weather station project.
+* **HSV 色轮简介**：讲解 HSV 色轮及其在平滑颜色过渡中的用途，尤其是用于温度数据可视化。
+* **项目设置与目标**：回顾气象站项目，以及添加 RGB LED 以用颜色表示温度的目标。
+* **理解 HSV 到 RGB 的转换**：介绍 HSV 色轮的数学表示、分区以及 RGB 转换。
+* **算法开发**：创建将 HSV 转换为 RGB 值的函数，并在 Raspberry Pi Pico W 上用 PWM 设置 RGB LED。
+* **代码实现**：逐步讲解用于 PWM 控制和 HSV 转 RGB 的 Python 代码，包括一个库函数。
+* **实际操作演示**：展示 RGB LED 随 HSV 变化的颜色，并布置将 LED 集成到气象站项目中的任务。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

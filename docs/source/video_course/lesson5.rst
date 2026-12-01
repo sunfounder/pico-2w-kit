@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 5:  Reading Analog Voltages Using a Potentiometer
+第5课：用电位器读取模拟电压
 =================================================================
 
-This tutorial covers reading analog voltages using the SunFounder Kepler Kit for Raspberry Pi Pico W:
+本教程介绍如何使用适用于 Raspberry Pi Pico W 的 SunFounder Kepler Kit 读取模拟电压：
 
-* **Analog Voltage Reading**: Importance of reading analog voltages for sensor inputs like potentiometers.
-* **Wiring Setup**: Explains connecting a potentiometer to Pico W, including ground, 3.3V, and GPIO pin 28.
-* **Code**: Write Python code to read and print analog voltage values using GPIO pins.
-* **Conversion**: Convert ADC values to voltage (0-3.3V) using a linear equation.
-* **Demonstration**: Show code reading potentiometer values and converting them to voltage.
+* **模拟电压读取**：读取模拟电压对电位器等传感器输入的重要性。
+* **接线设置**：讲解如何将电位器连接到 Pico W，包括接地、3.3V 和 GPIO28 引脚。
+* **代码**：编写 Python 代码，使用 GPIO 引脚读取并打印模拟电压值。
+* **转换**：使用线性方程将 ADC 值转换为电压（0-3.3V）。
+* **演示**：展示读取电位器数值并将其转换为电压的代码。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

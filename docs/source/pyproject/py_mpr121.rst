@@ -1,60 +1,60 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_mpr121:
 
-4.3 Electrode Keyboard
+4.3 电极键盘
 ================================
 
-In this lesson, we'll learn how to use the **MPR121 capacitive touch sensor** to create a touch-sensitive keyboard with the Raspberry Pi Pico 2 W. The MPR121 allows you to detect touch inputs on up to 12 electrodes, which can be connected to conductive materials like wires, foil, or even fruits like bananas!
+本课中，我们将学习如何使用 **MPR121 电容式触摸传感器** 配合 Raspberry Pi Pico 2 W 制作触摸键盘。MPR121 可检测最多 12 个电极上的触摸输入，这些电极可以连接到导线、铝箔，甚至香蕉等导电物体上！
 
 * :ref:`cpn_mpr121`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -63,45 +63,45 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_mpr121`
         - 1
         - 
 
-**Understanding the MPR121 Sensor**
+**认识 MPR121 传感器**
 
-The **MPR121** is a capacitive touch sensor controller that communicates via the I2C interface. It can handle up to 12 touch inputs, making it ideal for creating interactive projects with multiple touch points.
+**MPR121** 是一款通过 I2C 接口通信的电容式触摸传感器控制器，最多可处理 12 路触摸输入，非常适合制作具有多个触摸点的互动项目。
 
-The MPR121 sensor detects changes in capacitance on its electrodes. When you touch an electrode, the capacitance changes, and the sensor registers a touch.The sensor communicates this information over I2C to the Raspberry Pi Pico 2 W.
+MPR121 传感器会检测其电极上电容的变化。当你触摸某个电极时，电容发生变化，传感器便会记录到一次触摸。传感器通过 I2C 将该信息传送给 Raspberry Pi Pico 2 W。
 
-**Schematic**
+**原理图**
 
 |sch_mpr121_ar|
 
 
-**Wiring**
+**接线**
 
 |wiring_mpr121_ar|
 
-* Connect wires or conductive materials to the electrode pins (labeled **E0** to **E11**) on the MPR121.
-* You can attach the other ends of the wires to conductive objects like fruits, aluminum foil shapes, or touchpads.
+* 将导线或导电材料连接到 MPR121 上的电极引脚（标注为 **E0** 至 **E11**）。
+* 可以把导线的另一端接到导电物体上，如水果、铝箔造型或触摸板。
 
-**Wiring Diagram**
+**接线图**
 
-* Connect wires or conductive materials to the electrode pins (labeled **E0** to **E11**) on the MPR121.
-* You can attach the other ends of the wires to conductive objects like fruits, aluminum foil shapes, or touchpads.
+* 将导线或导电材料连接到 MPR121 上的电极引脚（标注为 **E0** 至 **E11**）。
+* 可以把导线的另一端接到导电物体上，如水果、铝箔造型或触摸板。
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython program to detect touch inputs on the electrodes and print out which ones are touched.
+下面我们编写一个 MicroPython 程序，检测电极上的触摸输入，并打印出哪些电极被触摸。
 
 .. note::
 
-    * Open the ``4.3_electrode_keyboard.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
-    * Here you need to use the library called ``mpr121.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``4.3_electrode_keyboard.py``，或将代码复制到 Thonny 中，然后点击 "Run" 或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+    * 这里需要使用名为 ``mpr121.py`` 的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 .. code-block:: python
     
@@ -119,30 +119,30 @@ Let's write a MicroPython program to detect touch inputs on the electrodes and p
             print(value)
         utime.sleep_ms(100)
 
-After running the program, touch the connected electrodes or conductive objects. Observe the printed output in the Thonny Shell. You should see messages indicating which electrodes are being touched.
+运行程序后，触摸已连接的电极或导电物体。观察 Thonny Shell 中打印的输出，你应该会看到提示哪些电极正被触摸的信息。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to hardware-related functions.
-   * ``mpr121``: The library to interface with the MPR121 sensor.
-   * ``utime``: Contains time-related functions for delays.
+   * ``machine``：提供对硬件相关功能的访问。
+   * ``mpr121``：用于与 MPR121 传感器通信的库。
+   * ``utime``：包含用于延时的与时间相关的函数。
 
-#. Initialize I2C Communication:
+#. 初始化 I2C 通信：
 
 
-   * ``i2c = I2C(0, sda=Pin(4), scl=Pin(5))``: Sets up I2C communication on I2C0 bus using GP4 (SDA) and GP5 (SCL).
+   * ``i2c = I2C(0, sda=Pin(4), scl=Pin(5))``：使用 GP4（SDA）和 GP5（SCL）在 I2C0 总线上建立 I2C 通信。
 
-#. Create an MPR121 Object:
+#. 创建 MPR121 对象：
 
-   * ``mpr = MPR121(i2c)``: Initializes the MPR121 sensor using the I2C communication established.
+   * ``mpr = MPR121(i2c)``：使用已建立的 I2C 通信初始化 MPR121 传感器。
 
-#. Main Loop to Detect Touch Inputs:
+#. 检测触摸输入的主循环：
 
-   * ``get_all_states()``: Returns a list of electrode numbers that are currently being touched.
-   * If any electrodes are touched, it prints out their numbers.
-   * The loop runs continuously with a short delay of 100 milliseconds.
+   * ``get_all_states()``：返回当前被触摸的电极编号列表。
+   * 如果有电极被触摸，就打印出它们的编号。
+   * 循环持续运行，每次间隔 100 毫秒的短暂延时。
 
    .. code-block:: python
 
@@ -152,23 +152,23 @@ After running the program, touch the connected electrodes or conductive objects.
                 print(value)
             time.sleep_ms(100)
 
-**Extending the Electrodes**
+**扩展电极**
 
-You can enhance your project by connecting the electrodes to various conductive materials:
+你可以将电极连接到各种导电材料，让项目更丰富：
 
-* **Fruits**: Attach wires to bananas, apples, or other fruits to turn them into touch-sensitive inputs.
-* **Foil Shapes**: Cut shapes out of aluminum foil and attach them to the electrodes.
-* **Conductive Paint**: Draw patterns with conductive ink or paint.
+* **水果**：将杜邦线接到香蕉、苹果或其他水果上，把它们变成触摸输入。
+* **锡箔造型**：用铝箔剪出各种形状，再把它们接到电极上。
+* **导电涂料**：用导电墨水或导电涂料绘制图案。
 
 .. note::
     
-    If you change the electrodes (e.g., connect different materials), you may need to reset the sensor to recalibrate the baseline values.
+    如果更换了电极（例如连接了不同材料），可能需要复位传感器以重新校准基准值。
 
-**Experimenting Further**
+**拓展实验**
 
-* Detecting a Specific Electrode:
+* 检测特定电极：
 
-  If you want to monitor a specific electrode, you can use the ``is_touched(pin)`` method, it will return True if the specified electrode (pin) is being touched; otherwise, it returns False.
+  如果你想监测某个特定电极，可以使用 ``is_touched(pin)`` 方法：如果指定的电极（引脚）正被触摸，它返回 True，否则返回 False。
 
   .. code-block:: python
   
@@ -186,12 +186,12 @@ You can enhance your project by connecting the electrodes to various conductive 
           utime.sleep(0.1)
 
 
-* **Create a Musical Instrument**: Map each electrode to a musical note and play sounds when touched.
-* **Interactive Art**: Use conductive paint to create touch-sensitive artworks.
-* **Game Controller**: Design custom touch controls for a game.
+* **制作乐器**：将每个电极映射到一个音符，触摸时播放声音。
+* **互动艺术**：使用导电漆创作对触摸敏感的艺术作品。
+* **游戏控制器**：为游戏设计自定义的触摸控制。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use the MPR121 capacitive touch sensor with the Raspberry Pi Pico 2 W to create a touch-sensitive electrode keyboard. This opens up possibilities for interactive projects that respond to touch inputs in creative ways.
+本课你学习了如何将 MPR121 电容式触摸传感器与 Raspberry Pi Pico 2 W 配合，制作触摸敏感的电极键盘。这为以创意方式响应触摸输入的交互式项目打开了更多可能。
 
 

@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 65:  Create a Servo Class and Method in MicroPython
+第 65 课：在 MicroPython 中创建舵机类与方法
 ===================================================================================
 
-This tutorial covers creating a Servo class using object-oriented programming (OOP) with the Raspberry Pi Pico W:
+本教程介绍如何通过面向对象编程（OOP）在 Raspberry Pi Pico W 上创建 Servo 类：
 
-* **Concept Overview**: Control a servo using a custom ``Servo`` class.
-* **Example Implementation**: Connect the servo to the Raspberry Pi Pico W, define the ``Servo`` class with ``__init__`` and ``pos`` methods to control position, and instantiate a servo object to move it.
-* **Homework Assignment**: Create a ``Servo`` class to set angles and control movement based on user input. Review Lesson 36 for servo details.
-* **Key Takeaways**: Learn to implement classes for hardware control, use methods to manage servo position.
+* **概念概述**：使用自定义的 ``Servo`` 类控制舵机。
+* **示例实现**：将舵机连接到 Raspberry Pi Pico W，定义包含 ``__init__`` 和 ``pos`` 方法的 ``Servo`` 类来控制位置，并实例化一个舵机对象使其运动。
+* **课后作业**：创建一个 ``Servo`` 类，根据用户输入设置角度并控制运动。舵机详情请复习第 36 课。
+* **要点总结**：学习实现用于硬件控制的类，使用方法来管理舵机位置。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_74hc_7seg:
 
-5.2 Displaying Numbers
+5.2 显示数字
 ===========================================================
 
-In this lesson, we'll learn how to use a **7-segment display** to show numbers using the Raspberry Pi Pico 2 W and a **74HC595 shift register**. The 7-segment display is a common electronic component used in devices like digital clocks, calculators, and appliances to display numerical information.
+本节课我们将学习如何使用 **七段数码管**，配合 Raspberry Pi Pico 2 W 和 **74HC595 移位寄存器** 显示数字。七段数码管是一种常见的电子元件，用于在数字时钟、计算器和家电等设备中显示数字信息。
 
-By combining the 74HC595 shift register with the 7-segment display, we can control all the segments using only a few GPIO pins on the Pico, saving valuable I/O resources for other components.
+把 74HC595 移位寄存器与七段数码管结合，只需 Pico 上少数几个 GPIO 引脚就能控制所有段，从而为其他元件节省宝贵的 I/O 资源。
 * :ref:`cpn_7_segment`
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -81,28 +81,28 @@ You can also buy them separately from the links below.
         - 1
         - |link_74hc595_buy|
 
-**Understanding the 7-Segment Display**
+**认识七段数码管**
 
-A 7-segment display consists of 7 LEDs (segments) arranged in a figure-eight pattern to display digits from 0 to 9. There's also an eighth LED for the decimal point. Each segment is labeled from **a** to **g**, and the decimal point is labeled **dp**.
+七段数码管由 7 颗按“8”字形排列的 LED（段）组成，用于显示 0 到 9 的数字。此外还有第八颗 LED 用于小数点。各段分别标记为 **a** 到 **g**，小数点标记为 **dp**。
 
-Here's the segment labeling:
+各段的标记如下：
 
 |img_7seg_cathode|
 
-In a **common cathode** 7-segment display, all the cathodes (negative sides) of the LEDs are connected together to a common ground.
+在 **共阴极** 七段数码管中，所有 LED 的阴极（负极）都连在一起接到公共地。
 
-**Schematic**
+**原理图**
 
 |sch_74hc_7seg|
 
-Here the wiring principle is basically the same as :ref:`py_74hc_led`, the only difference is that Q0-Q7 are connected to the a ~ g pins of the 7 Segment Display.
+这里的接线原理与 :ref:`py_74hc_led` 基本相同，唯一区别是 Q0-Q7 连接到七段数码管的 a ~ g 引脚。
 
-.. list-table:: Wiring
+.. list-table:: 接线图
     :widths: 15 25
     :header-rows: 1
 
     *   - 74HC595
-        - LED Segment Display
+        - LED 数码管
     *   - Q0
         - a
     *   - Q1
@@ -120,20 +120,20 @@ Here the wiring principle is basically the same as :ref:`py_74hc_led`, the only 
     *   - Q7
         - dp
 
-**Wiring**
+**接线**
 
 |wiring_74hc_7seg|
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a program that controls the 7-segment display by sending serial data to the 74HC595 shift register. The display will cycle through the numbers 0 to 9 in sequence.
+我们将编写一个程序，通过向 74HC595 移位寄存器发送串行数据来控制七段数码管。数码管将依次循环显示 0 到 9。
 
 .. note::
 
-    * You can open the file ``5.2_number_display.ino`` under the path of ``pico-2w-kit-main/arduino/5.2_number_display``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开 ``pico-2w-kit-main/arduino/5.2_number_display`` 路径下的文件 ``5.2_number_display.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 .. code-block:: arduino
 
@@ -185,16 +185,15 @@ We'll write a program that controls the 7-segment display by sending serial data
       delay(1000);
     }
 
-After uploading the code, the display should cycle through the numbers 0 to 9, showing each number for one second.
-After reaching 9, all segments should turn off for one second before starting the sequence again.
+上传代码后，数码管应循环显示 0 到 9，每个数字显示一秒。显示到 9 之后，所有段熄灭一秒，然后重新开始循环。
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining Control Pins:
+#. 定义控制引脚：
 
-   * ``DS (Data Serial Input)``: Receives serial data to be shifted into the register.
-   * ``SHCP (Shift Register Clock Input)``: Controls the shifting of data into the register.
-   * ``STCP (Storage Register Clock Input)``: Controls the latching of data from the shift register to the output pins.
+   * ``DS (Data Serial Input)``：接收要移入寄存器的串行数据。
+   * ``SHCP (Shift Register Clock Input)``：控制把数据移入寄存器。
+   * ``STCP (Storage Register Clock Input)``：控制把移位寄存器中的数据锁存到输出引脚。
 
    .. code-block:: arduino
 
@@ -202,10 +201,10 @@ After reaching 9, all segments should turn off for one second before starting th
         const int SHCP = 2;  // GPIO 2 -> SHCP (Pin 11)
         const int STCP = 1;  // GPIO 1 -> STCP (Pin 12)
 
-#. Creating Data Patterns:
+#. 创建数据模式：
 
-   * ``numArray``: An array holding the hexadecimal codes for displaying numbers 0-9 on a common cathode 7-segment display.
-   * Each hexadecimal value corresponds to the segments that need to be lit to display a particular number.
+   * ``numArray``：一个数组，保存用于在共阴极七段数码管上显示 0-9 的十六进制编码。
+   * 每个十六进制值对应显示某个数字时需要点亮的段。
 
    .. code-block:: arduino
 
@@ -222,15 +221,15 @@ After reaching 9, all segments should turn off for one second before starting th
           0x6F  // 9: 01101111
         };
 
-   Suppose that the 7-segment Display display the number "1", we need to write a high level for b, c, and write a low level for a, d, e, f, g, and dg.
+   假设七段数码管要显示数字“1”，我们需要给 b、c 写高电平，给 a、d、e、f、g 和 dg 写低电平。
 
    |img_1_segment|
 
-   That is, the binary number "00000110" needs to be written. For readability, we will use hexadecimal notation as "0x06".
+   也就是说，需要写入二进制数“00000110”。为了便于阅读，我们使用十六进制写法“0x06”。
 
-#. Setup Function:
+#. Setup 函数：
 
-   Sets the ``DS``, ``SHCP``, and ``STCP`` pins as outputs to send data to the shift register.
+   将 ``DS``、``SHCP`` 和 ``STCP`` 引脚设为输出，以便向移位寄存器发送数据。
 
    .. code-block:: arduino
 
@@ -241,21 +240,21 @@ After reaching 9, all segments should turn off for one second before starting th
           pinMode(STCP, OUTPUT);
         }
 
-#. Loop Function: The ``for`` loop cycles through each pattern in the ``numArray`` array.
+#. Loop 函数：``for`` 循环依次遍历 ``numArray`` 数组中的每个模式。
 
-   * Shifting Out Data:
+   * 移出数据：
 
-     * ``shiftOut`` sends the byte of data one bit at a time.
-     * ``MSBFIRST`` indicates that the most significant bit is sent first.
+     * ``shiftOut`` 一次发送一位数据。
+     * ``MSBFIRST`` 表示先发送最高位。
 
      .. code-block:: arduino
 
         shiftOut(DS, SHCP, MSBFIRST, numArray[num]);
 
-   * Latching Data:
+   * 锁存数据：
 
-     * Setting ``STCP`` ``LOW`` prepares the shift register for new data.
-     * After shifting out the data, setting ``STCP`` ``HIGH`` latches the data to the output pins, updating the 7-segment display.
+     * 将 ``STCP`` 置为 ``LOW``，使移位寄存器准备好接收新数据。
+     * 移出数据后，将 ``STCP`` 置为 ``HIGH``，把数据锁存到输出引脚，更新七段数码管的显示。
 
      .. code-block:: arduino
 
@@ -263,9 +262,9 @@ After reaching 9, all segments should turn off for one second before starting th
         // shiftOut(...)
         digitalWrite(STCP, HIGH);
 
-   * ``delay(500);`` adds a half-second pause between each pattern for visibility.
+   * ``delay(500);`` 在每个模式之间加入半秒停顿，便于观察。
 
-   * Turning Off All Segments: After displaying numbers 0-9, the code sends 0x00 to turn off all segments. The display remains off for one second before the loop repeats.
+   * 关闭所有段：显示完 0-9 后，代码发送 0x00 关闭所有段。数码管熄灭一秒，然后循环重复。
 
      .. code-block:: arduino
 
@@ -274,63 +273,63 @@ After reaching 9, all segments should turn off for one second before starting th
         digitalWrite(STCP, HIGH);
         delay(1000);
 
-**Troubleshooting**
+**故障排除**
 
-* No Numbers Displayed:
+* 不显示数字：
 
-  * Check all wiring connections.
-  * Ensure the 74HC595 is properly powered.
-  * Verify that the GPIO pins on the Pico are correctly connected to the shift register.
-  * Make sure the 7-segment display is connected correctly, with each segment connected through a resistor.
+  * 检查所有接线连接。
+  * 确认 74HC595 已正确供电。
+  * 确认 Pico 上的 GPIO 引脚与移位寄存器连接正确。
+  * 确认七段数码管连接正确，且每一段都经过电阻连接。
 
-* Incorrect Numbers Displayed:
+* 显示的数字不正确：
 
-  * Double-check the hexadecimal codes in numArray.
-  * Ensure that the shift register outputs are correctly connected to the corresponding segments.
+  * 仔细核对 numArray 中的十六进制编码。
+  * 确认移位寄存器的输出已正确连接到对应的段。
 
-* Flickering or Unstable Display:
+* 显示闪烁或不稳定：
 
-  * Verify that the power connections are stable.
-  * Ensure that the resistors are properly connected to limit the current to each segment.
+  * 检查电源连接是否稳定。
+  * 确认电阻已正确连接，以限制每一段的电流。
 
-**Understanding the Segment Codes**
+**理解段码**
 
-Each segment code corresponds to the segments that need to be illuminated to display a specific digit. Here's how the segments map to each digit:
+每个段码对应显示某个数字时需要点亮的段。各数字与段的对应关系如下：
 
-* **0**: Segments a, b, c, d, e, f (code 0x3F)
-* **1**: Segments b, c (code 0x06)
-* **2**: Segments a, b, g, e, d (code 0x5B)
-* **3**: Segments a, b, c, d, g (code 0x4F)
-* **4**: Segments b, c, f, g (code 0x66)
-* **5**: Segments a, c, d, f, g (code 0x6D)
-* **6**: Segments a, c, d, e, f, g (code 0x7D)
-* **7**: Segments a, b, c (code 0x07)
-* **8**: Segments a, b, c, d, e, f, g (code 0x7F)
-* **9**: Segments a, b, c, d, f, g (code 0x6F)
+* **0**：段 a、b、c、d、e、f（编码 0x3F）
+* **1**：段 b、c（编码 0x06）
+* **2**：段 a、b、g、e、d（编码 0x5B）
+* **3**：段 a、b、c、d、g（编码 0x4F）
+* **4**：段 b、c、f、g（编码 0x66）
+* **5**：段 a、c、d、f、g（编码 0x6D）
+* **6**：段 a、c、d、e、f、g（编码 0x7D）
+* **7**：段 a、b、c（编码 0x07）
+* **8**：段 a、b、c、d、e、f、g（编码 0x7F）
+* **9**：段 a、b、c、d、f、g（编码 0x6F）
 
-**Further Exploration**
+**进一步探索**
 
-* Controlling Multiple 7-Segment Displays:
+* 控制多个七段数码管：
 
-  Chain multiple 74HC595 shift registers to control additional 7-segment displays, enabling multi-digit displays.
+  级联多个 74HC595 移位寄存器来控制更多七段数码管，实现多位显示。
 
-* Implementing LED Animations:
+* 实现 LED 动画：
 
-  Create dynamic animations or scrolling text by modifying the data patterns sent to the shift register.
+  通过修改发送到移位寄存器的数据模式，创建动态动画或滚动文字。
 
-* Integrating with Sensors:
+* 与传感器集成：
 
-  Combine the 7-segment display with sensors (e.g., temperature, light) to display real-time data.
+  将七段数码管与传感器（例如温度传感器、光线传感器）结合，实时显示数据。
 
-* Building a Digital Clock:
+* 制作数字时钟：
 
-  Use multiple 7-segment displays and real-time clock modules to create a functional digital clock.
+  使用多个七段数码管和实时时钟模块，制作一个可用的数字时钟。
 
-* Adding Decimal Points and Indicators:
+* 添加小数点和指示符：
 
-  Utilize the decimal point (dp) and additional indicators (e.g., colons) for more complex displays.
+  利用小数点（dp）和额外的指示符（例如冒号）实现更复杂的显示。
 
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use the 74HC595 shift register with the Raspberry Pi Pico to control a 7-segment display. By sending serial data to the shift register, you can efficiently manage multiple outputs using just a few GPIO pins. This technique not only conserves valuable I/O resources but also opens up possibilities for expanding your projects with more LEDs, displays, or other peripherals.
+本课中，你学习了如何配合 Raspberry Pi Pico 使用 74HC595 移位寄存器控制七段数码管。通过向移位寄存器发送串行数据，你只需少量 GPIO 引脚就能高效地管理多路输出。这项技术不仅能节省宝贵的 I/O 资源，还为你扩展项目（增加更多 LED、显示屏或其他外设）提供了可能。

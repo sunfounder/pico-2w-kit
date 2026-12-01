@@ -1,67 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_motor:
 
-3.5 Controlling a Small Fan (DC Motor)
+3.5 控制小风扇（直流电机）
 =========================================
 
 
-In this lesson, we'll learn how to control a **DC motor** (like a small fan) using the 
-Raspberry Pi Pico 2 W and an **TA6586 motor driver**. The TA6586 allows us to control the 
-direction of the motor rotation—both clockwise and counterclockwise. 
-Since the DC motor requires a relatively large current, for safety reasons, 
-here we use a power module to supply power to the motor.
+本课我们将学习如何使用 Raspberry Pi Pico 2 W 和 **TA6586 电机驱动** 来控制 **直流电机** （例如小风扇）。TA6586 可以让我们控制电机的旋转方向——顺时针和逆时针。由于直流电机需要较大的电流，为了安全起见，这里我们使用电源模块为电机供电。
 
 * :ref:`cpn_motor`
 * :ref:`cpn_ta6586`
 * :ref:`cpn_power_module`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -70,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_ta6586`
@@ -85,36 +81,36 @@ You can also buy them separately from the links below.
         - 1
         -  
     *   - 8
-        - Power Pack
+        - 电池盒
         - 1
         -   
 
 
 
-**Schematic**
+**原理图**
 
 |sch_motor|
 
 
 
-**Wiring**
+**接线**
 
 .. note::
 
-    * Since DC motors require a high current, we use a Li-po Charger module to power the motor here for safety reasons.
-    * Make sure your Li-po Charger Module is connected as shown in the diagram. Otherwise, a short circuit will likely damage your Power Pack and circuitry.
+    * 由于直流电机需要较大的电流，为了安全起见，这里我们使用锂电池充电模块为电机供电。
+    * 请确保锂电池充电模块按图示连接。否则短路很可能损坏你的电源组件和电路。
 
 
 |wiring_motor|
 
 
-**Code**
+**代码**
 
 .. note::
 
-    * Open the ``3.5_small_fan.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``3.5_small_fan.py``，或将代码复制到 Thonny 中，然后点击 "Run" 或按 F5。
 
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -147,29 +143,29 @@ You can also buy them separately from the links below.
         utime.sleep(1)
 
 
-Once the program is running, the motor will rotate back and forth in a regular pattern.
+程序运行后，电机会按固定规律来回转动。
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Initialize the Pins:
+#. 初始化引脚：
 
-   ``motor1A`` and ``motor2A`` are connected to GP14 and GP15, controlling the direction of the motor.
+   ``motor1A`` 和 ``motor2A`` 分别连接到 GP14 和 GP15，用于控制电机的方向。
 
    .. code-block:: python
 
      motor1A = machine.Pin(14, machine.Pin.OUT)
      motor2A = machine.Pin(15, machine.Pin.OUT)
 
-#. Define Functions:
+#. 定义函数：
 
-   * ``rotate_clockwise()``: Sets ``motor1A`` high and ``motor2A`` low to rotate the motor clockwise.
-   * ``rotate_counterclockwise()``: Sets ``motor1A`` low and ``motor2A`` high to rotate counterclockwise.
-   * ``stop_motor()``: Sets both ``motor1A`` and ``motor2A`` low to stop the motor.
+   * ``rotate_clockwise()``：将 ``motor1A`` 置高、``motor2A`` 置低，使电机顺时针转动。
+   * ``rotate_counterclockwise()``：将 ``motor1A`` 置低、``motor2A`` 置高，使电机逆时针转动。
+   * ``stop_motor()``：将 ``motor1A`` 和 ``motor2A`` 都置低，使电机停止。
 
-#. Main Loop:
+#. 主循环：
 
-   The motor rotates clockwise, stops, rotates counterclockwise, and stops again, each for one second, repeatedly.
+   电机会顺时针转动、停止、逆时针转动、再停止，每一步持续一秒，如此反复。
 
    .. code-block:: python
 
@@ -183,24 +179,24 @@ Once the program is running, the motor will rotate back and forth in a regular p
         stopMotor()
         utime.sleep(1)
 
-**Troubleshooting Tips**
+**故障排除提示**
 
-* Motor Keeps Spinning After Stopping the Script:
+* 停止脚本后电机仍在转动：
 
-  If the motor continues to run after stopping the program, you may need to reset the Pico. Use a wire or a button to momentarily connect the RUN pin to GND, which resets the Pico.
+  如果停止程序后电机仍在运转，可能需要复位 Pico。用一根导线或按键将 RUN 引脚短暂连接到 GND，即可复位 Pico。
 
   |wiring_run_reset|
 
-* Pico Disconnects or Becomes Unresponsive:
+* Pico 断开连接或无响应：
 
-  The motor may draw too much current, causing voltage fluctuations. Ensure you're using a separate power supply for the motor and that all grounds are connected.
+  电机可能消耗过多电流，导致电压波动。请确保为电机使用独立的电源，并确保所有地线都已连接。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control a DC motor using the TA6586 motor driver and the Raspberry Pi Pico 2 W. You can now control the motor's direction and create projects like a small fan or a motorized device.
+本课你学习了如何使用 TA6586 电机驱动和 Raspberry Pi Pico 2 W 控制直流电机。现在你可以控制电机的转动方向，并制作小风扇或电动装置等项目。
 
-**Next Steps**
+**下一步**
 
-* **Speed Control**: Try using PWM (Pulse Width Modulation) to control the speed of the motor by connecting the EN1 pin to a PWM-capable GPIO pin.
-* **Control Multiple Motors**: Use the other channels of the TA6586 to control additional motors.
-* **Sensor Integration**: Incorporate sensors to control the motor based on input (e.g., temperature, light).
+* **速度控制**：尝试使用 PWM（脉宽调制）控制电机转速，将 EN1 引脚连接到一个支持 PWM 的 GPIO 引脚。
+* **控制多个电机**：使用 TA6586 的其他通道控制更多电机。
+* **集成传感器**：接入传感器，根据输入（例如温度、光照）控制电机。

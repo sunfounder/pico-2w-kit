@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 24:  Power Portable Projects with Power Pack
+第 24 课：用电池盒为便携项目供电
 =============================================================================
 
-This tutorial covers powering a Raspberry Pi Pico W project with a Power Pack, making the project portable:
+本教程介绍用电池盒为 Raspberry Pi Pico W 项目供电，让项目变得便携：
 
-* **Introduction**: Introduces the tutorial and goal of making the DHT-11 sensor project portable.
-* **Library Installation**: Guides on installing the LCD 1602 library.
-* **Code Explanation**: Saves the program as ``main.py`` for automatic startup.
-* **Powering the Project with a Power Pack**: Connects the Power Pack and adjusts LCD power to 3.7V.
-* **Adjustments and Demonstration**: Adjusts LCD contrast and verifies the project on Power Pack power.
-* **Conclusion and Next Steps**: Prepares for future Lessons with OLED display.
-* **Homework and Final Notes**: Encourages ordering the OLED display and sharing the video.
+* **简介**：介绍本教程以及让 DHT-11 传感器项目变得便携的目标。
+* **库安装**：指导安装 LCD 1602 库。
+* **代码解析**：将程序保存为 ``main.py`` 以便自动启动。
+* **用电池盒为项目供电**：连接电池盒，并将 LCD 供电调整为 3.7V。
+* **调整与演示**：调整 LCD 对比度，并验证项目在电池盒供电下的运行情况。
+* **小结与后续步骤**：为后续使用 OLED 显示屏的课程做准备。
+* **作业与最后说明**：鼓励订购 OLED 显示屏并分享视频。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

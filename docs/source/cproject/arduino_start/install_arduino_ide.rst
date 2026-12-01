@@ -1,72 +1,72 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _install_arduino:
 
-1.1 Install Arduino IDE(Important)
+1.1 安装 Arduino IDE（重要）
 ======================================
 
-The Arduino IDE, known as Arduino Integrated Development Environment, provides all the software support needed to complete an Arduino project. It is a programming software specifically designed for Arduino, provided by the Arduino team, that allows us to write programs and upload them to the Arduino board. 
+Arduino IDE 即 Arduino 集成开发环境（Arduino Integrated Development Environment），提供完成 Arduino 项目所需的全部软件支持。它是由 Arduino 团队提供的、专为 Arduino 设计的编程软件，让我们可以编写程序并上传到 Arduino 开发板。
 
-The Arduino IDE 2.0 is an open-source project. It is a big step from its sturdy predecessor, Arduino IDE 1.x, and comes with revamped UI, improved board & library manager, debugger, autocomplete feature and much more.
+Arduino IDE 2.0 是一个开源项目。相比稳定可靠的前代 Arduino IDE 1.x，它是一次重大升级，带来了全新的界面、改进的开发板与库管理器、调试器、自动补全等功能。
 
-In this tutorial, we will show how to download and install the Arduino IDE 2.0 on your Windows, Mac, or Linux computer.
+本教程将介绍如何在 Windows、Mac 或 Linux 计算机上下载并安装 Arduino IDE 2.0。
 
-Requirements
+准备工作
 -------------------
 
-* Windows - Win 10 and newer, 64 bits
-* Linux - 64 bits
-* Mac OS X - Version 10.14: "Mojave" or newer, 64 bits
+* Windows - Win 10 及更新版本，64 位
+* Linux - 64 位
+* Mac OS X - 版本 10.14：“Mojave” 或更新版本，64 位
 
-Download the Arduino IDE 2.0
+下载 Arduino IDE 2.0
 -------------------------------
 
-#. Visit |link_download_arduino| page.
+#. 访问 |link_download_arduino| 页面。
 
-#. Download the IDE for your OS version.
+#. 下载适用于你所使用操作系统的 IDE。
 
     .. image:: img/sp_001.png
 
-Installation
+安装
 ------------------------------
 
 Windows
 ^^^^^^^^^^^^^
 
-#. Double click the ``arduino-ide_xxxx.exe`` file to run the downloaded file.
+#. 双击下载好的 ``arduino-ide_xxxx.exe`` 文件运行它。
 
-#. Read the License Agreement and agree it.
+#. 阅读许可协议并同意。
 
     .. image:: img/sp_002.png
 
-#. Choose installation options.
+#. 选择安装选项。
 
     .. image:: img/sp_003.png
 
-#. Choose install location. It is recommended that the software be installed on a drive other than the system drive.
+#. 选择安装位置。建议将软件安装在系统盘以外的磁盘上。
 
     .. image:: img/sp_004.png
 
-#. Then Finish. 
+#. 然后完成。
 
     .. image:: img/sp_005.png
 
 macOS
 ^^^^^^^^^^^^^^^^
 
-Double click on the downloaded ``arduino_ide_xxxx.dmg`` file and follow the instructions to copy the **Arduino IDE.app** to the **Applications** folder, you will see the Arduino IDE installed successfully after a few seconds.
+双击下载好的 ``arduino_ide_xxxx.dmg`` 文件，按提示将 **Arduino IDE.app** 拷贝到 **Applications** 文件夹，几秒后即可看到 Arduino IDE 安装成功。
 
 .. image:: img/macos_install_ide.png
     :width: 800
@@ -74,24 +74,24 @@ Double click on the downloaded ``arduino_ide_xxxx.dmg`` file and follow the inst
 Linux
 ^^^^^^^^^^^^
 
-For the tutorial on installing the Arduino IDE 2.0 on a Linux system, please refer to: https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing#linux
+在 Linux 系统上安装 Arduino IDE 2.0 的教程请参考：https://docs.arduino.cc/software/ide-v2/tutorials/getting-started/ide-v2-downloading-and-installing#linux
 
 
-Open the IDE
+打开 IDE
 --------------
 
-#. When you first open Arduino IDE 2.0, it automatically installs the Arduino AVR Boards, built-in libraries, and other required files.
+#. 首次打开 Arduino IDE 2.0 时，它会自动安装 Arduino AVR Boards、内置库以及其他必需的文件。
 
     .. image:: img/sp_901.png
 
-#. In addition, your firewall or security center may pop up a few times asking you if you want to install some device driver. Please install all of them.
+#. 此外，防火墙或安全中心可能会多次弹窗，询问是否要安装某些设备驱动。请全部安装。
 
     .. image:: img/sp_104.png
 
-#. Now your Arduino IDE is ready!
+#. 现在你的 Arduino IDE 已准备就绪！
 
     .. note::
-        In the event that some installations didn't work due to network issues or other reasons, you can reopen the Arduino IDE and it will finish the rest of the installation. The Output window will not automatically open after all installations are complete unless you click Verify or Upload.
+        如果因网络问题或其他原因导致部分安装未成功，可以重新打开 Arduino IDE，它会完成剩余的安装。所有安装完成后，输出窗口不会自动打开，除非你点击 Verify 或 Upload。
 
 
 

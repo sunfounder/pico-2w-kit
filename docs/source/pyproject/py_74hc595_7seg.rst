@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_74hc_7seg:
 
-5.2 Displaying Numbers
+5.2 显示数字
 ========================
 
-In this lesson, we'll learn how to use a **7-segment display** to show numbers using the Raspberry Pi Pico 2 W and a **74HC595 shift register**. The 7-segment display is a common electronic component used in devices like digital clocks, calculators, and appliances to display numerical information.
+本节课我们将学习如何使用 **七段数码管**，配合 Raspberry Pi Pico 2 W 和 **74HC595 移位寄存器** 显示数字。七段数码管是一种常见的电子元件，用于在数字时钟、计算器和家电等设备中显示数字信息。
 
-By combining the 74HC595 shift register with the 7-segment display, we can control all the segments using only a few GPIO pins on the Pico, saving valuable I/O resources for other components.
+把 74HC595 移位寄存器与七段数码管结合，只需 Pico 上少数几个 GPIO 引脚就能控制所有段，从而为其他元件节省宝贵的 I/O 资源。
 
 * :ref:`cpn_7_segment`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -81,29 +81,29 @@ You can also buy them separately from the links below.
         - 1
         - |link_74hc595_buy|
 
-**Understanding the 7-Segment Display**
+**认识七段数码管**
 
-A 7-segment display consists of 7 LEDs (segments) arranged in a figure-eight pattern to display digits from 0 to 9. There's also an eighth LED for the decimal point. Each segment is labeled from **a** to **g**, and the decimal point is labeled **dp**.
+七段数码管由 7 颗按“8”字形排列的 LED（段）组成，用于显示 0 到 9 的数字。此外还有第八颗 LED 用于小数点。各段分别标记为 **a** 到 **g**，小数点标记为 **dp**。
 
-Here's the segment labeling:
+各段的标记如下：
 
 |img_7seg_cathode|
 
-In a **common cathode** 7-segment display, all the cathodes (negative sides) of the LEDs are connected together to a common ground.
+在 **共阴极** 七段数码管中，所有 LED 的阴极（负极）都连在一起接到公共地。
 
 
-**Schematic**
+**原理图**
 
 |sch_74hc_7seg|
 
-Here the wiring principle is basically the same as :ref:`py_74hc_led`, the only difference is that Q0-Q7 are connected to the a ~ g pins of the 7 Segment Display.
+这里的接线原理与 :ref:`py_74hc_led` 基本相同，唯一区别是 Q0-Q7 连接到七段数码管的 a ~ g 引脚。
 
-.. list-table:: Wiring
+.. list-table:: 接线图
     :widths: 15 25
     :header-rows: 1
 
     *   - :ref:`cpn_74hc595`
-        - :ref:`cpn_led` Segment Display
+        - :ref:`cpn_led` 数码管
     *   - Q0
         - a
     *   - Q1
@@ -121,7 +121,7 @@ Here the wiring principle is basically the same as :ref:`py_74hc_led`, the only 
     *   - Q7
         - dp
 
-**Wiring**
+**接线**
 
 .. 1. Connect 3V3 and GND of Pico 2 W to the power bus of the breadboard.
 .. #. Insert 74HC595 across the middle gap into the breadboard.
@@ -137,14 +137,14 @@ Here the wiring principle is basically the same as :ref:`py_74hc_led`, the only 
 
 
 
-**Writing the Code**
+**编写代码**
 
-Let's write a MicroPython program to display digits from 0 to 9 on the 7-segment display.
+让我们编写一个 MicroPython 程序，在七段数码管上显示 0 到 9 的数字。
 
 .. note::
 
-    * Open the ``5.2_number_display.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 打开 ``pico-2w-kit-main/micropython`` 中的 ``5.2_number_display.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -186,18 +186,18 @@ Let's write a MicroPython program to display digits from 0 to 9 on the 7-segment
             shift_out(SEGMENT_CODES[num])
             utime.sleep(0.5)
 
-When you run this code, the 7-segment display will sequentially display the digits 0 to 9, changing every 0.5 seconds. This creates a looping counting effect where the numbers increment one by one, and after reaching 9, the display returns to 0 and repeats the cycle continuously.
+运行这段代码后，七段数码管将依次显示 0 到 9 的数字，每 0.5 秒变化一次。这会产生循环计数的效果，数字逐个递增，到达 9 之后显示回到 0 并不断重复。
 
-**Explanation of the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to GPIO pins and hardware functions.
-   * ``utime``: Contains time-related functions for delays.
+   * ``machine``：提供对 GPIO 引脚和硬件功能的访问。
+   * ``utime``：包含用于延时的与时间相关的函数。
 
-#. Define Segment Codes:
+#. 定义段码：
 
-   Each entry corresponds to the segments that need to be lit to display a digit. The values are in hexadecimal format for readability.
+   每个条目对应显示一个数字需要点亮的段。为了便于阅读，这些值采用十六进制格式。
    
    .. code-block:: python
 
@@ -214,16 +214,16 @@ When you run this code, the 7-segment display will sequentially display the digi
           0x6F   # 9
       ]
 
-   Suppose that the 7-segment Display display the number "1", we need to write a high level for b, c, and write a low level for a, d, e, f, g, and dg.
+   假设七段数码管要显示数字“1”，我们需要给 b、c 写高电平，给 a、d、e、f、g 和 dg 写低电平。
 
    |img_1_segment|
 
-   That is, the binary number "00000110" needs to be written. For readability, we will use hexadecimal notation as "0x06".
+   也就是说，需要写入二进制数“00000110”。为了便于阅读，我们使用十六进制写法“0x06”。
 
 
-#. Initialize Control Pins:
+#. 初始化控制引脚：
 
-   Assigns the Pico's GPIO pins to control the 74HC595.
+   分配 Pico 的 GPIO 引脚来控制 74HC595。
 
    .. code-block:: python
 
@@ -232,11 +232,11 @@ When you run this code, the 7-segment display will sequentially display the digi
       SRCLK = machine.Pin(2, machine.Pin.OUT)
 
 
-#. Define the ``shift_out`` Function:
+#. 定义 ``shift_out`` 函数：
 
-   * Sends 8 bits of data to the 74HC595.
-   * Shifts out the data starting from the most significant bit (MSB).
-   * Pulses the shift and register clocks appropriately.
+   * 向 74HC595 发送 8 位数据。
+   * 从最高有效位（MSB）开始移出数据。
+   * 适当地产生移位时钟和寄存器时钟脉冲。
 
    .. code-block:: python
 
@@ -249,11 +249,11 @@ When you run this code, the 7-segment display will sequentially display the digi
                 SRCLK.high()
             RCLK.high()
 
-#. Main Loop to Display Numbers:
+#. 显示数字的主循环：
 
-   * Iterates through the numbers 0 to 9.
-   * Calls shift_out with the corresponding segment code.
-   * Adds a delay of 0.5 seconds between each number.
+   * 遍历 0 到 9 的数字。
+   * 使用相应的段码调用 shift_out。
+   * 在每个数字之间添加 0.5 秒的延时。
 
    .. code-block:: python
 
@@ -263,36 +263,36 @@ When you run this code, the 7-segment display will sequentially display the digi
                 utime.sleep(0.5)
 
 
-**Understanding the Segment Codes**
+**理解段码**
 
-Each segment code corresponds to the segments that need to be illuminated to display a specific digit. Here's how the segments map to each digit:
+每个段码对应显示某个数字时需要点亮的段。各数字与段的对应关系如下：
 
-* **0**: Segments a, b, c, d, e, f (code 0x3F)
-* **1**: Segments b, c (code 0x06)
-* **2**: Segments a, b, g, e, d (code 0x5B)
-* **3**: Segments a, b, c, d, g (code 0x4F)
-* **4**: Segments b, c, f, g (code 0x66)
-* **5**: Segments a, c, d, f, g (code 0x6D)
-* **6**: Segments a, c, d, e, f, g (code 0x7D)
-* **7**: Segments a, b, c (code 0x07)
-* **8**: Segments a, b, c, d, e, f, g (code 0x7F)
-* **9**: Segments a, b, c, d, f, g (code 0x6F)
+* **0**：段 a、b、c、d、e、f（编码 0x3F）
+* **1**：段 b、c（编码 0x06）
+* **2**：段 a、b、g、e、d（编码 0x5B）
+* **3**：段 a、b、c、d、g（编码 0x4F）
+* **4**：段 b、c、f、g（编码 0x66）
+* **5**：段 a、c、d、f、g（编码 0x6D）
+* **6**：段 a、c、d、e、f、g（编码 0x7D）
+* **7**：段 a、b、c（编码 0x07）
+* **8**：段 a、b、c、d、e、f、g（编码 0x7F）
+* **9**：段 a、b、c、d、f、g（编码 0x6F）
 
-**Experimenting Further**
+**拓展实验**
 
-* Display Hexadecimal Characters:
+* 显示十六进制字符：
 
-  Extend the ``SEGMENT_CODES`` list to include letters A-F for hexadecimal representation. For example, to display 'A', the segment code is 0x77.
+  扩展 ``SEGMENT_CODES`` 列表以包含字母 A-F，用于十六进制表示。例如，要显示 'A'，段码为 0x77。
 
-* Create a Counter:
+* 创建计数器：
 
-  Modify the code to create an up-counter or down-counter. Use button inputs to increment or decrement the displayed number.
+  修改代码以创建加法计数器或减法计数器。使用按键输入递增或递减显示的数字。
 
-* Control Multiple Displays:
+* 控制多个数码管：
 
-  Use additional 74HC595 shift registers to control multiple 7-segment displays. Implement multiplexing to manage multiple displays with minimal GPIO usage.
+  使用额外的 74HC595 移位寄存器控制多个七段数码管。实现多路复用，以最少的 GPIO 占用管理多个数码管。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use a 7-segment display with a 74HC595 shift register to display numbers using the Raspberry Pi Pico 2 W. By understanding how to control each segment through binary codes and utilizing the shift register, you can efficiently manage multiple outputs with limited GPIO pins.
+本课中，你学习了如何使用七段数码管配合 74HC595 移位寄存器，基于 Raspberry Pi Pico 2 W 显示数字。通过理解如何用二进制代码控制每一段，并利用移位寄存器，你可以在有限的 GPIO 引脚下高效地管理多个输出。
 

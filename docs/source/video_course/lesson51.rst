@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 51: Ultimate Pitch and Roll Gadget Using the MPU6050
+第51课：用 MPU6050 打造终极俯仰角与横滚角小工具
 =============================================================================
-This tutorial covers creating a precise tilt meter using the MPU6050 sensor and Raspberry Pi Pico W:
+本教程介绍如何使用 MPU6050 传感器和 Raspberry Pi Pico W 制作精确的倾角仪：
 
-* **Setup**: Connect the MPU6050 and OLED 1306 to the Raspberry Pi Pico W.
-* **Challenges**: Accelerometer data is noisy, and gyroscope data drifts over time.
-* **Solution**: Use a complementary filter to combine accelerometer and gyroscope data, with error correction for steady state errors.
-* **Implementation**: Initialize sensors and OLED. Collect and filter data, displaying tilt as both a bubble level and degree readout on the OLED.
-* **Demonstration**: Test for stable pitch and roll readings, with portable Power Pack-powered operation.
-* **Additional Improvements**: Consider wireless monitoring or creating a 3D-printed case for portability.
+* **设置**：将 MPU6050 和 OLED 1306 连接到 Raspberry Pi Pico W。
+* **难点**：加速度计数据噪声较大，陀螺仪数据会随时间漂移。
+* **解决方案**：使用互补滤波器融合加速度计和陀螺仪数据，并针对稳态误差进行误差校正。
+* **实现**：初始化传感器和 OLED。采集并滤波数据，在 OLED 上以气泡水平仪和角度数值两种方式显示倾角。
+* **演示**：测试俯仰角和横滚角读数是否稳定，并以电池盒供电实现便携运行。
+* **进一步改进**：可以考虑无线监测，或制作 3D 打印外壳以便携带。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

@@ -1,86 +1,86 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_fade:
 
-2.3 Fading LED
+2.3 LED 呼吸灯
 ========================
 
-In this lesson, we'll learn how to control the brightness of an LED using Pulse Width Modulation (PWM) on the Raspberry Pi Pico 2 W. This is a fundamental technique in electronics that allows us to control devices like LEDs and motors with varying intensities.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 上的脉宽调制（PWM）控制 LED 的亮度。这是电子学中的一项基本技术，可以让我们以不同的强度控制 LED、电机等设备。
 
-**What is PWM?**
+**什么是 PWM？**
 
-**Pulse Width Modulation (PWM)** is a method of controlling the amount of power delivered to an electronic device by cycling the power on and off at a high frequency. The "width" of the pulse (the duration it stays on) determines how much power the device receives.
+**脉宽调制（PWM）** 是一种通过以高频不断开启和关闭电源来控制输送到电子设备功率大小的方法。脉冲的“宽度”（即保持开启的时间）决定了设备获得的功率大小。
 
 |img_pwm_duty_cycle|
 
-* **Duty Cycle**: The percentage of one period in which a signal is active. A 100% duty cycle means the signal is always on, and 0% means it's always off.
-* **Frequency**: How often the signal cycles on and off per second.
+* **占空比**：信号在一个周期内处于有效状态所占的百分比。占空比 100% 表示信号始终开启，0% 表示始终关闭。
+* **频率**：信号每秒开启和关闭的次数。
 
-By adjusting the duty cycle, we can simulate analog output using digital signals. For example, if we rapidly turn an LED on and off, our eyes perceive varying brightness levels depending on how long the LED stays on during each cycle.
+通过调节占空比，我们可以用数字信号模拟模拟输出。例如，如果我们快速地开启和关闭 LED，人眼就会根据每个周期中 LED 保持点亮的时间长短感知到不同的亮度。
 
-**Why Use PWM?**
+**为什么要使用 PWM？**
 
-* **LED Brightness Control**: Smoothly adjust the brightness of LEDs.
-* **Motor Speed Control**: Control the speed of DC motors.
-* **Efficiency**: PWM is more efficient than using variable resistors because it reduces energy loss in the form of heat.
+* **LED 亮度控制**：平滑地调节 LED 的亮度。
+* **电机调速**：控制直流电机的转速。
+* **效率**：PWM 比使用可变电阻更高效，因为它减少了以热量形式损耗的能量。
 
-**Understanding PWM on the Raspberry Pi Pico 2 W**
+**了解 Raspberry Pi Pico 2 W 上的 PWM**
 
-The Raspberry Pi Pico 2 W has PWM capabilities on all its GPIO pins, but it actually has 8 PWM slices (from PWM0 to PWM7), each with two channels (A and B), giving a total of 16 independent PWM outputs.
+Raspberry Pi Pico 2 W 的所有 GPIO 引脚都支持 PWM，但它实际上有 8 个 PWM 切片（PWM0 到 PWM7），每个切片有两个通道（A 和 B），总共提供 16 路独立的 PWM 输出。
 
 |pin_pwm|
 
 .. note::
-     Pins sharing the same PWM slice (like GP0 and GP16) cannot have different frequencies but can have different duty cycles.
+     共用同一个 PWM 切片的引脚（如 GP0 和 GP16）不能设置不同的频率，但可以设置不同的占空比。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -89,7 +89,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -100,23 +100,23 @@ You can also buy them separately from the links below.
         - 1
         - |link_led_buy|
 
-**Circuit Diagram**
+**电路图**
 
 |sch_led|
 
-**Wiring Diagram**
+**接线图**
 
 |wiring_led|
 
 
-**Writing the Code**
+**编写代码**
 
 
 .. note::
 
-  * Open the ``2.3_fading_led.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+  * 打开 ``2.3_fading_led.py`` （位于 ``pico-2w-kit-main/micropython``），或将代码复制到 Thonny 中，然后点击“运行”或按 F5。
   
-  * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+  * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
   
 
 
@@ -138,44 +138,44 @@ You can also buy them separately from the links below.
     led.duty_u16(0)
 
 
-When the code is running, the LED connected to pin GP15 will gradually increase in brightness from off to full brightness.
+运行代码后，连接到 GP15 引脚的 LED 将从熄灭逐渐变亮，直至最亮。
 
 
-**Understanding the Code**
+**代码解析**
 
-* Import Libraries:
+* 导入库：
 
-  * ``machine``: Provides access to the hardware components.
-  * ``utime``: Allows us to add delays.
+  * ``machine``：提供对硬件组件的访问。
+  * ``utime``：让我们可以添加延时。
 
-* Set Up PWM:
+* 设置 PWM：
 
-  * ``machine.PWM(machine.Pin(15))``: Initializes PWM on GP15.
-  * ``led.freq(1000)``: Sets the PWM frequency to 1000Hz (1ms per cycle).
+  * ``machine.PWM(machine.Pin(15))``：在 GP15 上初始化 PWM。
+  * ``led.freq(1000)``：将 PWM 频率设为 1000Hz（每个周期 1ms）。
 
-* Adjust Duty Cycle:
+* 调整占空比：
 
-  * ``for duty in range(0, 65536, 64)``: Loops from 0 to 65535 in steps of 64.
-  * ``led.duty_u16(duty)``: Sets the duty cycle. The ``duty_u16`` function accepts a 16-bit value (0 to 65535), where 0 is 0% and 65535 is 100% duty cycle.
-  * ``utime.sleep(0.01)``: Adds a small delay so the change in brightness is perceptible.
+  * ``for duty in range(0, 65536, 64)``：从 0 到 65535 以 64 为步长循环。
+  * ``led.duty_u16(duty)``：设置占空比。 ``duty_u16`` 函数接受 16 位值（0 到 65535），其中 0 表示 0% 占空比，65535 表示 100% 占空比。
+  * ``utime.sleep(0.01)``：添加一个很小的延时，使亮度的变化可以被感知到。
 
-* Turn Off the LED:
+* 关闭 LED：
 
-  * ``led.duty_u16(0)``: Sets the duty cycle to 0%, turning off the LED.
+  * ``led.duty_u16(0)``：将占空比设为 0%，关闭 LED。
 
 
-**Experimenting Further**
+**拓展实验**
 
-* **Fade In and Out**: Modify the code to make the LED fade in and then fade out.
-* **Change Speed**: Adjust the ``utime.sleep()`` value to change how quickly the brightness changes.
-* **Different Frequencies**: Try different PWM frequencies using ``led.freq()`` to see how it affects the LED.
+* **淡入与淡出**：修改代码，让 LED 先淡入再淡出。
+* **改变速度**：调整 ``utime.sleep()`` 的值，以改变亮度变化的快慢。
+* **不同频率**：使用 ``led.freq()`` 尝试不同的 PWM 频率，观察它对 LED 的影响。
 
-**Conclusion**
+**小结**
 
-PWM is a powerful technique for controlling devices that require analog-like inputs using digital outputs. Understanding PWM opens up possibilities for more complex projects like motor control, audio signal generation, and more.
+PWM 是一项强大的技术，可以用数字输出控制需要类模拟输入的设备。理解 PWM 为你打开制作电机控制、音频信号生成等更复杂项目的可能性。
 
-By mastering the basics of PWM on the Raspberry Pi Pico 2 W, you're well on your way to creating more advanced electronics projects.
+掌握了 Raspberry Pi Pico 2 W 上 PWM 的基础知识，你就向制作更高级的电子项目迈出了坚实的一步。
 
-**References**
+**参考资料**
 
 * |link_mpython_pwm|

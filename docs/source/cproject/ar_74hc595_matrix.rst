@@ -1,153 +1,173 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_74hc_788bs:
 
 
-5.4 Displaying Graphics on an 8x8 LED Matrix
+5.4 在 8x8 LED 点阵上显示图形
 ===================================================================
 
-In this lesson, we'll learn how to control an **8x8 LED matrix** using the Raspberry Pi Pico 2 W and two **74HC595 shift registers**. We'll display patterns and simple graphics by controlling individual LEDs on the matrix.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 和两个 **74HC595 移位寄存器** 控制 **8x8 LED 点阵**。我们将通过控制点阵上的单个 LED 来显示图案和简单的图形。
 
 * :ref:`cpn_dot_matrix`
 * :ref:`cpn_74hc595`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
-        - 
+        -
     *   - 3
         - :ref:`cpn_breadboard`
         - 1
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_dot_matrix`
         - 1
-        - 
+        -
     *   - 6
         - :ref:`cpn_74hc595`
         - 2
         - |link_74hc595_buy|
 
 
-**Understanding the 8x8 LED Matrix**
+**认识 8x8 LED 点阵**
 
-An 8x8 LED matrix consists of 64 LEDs arranged in 8 rows and 8 columns. Each LED can be individually controlled by applying voltage across its row and column. By controlling the current through each pair of rows and columns, we can control each LED to display characters or patterns.
+8x8 LED 点阵由 64 个 LED 组成，排列成 8 行 8 列。每个 LED 都可以通过在其行和列上施加电压来单独控制。通过控制每一对行、列中的电流，我们就能控制每个 LED 显示字符或图案。
 
-In this setup, we'll use two 74HC595 shift registers to control the rows and columns of the LED matrix, effectively expanding the number of outputs from the Raspberry Pi Pico 2 while using only a few GPIO pins.
+在本搭建中，我们将使用两个 74HC595 移位寄存器控制 LED 点阵的行和列，从而在只使用少量 GPIO 引脚的情况下有效扩展 Raspberry Pi Pico 2 的输出数量。
 
-**Schematic**
+**原理图**
 
 |sch_ledmatrix|
 
-The 8x8 LED dot matrix is controlled by two **74HC595** shift registers: one controls the rows, and the other controls the columns. These two chips share the Pico's GPIO pins **GP18**, **GP19**, and **GP20**, greatly conserving the Pico's I/O ports.
+8x8 LED 点阵由两个 **74HC595** 移位寄存器控制：一个控制行，另一个控制列。这两个芯片共用 Pico 的 GPIO 引脚 **GP18**、**GP19** 和 **GP20**，大大节省了 Pico 的 I/O 端口。
 
-The Pico outputs a 16-bit binary number at a time. The first 8 bits are sent to the 74HC595 controlling the rows, and the last 8 bits are sent to the 74HC595 controlling the columns. This allows the dot matrix to display specific patterns.
+Pico 每次输出一个 16 位二进制数。前 8 位发送到控制行的 74HC595，后 8 位发送到控制列的 74HC595。这样点阵就能显示特定的图案。
 
-**Q7' (Pin 9)**: This serial data output pin of the first 74HC595 connects to the **DS (Pin 14)** of the second 74HC595, enabling you to chain multiple 74HC595 chips together.
+**Q7'（引脚 9）**：第一个 74HC595 的串行数据输出引脚，连接到第二个 74HC595 的 **DS（引脚 14）**，从而可以将多个 74HC595 芯片级联起来。
 
-**Wiring**
+**接线**
 
-Building the circuit can be complex, so let's proceed step by step.
+搭建电路可能比较复杂，让我们一步一步来。
 
-**Step 1:**  First, insert the Pico 2 W, the LED dot matrix
-and two 74HC595 chips into breadboard. Connect the 3.3V and GND of the
-Pico 2 W to holes on the two sides of the board, then hook up pin16 and
-10 of the two 74HC595 chips to VCC, pin 13 and pin 8 to GND.
+**步骤 1：** 首先，将 Pico 2 W、LED 点阵和两个 74HC595 芯片插入面包板。将 Pico 2 W 的 3.3V 和 GND 接到面包板两侧的孔上，然后把两个 74HC595 芯片的引脚 16 和 10 接到 VCC，引脚 13 和引脚 8 接到 GND。
 
 .. note::
-   In the Fritzing image above, the side with label is at the bottom.
+   在上面的 Fritzing 图中，带标签的一侧位于下方。
 
 |wiring_ledmatrix_4|
 
-**Step 2:** Connect pin 11 of the two 74HC595 together, and then to
-GP20; then pin 12 of the two chips, and to GP19; next, pin 14 of the
-74HC595 on the left side to GP18 and pin 9 to pin 14 of the second
-74HC595.
+**步骤 2：** 将两个 74HC595 的引脚 11 连在一起，然后接到 GP20；再把两个芯片的引脚 12 连在一起，接到 GP19；接着，将左侧 74HC595 的引脚 14 接到 GP18，引脚 9 接到第二个 74HC595 的引脚 14。
 
 |wiring_ledmatrix_3|
 
-**Step 3:** The 74HC595 on the right side is to control columns of the
-LED dot matrix. See the table below for the mapping. Therefore, Q0-Q7
-pins of the 74HC595 are mapped with pin 13, 3, 4, 10, 6, 11, 15, and 16
-respectively.
+**步骤 3：** 右侧的 74HC595 用于控制 LED 点阵的列。映射关系见下表。因此，74HC595 的 Q0-Q7 引脚分别对应引脚 13、3、4、10、6、11、15 和 16。
 
-+--------------------+--------+--------+--------+--------+--------+--------+--------+--------+
-| **74HC595**        | **Q0** | **Q1** | **Q2** | **Q3** | **Q4** | **Q5** | **Q6** | **Q7** |
-+--------------------+--------+--------+--------+--------+--------+--------+--------+--------+
-| **LED Dot Matrix** | **13** | **3**  | **4**  | **10** | **6**  | **11** | **15** | **16** |
-+--------------------+--------+--------+--------+--------+--------+--------+--------+--------+
+.. list-table::
+    :header-rows: 1
+
+    *   - 74HC595
+        - Q0
+        - Q1
+        - Q2
+        - Q3
+        - Q4
+        - Q5
+        - Q6
+        - Q7
+    *   - LED 点阵
+        - 13
+        - 3
+        - 4
+        - 10
+        - 6
+        - 11
+        - 15
+        - 16
 
 |wiring_ledmatrix_2|
 
-**Step 4:** Now connect the ROWs of the LED dot matrix. The 74HC595 on
-the left controls ROW of the LED dot matrix. See the table below for the
-mapping. We can see, Q0-Q7 of the 74HC595 on the left are mapped with
-pin 9, 14, 8, 12, 1, 7, 2, and 5 respectively.
+**步骤 4：** 现在连接 LED 点阵的行（ROW）。左侧的 74HC595 控制 LED 点阵的行，映射关系见下表。可以看到，左侧 74HC595 的 Q0-Q7 分别对应引脚 9、14、8、12、1、7、2 和 5。
 
-+--------------------+--------+--------+--------+--------+--------+--------+--------+--------+
-| **74HC595**        | **Q0** | **Q1** | **Q2** | **Q3** | **Q4** | **Q5** | **Q6** | **Q7** |
-+--------------------+--------+--------+--------+--------+--------+--------+--------+--------+
-| **LED Dot Matrix** | **9**  | **14** | **8**  | **12** | **1**  | **7**  | **2**  | **5**  |
-+--------------------+--------+--------+--------+--------+--------+--------+--------+--------+
+.. list-table::
+    :header-rows: 1
+
+    *   - 74HC595
+        - Q0
+        - Q1
+        - Q2
+        - Q3
+        - Q4
+        - Q5
+        - Q6
+        - Q7
+    *   - LED 点阵
+        - 9
+        - 14
+        - 8
+        - 12
+        - 1
+        - 7
+        - 2
+        - 5
 
 |wiring_ledmatrix_1|
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * You can open the file ``5.4_8x8_pixel_graphics.ino`` under the path of ``pico-2w-kit-main/arduino/5.4_8x8_pixel_graphics``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 你可以打开 ``pico-2w-kit-main/arduino/5.4_8x8_pixel_graphics`` 路径下的 ``5.4_8x8_pixel_graphics.ino`` 文件。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 
@@ -173,8 +193,8 @@ pin 9, 14, 8, 12, 1, 7, 2, and 5 respectively.
       {
         digitalWrite(STcp,LOW); //ground ST_CP and hold low for as long as you are transmitting
         shiftOut(DS,SHcp,MSBFIRST,datArray[num]);
-        shiftOut(DS,SHcp,MSBFIRST,0x80>>num);    
-        //return the latch pin high to signal chip that it 
+        shiftOut(DS,SHcp,MSBFIRST,0x80>>num);
+        //return the latch pin high to signal chip that it
         //no longer needs to listen for information
         digitalWrite(STcp,HIGH); //pull the ST_CPST_CP to save the data
       }
@@ -182,16 +202,15 @@ pin 9, 14, 8, 12, 1, 7, 2, and 5 respectively.
 
 
 
-After uploading the code, the LED matrix should display an 'X' pattern by lighting up the appropriate LEDs.
-If the pattern is not visible, try adjusting the timing or check the wiring connections.
+上传代码后，LED 点阵应该通过点亮相应的 LED 显示一个“X”图案。如果看不到图案，请尝试调整时序或检查接线。
 
-**Understanding the Code**
+**代码解析**
 
-#. Pin Definitions:
+#. 引脚定义：
 
-   * ``STcp (ST_CP)``: Used to latch the shifted data into the output register on a rising edge.
-   * ``SHcp (SH_CP)``: Shifts data into the register on each rising edge.
-   * ``DS``: Serial data input for the shift register.
+   * ``STcp (ST_CP)``：用于在上升沿将移位后的数据锁存到输出寄存器。
+   * ``SHcp (SH_CP)``：在每个上升沿将数据移入寄存器。
+   * ``DS``：移位寄存器的串行数据输入。
 
    .. code-block:: arduino
 
@@ -199,20 +218,20 @@ If the pattern is not visible, try adjusting the timing or check the wiring conn
       const int SHcp = 20;  // Clock pin (SH_CP) of 74HC595
       const int DS = 18;    // Data pin (DS) of 74HC595
 
-#. Data Array (``datArray``):
+#. 数据数组（``datArray``）：
 
-   * Each element represents a row in the LED matrix.
-   * The hex values correspond to the LEDs that should be lit (0) or off (1) in each row.
-   * This pattern forms a symmetrical 'X' shape across the matrix.
+   * 每个元素代表 LED 点阵中的一行。
+   * 十六进制值对应每一行中应该点亮（0）或熄灭（1）的 LED。
+   * 该图案在整个点阵上形成对称的“X”形状。
 
    .. code-block:: arduino
 
       byte datArray[] = {0x7E, 0xBD, 0xDB, 0xE7, 0xE7, 0xDB, 0xBD, 0x7E};
-  
 
-#. Setup Function:
 
-   Initializes the control pins as outputs to communicate with the shift registers.
+#. Setup 函数：
+
+   将控制引脚初始化为输出，以便与移位寄存器通信。
 
    .. code-block:: arduino
 
@@ -223,12 +242,12 @@ If the pattern is not visible, try adjusting the timing or check the wiring conn
         pinMode(DS, OUTPUT);
       }
 
-#. Loop Function:
+#. Loop 函数：
 
-   * ``num`` ranges from 0 to 7, representing each row of the LED matrix.
-   * ``0x80>>num`` activates one row at a time.
-   * ``shiftOut()`` sends the column and row data to the shift registers, starting with the most significant bit (``MSBFIRST``).
-   * Latches the data to the output pins by toggling the ``STcp``.
+   * ``num`` 的取值范围为 0 到 7，代表 LED 点阵的每一行。
+   * ``0x80>>num`` 一次激活一行。
+   * ``shiftOut()`` 将列数据和行数据发送到移位寄存器，从最高位（``MSBFIRST``）开始。
+   * 通过翻转 ``STcp`` 将数据锁存到输出引脚。
 
    .. code-block:: arduino
 
@@ -238,36 +257,36 @@ If the pattern is not visible, try adjusting the timing or check the wiring conn
         {
           digitalWrite(STcp,LOW); //ground ST_CP and hold low for as long as you are transmitting
           shiftOut(DS,SHcp,MSBFIRST,datArray[num]);
-          shiftOut(DS,SHcp,MSBFIRST,0x80>>num);    
-          //return the latch pin high to signal chip that it 
+          shiftOut(DS,SHcp,MSBFIRST,0x80>>num);
+          //return the latch pin high to signal chip that it
           //no longer needs to listen for information
           digitalWrite(STcp,HIGH); //pull the ST_CPST_CP to save the data
         }
       }
 
-**Troubleshooting**
+**故障排除**
 
-* No Dots Lighting Up:
+* 点阵不亮：
 
-  * Verify all power connections.
-  * Ensure that the shift registers are properly connected to the Pico.
-  
-* Incorrect Patterns:
+  * 检查所有电源连接。
+  * 确保移位寄存器与 Pico 连接正确。
 
-  * Double-check the pattern array.
-  * Ensure that the rows and columns are correctly wired to the shift registers.
+* 图案不正确：
 
-* Flickering or Unstable Display:
+  * 仔细检查图案数组。
+  * 确保行和列正确连接到移位寄存器。
 
-  * Adjust the delay value in the loop to find a balance between performance and visual stability.
-  * Ensure that power supply is stable and sufficient for the number of LEDs being used.
+* 显示闪烁或不稳定：
+
+  * 调整循环中的延时值，在性能和显示稳定性之间取得平衡。
+  * 确保电源稳定，并且足以供给所用 LED 的数量。
 
 
-**Experimenting Further**
+**拓展实验**
 
-* Changing the Pattern
+* 更改图案
 
-  Try replacing the pattern list with the following arrays to display different graphics. Replace pattern in your code with ``pattern_heart`` or ``pattern_smile`` to see different images.
+  尝试将图案列表替换为以下数组，以显示不同的图形。将代码中的图案替换为 ``pattern_heart`` 或 ``pattern_smile``，即可看到不同的图像。
 
   .. code-block:: arduino
 
@@ -295,12 +314,12 @@ If the pattern is not visible, try adjusting the timing or check the wiring conn
         0xC3  // 11000011
       };
 
-* Animating the Display
+* 让显示动起来
 
-  Create multiple patterns and cycle through them to create animations:
+  创建多个图案并循环切换，即可形成动画：
 
   .. code-block:: arduino
-        
+
       const int STcp = 19;  // Pin connected to ST_CP (latch pin) of 74HC595
       const int SHcp = 20;  // Pin connected to SH_CP (clock pin) of 74HC595
       const int DS = 18;    // Pin connected to DS (data pin) of 74HC595
@@ -351,6 +370,6 @@ If the pattern is not visible, try adjusting the timing or check the wiring conn
         displayPattern(pattern_smile);  // Display the smiley face
       }
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control an 8x8 LED matrix using the Raspberry Pi Pico and two 74HC595 shift registers. By leveraging shift registers, you can efficiently manage multiple LEDs with minimal GPIO usage, allowing for more complex and interactive projects. Understanding how to send serial data and latch it into parallel outputs enables you to create dynamic patterns and graphics on the LED matrix.
+本课中，你学习了如何使用 Raspberry Pi Pico 和两个 74HC595 移位寄存器控制 8x8 LED 点阵。借助移位寄存器，你可以用最少的 GPIO 占用高效管理多个 LED，从而实现更复杂、更具交互性的项目。理解了如何发送串行数据并将其锁存为并行输出，你就能在 LED 点阵上创建动态图案和图形。

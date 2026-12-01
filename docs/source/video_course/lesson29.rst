@@ -1,31 +1,31 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 29: Simple Client Server Project to Control RGB LED
+第 29 课：控制 RGB LED 的简单客户端-服务器项目
 =============================================================================
 
-This tutorial covers setting up a remote-controlled RGB LED using a Raspberry Pi Pico W and a PC over Wi-Fi:
+本教程介绍使用 Raspberry Pi Pico W 和 PC 通过 Wi-Fi 搭建可远程控制的 RGB LED：
 
-* **Introduction**: Goal is to control an RGB LED on a Raspberry Pi Pico W remotely using Wi-Fi.
-* **Wiring Diagram and Setup**: Connect RGB LED to GPIO pins 16, 17, 18, and OLED to GPIO pins 2 (SDA) and 3 (SCL).
-* **Server Side Setup**: Import libraries, initialize GPIO pins, connect to Wi-Fi, create a UDP server, and display the IP on the OLED.
-* **Client Side Setup**: Create a UDP client on the PC to send color commands to the server.
-* **Practical Demonstration**: Show changing RGB LED color via commands sent from the PC, with the OLED displaying the commands and IP.
-* **Final Setup and Testing**: Power the Raspberry Pi Pico W with a Power Pack, save the code as ``main.py``, and demonstrate wireless operation.
+* **简介**：目标是使用 Wi-Fi 远程控制 Raspberry Pi Pico W 上的 RGB LED。
+* **接线图与设置**：将 RGB LED 连接到 GPIO 引脚 16、17、18，将 OLED 连接到 GPIO 引脚 2（SDA）和 3（SCL）。
+* **服务器端设置**：导入库、初始化 GPIO 引脚、连接 Wi-Fi、创建 UDP 服务器，并在 OLED 上显示 IP。
+* **客户端设置**：在 PC 上创建 UDP 客户端，向服务器发送颜色命令。
+* **实际演示**：演示通过 PC 发送的命令改变 RGB LED 颜色，并由 OLED 显示命令和 IP。
+* **最终设置与测试**：用电池盒为 Raspberry Pi Pico W 供电，将代码保存为 ``main.py``，并演示无线运行。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

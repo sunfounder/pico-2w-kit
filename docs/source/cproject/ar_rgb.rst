@@ -1,73 +1,73 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_rgb:
 
 
-2.4 Colorful Light
+2.4 彩色灯光
 ====================
 
-In this lesson, we'll explore how to create various colors using an RGB LED and the Raspberry Pi Pico 2 W. By adjusting the intensity of the red, green, and blue components, we can mix light to produce a wide range of colors. This concept is based on the additive method of color mixing.
+本课中，我们将探索如何使用 RGB LED 和 Raspberry Pi Pico 2 W 产生各种颜色。通过调整红、绿、蓝三色的强度，我们可以混合光线，产生丰富的颜色。这一概念基于加色法混色原理。
 
-**What is Additive Color Mixing?**
+**什么是加色法混色？**
 
-Additive color mixing involves combining different colors of light to produce new colors. When red, green, and blue light are combined in various intensities, they can create any color in the visible spectrum. For example:
+加色法混色就是将不同颜色的光组合起来产生新的颜色。当红、绿、蓝三色光以不同强度组合时，可以产生可见光谱中的任何颜色。例如：
 
-* **Red + Green = Yellow**
-* **Red + Blue = Magenta**
-* **Green + Blue = Cyan**
-* **Red + Green + Blue = White**
+* **红 + 绿 = 黄**
+* **红 + 蓝 = 品红**
+* **绿 + 蓝 = 青**
+* **红 + 绿 + 蓝 = 白**
 
 |img_rgb_mix|
 
 * :ref:`cpn_rgb`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -76,7 +76,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -87,35 +87,35 @@ You can also buy them separately from the links below.
         - 1
         - |link_rgb_led_buy|
 
-**Schematic**
+**原理图**
 
 |sch_rgb|
 
-The PWM pins GP13, GP14 and GP15 control the Red, Green and Blue pins of the RGB LED respectively, and connect the common cathode pin to GND. This allows the RGB LED to display a specific color by superimposing light on these pins with different PWM values.
+PWM 引脚 GP13、GP14 和 GP15 分别控制 RGB LED 的红色、绿色和蓝色引脚，公共阴极引脚连接到 GND。通过在这些引脚上以不同的 PWM 值叠加光线，RGB LED 就能显示出特定的颜色。
 
 
 
-**Wiring**
+**接线**
 
 |img_rgb_pin|
 
-The RGB LED has 4 pins: the long pin is the common cathode pin, which is usually connected to GND; the left pin next to the longest pin is Red; and the two pins on the right are Green and Blue.
+RGB LED 有 4 个引脚：长脚是公共阴极，通常连接到 GND；紧邻最长脚左侧的引脚是红色；右侧的两个引脚分别是绿色和蓝色。
 
-We use a higher resistance for the red LED because it is typically brighter than the green and blue LEDs at the same current.
+红色 LED 使用更大的阻值，因为在相同电流下它通常比绿色和蓝色 LED 更亮。
 
 
 |wiring_rgb|
 
 
-**Writing the Code**
+**编写代码**
 
-Here, we can choose our favorite color in drawing software (such as paint) and display it with RGB LED.
+在这里，我们可以在绘图软件（如画图）中选择喜欢的颜色，并用 RGB LED 显示出来。
 
 .. note::
 
-    * You can open the file ``2.4_colorful_light.ino`` under the path of ``pico-2w-kit-main/arduino/2.4_colorful_light``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/2.4_colorful_light`` 下的文件 ``2.4_colorful_light.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 
@@ -175,13 +175,13 @@ Here, we can choose our favorite color in drawing software (such as paint) and d
      delay(1000);
    }
 
-After uploading the code, the RGB LED should cycle through red, green, blue, yellow, cyan, magenta, white, and then turn off, with each color displayed for one second.
+上传代码后，RGB LED 应依次循环显示红、绿、蓝、黄、青、品红、白，然后熄灭，每种颜色显示一秒。
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining the Pins:
+#. 定义引脚：
 
-   Assign the GPIO pins connected to the RGB LED components.
+   指定连接到 RGB LED 各颜色分量的 GPIO 引脚。
 
    .. code-block:: Arduino
 
@@ -189,9 +189,9 @@ After uploading the code, the RGB LED should cycle through red, green, blue, yel
         const int greenPin = 14;
         const int bluePin = 15;
 
-#. Initializing the Pins:
+#. 初始化引脚：
 
-   Set the RGB LED pins as outputs.
+   将 RGB LED 的引脚设置为输出。
 
    .. code-block:: Arduino
 
@@ -201,9 +201,9 @@ After uploading the code, the RGB LED should cycle through red, green, blue, yel
           pinMode(bluePin, OUTPUT);
         }
 
-#. Setting the Color:
+#. 设置颜色：
 
-   The ``setColor`` function uses PWM (Pulse Width Modulation) to adjust the brightness of each color component.
+   ``setColor`` 函数使用 PWM（脉宽调制）调节每种颜色分量的亮度。
 
    .. code-block:: Arduino
 
@@ -213,9 +213,9 @@ After uploading the code, the RGB LED should cycle through red, green, blue, yel
           analogWrite(bluePin, blue);
         }
 
-#. Looping Through Colors:
+#. 循环显示颜色：
 
-   In the ``loop()`` function, we call ``setColor()`` with different values to display various colors, each followed by a 1-second delay.
+   在 ``loop()`` 函数中，我们用不同的值调用 ``setColor()`` 来显示各种颜色，每次调用后延时 1 秒。
 
 
    .. code-block:: Arduino
@@ -232,16 +232,16 @@ After uploading the code, the RGB LED should cycle through red, green, blue, yel
         }
 
 
-**Experimenting with Colors**
+**尝试不同的颜色**
 
-You can create your own colors by adjusting the values passed to ``setColor()``. The values range from 0 (off) to 255 (full brightness). For example:
+你可以通过调整传给 ``setColor()`` 的数值来调配自己的颜色。取值范围从 0（熄灭）到 255（最亮）。例如：
 
-* Orange: setColor(255, 165, 0);
-* Purple: setColor(128, 0, 128);
+* 橙色：setColor(255, 165, 0);
+* 紫色：setColor(128, 0, 128);
 
-To find RGB values for specific colors, you can use a color picker tool or software like **Paint**.
+要查找特定颜色的 RGB 值，可以使用取色工具或 **画图** 之类的软件。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control an RGB LED using the Raspberry Pi Pico and how to create various colors by mixing red, green, and blue light. This knowledge is fundamental for projects involving LED displays, mood lights, or any application requiring color control.
+本课中，你学习了如何使用 Raspberry Pi Pico 控制 RGB LED，以及如何通过混合红、绿、蓝三色光产生各种颜色。这些知识是 LED 显示、氛围灯或任何需要色彩控制的项目的基础。
 

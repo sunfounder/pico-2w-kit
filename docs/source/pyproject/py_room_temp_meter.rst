@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_room_temp:
 
-7.2 Building a Room Temperature Meter
+7.2 制作室内温度计
 ============================================================
 
-In this project, we'll create a **Room Temperature Meter** using a thermistor and an I2C LCD1602 display. This simple yet practical device will measure the ambient temperature and display it on the LCD screen, providing real-time temperature readings of your environment.
+本项目将使用热敏电阻和 I2C LCD1602 显示屏制作一个 **室内温度计**。这个简单又实用的设备会测量环境温度并显示在 LCD 屏幕上，实时提供周围环境的温度读数。
 
 :ref:`py_temp`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -79,30 +79,30 @@ You can also buy them separately from the links below.
         - 1
         - |link_i2clcd1602_buy|
 
-**Understanding the Components**
+**了解各器件**
 
-* **Thermistor:** A type of resistor whose resistance varies significantly with temperature. We'll use a Negative Temperature Coefficient (NTC) thermistor, meaning its resistance decreases as temperature increases.
-* **Voltage Divider:** By combining the thermistor with a fixed resistor, we create a voltage divider circuit, allowing us to measure changes in voltage corresponding to temperature changes.
-* **I2C LCD1602 Display:** A 16x2 character LCD display with an I2C interface, which simplifies wiring and code by using only two data lines (SDA and SCL).
+* **热敏电阻**：一种阻值随温度显著变化的电阻。我们将使用负温度系数（NTC）热敏电阻，即温度升高时阻值下降。
+* **分压电路**：将热敏电阻与一个固定电阻组合，就构成分压电路，使我们能测量与温度变化对应的电压变化。
+* **I2C LCD1602 显示屏**：一款带 I2C 接口的 16x2 字符型 LCD 显示屏，只需两根数据线（SDA 和 SCL）即可简化接线和代码。
 
-**Schematic**
+**原理图**
 
 |sch_room_temp|
 
 
-**Wiring**
+**接线**
 
 |wiring_room_temp|
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program that reads the temperature from the thermistor and displays it on the LCD.
+我们将编写一个 MicroPython 程序，从热敏电阻读取温度并显示在 LCD 上。
 
 .. note::
 
-    * Open the ``7.2_room_temperature_meter.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
-    * Here you need to use the library called ``lcd1602.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``7.2_room_temperature_meter.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
+    * 这里需要使用名为 ``lcd1602.py`` 的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
 
 .. code-block:: python
@@ -163,23 +163,21 @@ We'll write a MicroPython program that reads the temperature from the thermistor
     if __name__ == "__main__":
         main()
 
-Once the code is running, the LCD should display the current room temperature in Celsius.
-If the LCD is blank, adjust the contrast using the potentiometer on the back.
-The console in Thonny will also print the temperature readings.
+代码运行后，LCD 应显示当前的室内温度（摄氏度）。如果 LCD 没有显示，可用背面的电位器调节对比度。Thonny 的控制台也会打印温度读数。
 
-**Understanding the Code**
+**代码解析**
 
-#. Imports and Initialization:
+#. 导入与初始化：
 
-   * ``lcd1602.LCD``: For controlling the LCD display.
-   * ``machine.ADC``: To read analog values from the thermistor.
-   * ``math``: For logarithmic calculations needed in the temperature conversion.
+   * ``lcd1602.LCD``：用于控制 LCD 显示屏。
+   * ``machine.ADC``：用于从热敏电阻读取模拟值。
+   * ``math``：用于温度换算所需的对数计算。
 
-#. Variables:
+#. 变量：
 
-   * **BETA**: The beta coefficient specific to your thermistor (commonly 3950).
-   * **R0**: The resistance of the thermistor at the reference temperature (usually 10kΩ at 25°C).
-   * **T0**: The reference temperature in Kelvin (25°C + 273.15).
+   * **BETA**：你的热敏电阻所对应的 Beta 系数（通常为 3950）。
+   * **R0**：热敏电阻在参考温度下的阻值（通常为 25°C 时的 10kΩ）。
+   * **T0**：以开尔文表示的参考温度（25°C + 273.15）。
 
    .. code-block:: python
 
@@ -187,13 +185,13 @@ The console in Thonny will also print the temperature readings.
         R0 = 10000   # Resistance at 25 degrees Celsius
         T0 = 298.15  # Reference temperature in Kelvin (25°C)
     
-#. Reading Temperature (``read_temperature Function``):
+#. 读取温度（``read_temperature Function``）：
 
-   * **ADC Reading**: Captures the analog value from the thermistor.
-   * **Voltage Calculation**: Converts the ADC value to an actual voltage.
-   * **Resistance Calculation (Rt)**: Calculates the thermistor's resistance using the voltage divider formula.
-   * **Steinhart-Hart Equation**: A mathematical model that relates the resistance of a thermistor to its temperature.
-   * **Conversion to Celsius**: Adjusts the temperature from Kelvin to Celsius.
+   * **ADC 读取**：采集来自热敏电阻的模拟值。
+   * **电压换算**：将 ADC 值转换为实际电压。
+   * **阻值计算（Rt）**：利用分压公式计算热敏电阻的阻值。
+   * **Steinhart-Hart 方程**：将热敏电阻的阻值与其温度关联起来的数学模型。
+   * **换算为摄氏度**：将温度从开尔文转换为摄氏度。
 
    .. code-block:: python
 
@@ -215,12 +213,12 @@ The console in Thonny will also print the temperature readings.
 
                 return tempC
 
-#. Main Loop (main Function):
+#. 主循环（main 函数）：
 
-   * Continuously reads the temperature.
-   * Formats and displays the temperature on the LCD.
-   * Prints the temperature to the console (optional for debugging).
-   * Waits for 1 second before repeating.
+   * 持续读取温度。
+   * 格式化温度并显示在 LCD 上。
+   * 将温度打印到控制台（调试时可选）。
+   * 等待 1 秒后重复。
 
    .. code-block:: python
 
@@ -241,57 +239,57 @@ The console in Thonny will also print the temperature readings.
                 utime.sleep(1)
 
 
-**Troubleshooting**
+**故障排除**
 
-* LCD Not Displaying Text:
+* LCD 不显示文字：
 
-  * Verify SDA and SCL connections (GP6 and GP7).
-  * Check that the LCD is powered correctly.
-  * Adjust the contrast potentiometer on the LCD module.
+  * 检查 SDA 和 SCL 连接（GP6 和 GP7）。
+  * 检查 LCD 供电是否正常。
+  * 调节 LCD 模块上的对比度电位器。
 
-* Incorrect Temperature Readings:
+* 温度读数不准确：
 
-  * Ensure the thermistor and resistor are connected properly.
-  * Double-check the resistor values.
-  * Confirm that the BETA value matches your thermistor's specifications.
+  * 确保热敏电阻和电阻连接正确。
+  * 仔细核对电阻的阻值。
+  * 确认 BETA 值与你的热敏电阻规格一致。
 
-* Program Errors:
+* 程序报错：
 
-  * Make sure all necessary libraries are correctly uploaded to the Pico.
-  * Check for typos or indentation errors in the code.
+  * 确保所有必要的库都已正确上传到 Pico。
+  * 检查代码中是否有拼写错误或缩进错误。
 
-**Experimenting Further**
+**拓展实验**
 
-* Display Temperature in Fahrenheit:
+* 以华氏度显示温度：
 
-  Modify the read_temperature function to convert Celsius to Fahrenheit: ``tempF = (tempC * 9 / 5) + 32``.
+  修改 read_temperature 函数，将摄氏度转换为华氏度：``tempF = (tempC * 9 / 5) + 32``。
 
-* Add Humidity Measurement:
+* 增加湿度测量：
 
-  Integrate a DHT11 or DHT22 sensor to display humidity alongside temperature.
+  接入 DHT11 或 DHT22 传感器，在显示温度的同时显示湿度。
 
-* Data Logging:
+* 数据记录：
 
-  Store temperature readings over time in a file on the Pico. Plot the data using a computer for analysis.
+  将随时间变化的温度读数保存在 Pico 上的文件中。用计算机绘制数据曲线进行分析。
 
-* Visual Alerts:
+* 视觉提醒：
 
-  Add LEDs or a buzzer to alert when the temperature exceeds certain thresholds.
+  添加 LED 或蜂鸣器，在温度超过特定阈值时发出提醒。
 
-**Understanding the Science**
+**了解背后的原理**
 
-* Thermistors and Temperature Measurement:
+* 热敏电阻与温度测量：
 
-  * Thermistors are sensitive to temperature changes, making them ideal for precise measurements.
-  * The voltage divider circuit converts resistance changes into voltage changes that can be read by the Pico's ADC.
+  * 热敏电阻对温度变化敏感，因此非常适合精确测量。
+  * 分压电路将阻值变化转换为 Pico 的 ADC 可读取的电压变化。
 
-* Steinhart-Hart Equation:
+* Steinhart-Hart 方程：
 
-  * Provides a more accurate temperature calculation than a simple linear approximation.
-  * Essential for applications requiring precise temperature readings.
+  * 相比简单的线性近似，能提供更准确的温度计算。
+  * 对于需要精确温度读数的应用至关重要。
 
-**Conclusion**
+**小结**
 
-Congratulations! You've built a functional Room Temperature Meter using the Raspberry Pi Pico 2 W. This project not only demonstrates how to interface analog sensors and I2C devices but also provides practical experience with temperature measurement and display technologies.
+恭喜！你已经用 Raspberry Pi Pico 2 W 搭建出一个可用的室内温度计。本项目不仅演示了如何连接模拟传感器和 I2C 器件，还让你获得温度测量与显示技术的实践经验。
 
-Feel free to enhance and customize your temperature meter by adding new features or integrating other sensors. This project serves as a solid foundation for exploring environmental monitoring and control systems.
+你可以随意通过添加新功能或接入其他传感器来增强和定制你的温度计。本项目为探索环境监测与控制系统打下了坚实的基础。

@@ -1,37 +1,37 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 60: Control NeoPixel Colors with a Joystick in MicroPython
+第60课：在 MicroPython 中用摇杆控制 NeoPixel 颜色
 =============================================================================
 
-This tutorial covers controlling an LED strip with a joystick using the Raspberry Pi Pico W:
+本教程介绍如何使用 Raspberry Pi Pico W 通过摇杆控制 LED 灯带：
 
-* **Wiring Setup**:
+* **接线设置**：
 
-    - Connect joystick ground to pin 38, 3.3V to pin 36, VRX to GPIO pin 27, VRY to GPIO pin 26. 
-    - Connect Neopixel ground to pin 38, 5V to pin 40, data to GPIO pin 0.
+    - 摇杆接地接 38 号引脚，3.3V 接 36 号引脚，VRX 接 GPIO27 引脚，VRY 接 GPIO26 引脚。
+    - NeoPixel 接地接 38 号引脚，5V 接 40 号引脚，数据接 GPIO0 引脚。
     
-* **Code Implementation**: 
+* **代码实现**：
 
-    - Import libraries (``machine``, ``time``, ``math``, ``neopixel``). 
-    - Set up ADC for joystick and Neopixel. Read joystick values, calculate angles. 
-    - Convert angles to RGB for Neopixel.
+    - 导入库（``machine``、``time``、``math``、``neopixel``）。
+    - 为摇杆和 NeoPixel 设置 ADC。读取摇杆数值，计算角度。
+    - 将角度转换为 NeoPixel 的 RGB 值。
 
-* **Homework Assignment**: Write a program to control Neopixel color and brightness based on joystick angle and distance from center.
+* **作业**：编写程序，根据摇杆角度和离中心的距离控制 NeoPixel 的颜色和亮度。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

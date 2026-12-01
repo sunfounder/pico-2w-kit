@@ -1,64 +1,64 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_micro:
 
-2.8 Press Gently
+2.8 轻轻按下
 ==========================
 
 |img_micro_switch|
 
-In this lesson, we'll learn how to use a **micro switch** (also known as a limit switch) with the Raspberry Pi Pico 2 W to detect when it's pressed or released. Micro switches are commonly used in devices like microwave oven doors, printer covers, or as end stops in 3D printers because they are reliable and can handle frequent activation.
+本课中，我们将学习如何将 **微动开关** （也称限位开关）与 Raspberry Pi Pico 2 W 配合使用，检测它何时被按下或松开。微动开关常用于微波炉门、打印机盖板等设备，或作为 3D 打印机的限位开关，因为它可靠且能承受频繁触发。
 
 * :ref:`cpn_micro_switch`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -67,7 +67,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -82,53 +82,53 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Micro Switch**
+**认识微动开关**
 
-A micro switch typically has three pins:
+微动开关通常有三个引脚：
 
 |img_micro_switch|
 
-- **Common (C)**: The middle pin.
-- **Normally Open (NO)**: Connected to the common pin when the switch is **pressed**.
-- **Normally Closed (NC)**: Connected to the common pin when the switch is **not pressed**.
+- **公共端（C）**：中间的引脚。
+- **常开端（NO）**：开关 **被按下** 时与公共端连通。
+- **常闭端（NC）**：开关 **未被按下** 时与公共端连通。
 
-By connecting the switch appropriately, we can detect when it's pressed by reading the voltage level on a GPIO pin.
+合理连接开关后，我们就可以通过读取 GPIO 引脚上的电压电平来检测它是否被按下。
 
-**Schematic**
+**原理图**
 
 |sch_limit_sw|
 
-By default, GP14 is low and when pressed, GP14 is high.
+默认情况下 GP14 为低电平，按下时 GP14 变为高电平。
 
-The purpose of the 10K resistor is to keep the GP14 low during pressing.
+10K 电阻的作用是在按下期间让 GP14 保持低电平。
 
-When you press a mechanical switch, the contacts may bounce, causing multiple rapid transitions between open and closed states. The capacitor connected between GP14 and GND helps filter out this noise.
+按下机械开关时，触点可能发生抖动，导致在断开与闭合状态之间快速多次切换。连接在 GP14 与 GND 之间的电容有助于滤除这种噪声。
 
-* **Switch Not Pressed**:
+* **开关未被按下**：
 
-  * The **Common (C)** pin is connected to the **NC** pin, which is connected to **GND**.
-  * **GP14** reads **LOW** (0V).
+  * **公共端（C）** 与 **NC** 引脚连通，而 **NC** 引脚连接到 **GND**。
+  * **GP14** 读到 **低电平** （0V）。
 
-* **Switch Pressed**:
+* **开关被按下**：
 
-  * The **Common (C)** pin is connected to the **NO** pin, which is connected to **3.3V**.
-  * **GP14** reads **HIGH** (3.3V).
+  * **公共端（C）** 与 **NO** 引脚连通，而 **NO** 引脚连接到 **3.3V**。
+  * **GP14** 读到 **高电平** （3.3V）。
 
 
-**Wiring**
+**接线**
 
 |wiring_limit_sw|
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program that detects when the micro switch is pressed and prints a message accordingly.
+我们将编写一个 MicroPython 程序，检测微动开关是否被按下，并相应打印信息。
 
 .. note::
 
-  * Open the ``2.8_micro_switch.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+  * 从 ``pico-2w-kit-main/micropython`` 打开 ``2.8_micro_switch.py``，或将代码复制到 Thonny 中，然后点击 "Run" 或按 F5。
 
-  * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+  * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
   
 
@@ -145,44 +145,44 @@ We'll write a MicroPython program that detects when the micro switch is pressed 
             print("The switch is pressed!")
             utime.sleep(0.5)  # Debounce delay
 
-When the code is running, you will observe the following phenomenon:
+运行代码后，你将观察到以下现象：
 
-* **Not Pressed**: No message should appear.
-* **Pressed**: "The switch is pressed!" should appear in the console each time you press the switch.
+* **未按下**：不显示任何消息。
+* **按下**：每次按下开关时，控制台应显示 "The switch is pressed!"。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``import machine``: Access to hardware functions.
-   * ``import utime``: Time-related functions.
+   * ``import machine``：访问硬件功能。
+   * ``import utime``：与时间相关的函数。
 
-#. Initialize the Switch Pin:
+#. 初始化开关引脚：
 
-   * ``switch = machine.Pin(14, machine.Pin.IN)``: Sets up GP14 as an input pin.
+   * ``switch = machine.Pin(14, machine.Pin.IN)``：将 GP14 设置为输入引脚。
 
-#. Main Loop:
+#. 主循环：
 
-   * ``while True``: Starts an infinite loop.
-   * ``if switch.value() == 1``: Checks if the switch is pressed (GP14 reads HIGH).
-   * ``print("The switch is pressed!")``: Outputs a message to the console.
-   * ``utime.sleep(0.5)``: Adds a delay to debounce the switch and prevent multiple detections from a single press.
+   * ``while True``：开始一个无限循环。
+   * ``if switch.value() == 1``：检查开关是否被按下（GP14 读到高电平）。
+   * ``print("The switch is pressed!")``：向控制台输出一条信息。
+   * ``utime.sleep(0.5)``：增加延时对开关消抖，避免一次按下被多次检测。
 
 
-**Alternative Wiring: Using Internal Pull-Down Resistor**
+**另一种接线方式：使用内部下拉电阻**
 
-If you prefer to simplify the wiring even further, you can rely solely on the internal pull-down resistor:
+如果你想进一步简化接线，可以只依靠内部下拉电阻：
 
-* Modify the Circuit:
+* 修改电路：
 
-  * Remove the external 10 kΩ resistor and 0.1 µF capacitor.
-  * Micro Switch Connections:
+  * 移除外部的 10 kΩ 电阻和 0.1 µF 电容。
+  * 微动开关连接：
 
-    * **Common (C) Terminal**: Connect to GP14 on the Pico.
-    * **Normally Open (NO) Terminal**: Connect to 3.3V on the Pico.
-    * **Normally Closed (NC) Terminal**: Leave unconnected.
+    * **公共端（C）**：连接到 Pico 的 GP14。
+    * **常开（NO）端子**：连接到 Pico 上的 3.3V。
+    * **常闭端（NC）**：保持悬空不接。
 
-* Modified Code:
+* 修改后的代码：
 
   .. code-block:: python
 
@@ -198,17 +198,17 @@ If you prefer to simplify the wiring even further, you can rely solely on the in
               utime.sleep(0.5)  # Debounce delay
     
 
-**Practical Applications**
+**实际应用**
 
-* **Limit Detection**: Use the micro switch as an end stop in CNC machines or 3D printers to detect the limit of movement.
-* **Safety Interlocks**: Ensure a device operates only when certain conditions are met (e.g., a door is closed).
-* **User Input**: Incorporate into projects where a robust and reliable button is needed.
+* **限位检测**：将微动开关用作 CNC 机床或 3D 打印机的限位开关，检测运动极限位置。
+* **安全联锁**：确保设备仅在满足特定条件时才运行（例如门已关闭）。
+* **用户输入**：用于需要坚固可靠按键的项目。
 
-**Experimenting Further**
+**拓展实验**
 
-* Control an LED:
+* 控制一个 LED：
 
-  Connect an LED to another GPIO pin (e.g., GP15) with a suitable resistor. Modify the code to turn the LED on when the switch is pressed.
+  用合适的电阻将 LED 连接到另一个 GPIO 引脚（例如 GP15）。修改代码，使开关被按下时点亮 LED。
   
   .. code-block:: python
     
@@ -226,11 +226,11 @@ If you prefer to simplify the wiring even further, you can rely solely on the in
         else:
             led.value(0)  # Turn off the LED
 
-* Counting Presses:
+* 统计按下次数：
 
-  Modify the code to count how many times the switch has been pressed.
+  修改代码，统计开关被按下的次数。
 
-  * Control an LED:
+  * 控制一个 LED：
 
    .. code-block:: python
 
@@ -246,7 +246,7 @@ If you prefer to simplify the wiring even further, you can rely solely on the in
               print("Switch pressed {} times".format(count))
               utime.sleep(0.5)
 
-**Conclusion**
+**小结**
 
-Using a micro switch with the Raspberry Pi Pico 2 W allows you to detect physical interactions reliably. Understanding how to wire the switch and read its state in your code is essential for creating responsive and interactive projects.
+配合 Raspberry Pi Pico 2 W 使用微动开关，可以可靠地检测物理操作。掌握如何连接开关以及如何在代码中读取其状态，是制作响应灵敏的交互式项目的关键。
 

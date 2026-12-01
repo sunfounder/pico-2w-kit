@@ -1,51 +1,51 @@
 .. _py_iot_adafruitio:
 
-8.3 Temperature and Humidity Monitoring via @AdafruitIO
+8.3 通过 @AdafruitIO 进行温湿度监测
 ==========================================================
 
-In this project, you'll explore Adafruit IO, a powerful and user-friendly IoT platform. Using MicroPython, your Raspberry Pi Pico W connects to Wi-Fi and integrates with Adafruit IO to demonstrate its real-time communication and control capabilities.
+在本项目中，你将探索 Adafruit IO，一个强大且易用的 IoT 平台。使用 MicroPython，你的 Raspberry Pi Pico W 连接到 Wi-Fi 并接入 Adafruit IO，以展示其实时通信和控制能力。
 
-The project features a DHT11 sensor that measures temperature and humidity, sending data to the Adafruit IO dashboard using the MQTT protocol. Additionally, the status of a virtual switch on the dashboard allows remote control of an LED. The code also utilizes the Adafruit IO REST API during setup to synchronize the LED’s state with the hardware, ensuring smooth operation.
+本项目使用 DHT11 传感器测量温度和湿度，并通过 MQTT 协议将数据发送到 Adafruit IO 仪表板。此外，仪表板上虚拟开关的状态可以远程控制一个 LED。代码在初始化阶段还会使用 Adafruit IO REST API 将 LED 的状态与硬件同步，确保运行顺畅。
 
-By combining MQTT for real-time data exchange and REST APIs for setup synchronization, this project provides an excellent introduction to IoT programming concepts.
+通过结合用于实时数据交换的 MQTT 和用于初始化同步的 REST API，本项目为 IoT 编程概念提供了极佳的入门。
 
-1. Build the circuit
+1. 搭建电路
 +++++++++++++++++++++++++++++++++
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -54,7 +54,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_dht11`
@@ -68,30 +68,30 @@ You can also buy them separately from the links below.
 
    <br/>
 
-2. Setting up the Adafruit IO Dashboard
+2. 设置 Adafruit IO 仪表板
 +++++++++++++++++++++++++++++++++++++++++
 
-#. Visit |link_adafruit_io| and click **Start for Free** to create a free account.
+#. 访问 |link_adafruit_io|，点击 **Start for Free** 创建一个免费账户。
 
    .. image:: img/3-1_get_start.png
       :width: 90%
 
-#. Fill out the sign-up form to create your account.
+#. 填写注册表单以创建账户。
 
    .. image:: img/3-2_sign_up.png
       :width: 90%
 
-#. Once your account is created, navigate back to Adafruit IO. Click on **Dashboards**, then select **New Dashboard**.
+#. 账户创建完成后，返回 Adafruit IO。点击 **Dashboards**，然后选择 **New Dashboard**。
 
    .. image:: img/3-3_create_dashboard.png
       :width: 90%
 
-#. Create a **New Dashboard**.
+#. 创建一个 **New Dashboard**。
 
    .. image:: img/3-4_create_dashboard_2.png
       :width: 75%
 
-#. Enter the newly created **Dashboard** and create a new block.
+#. 进入新建的 **Dashboard**，创建一个新的 block。
 
    .. image:: img/3-5_create_block.png
       :width: 90%
@@ -99,27 +99,27 @@ You can also buy them separately from the links below.
    .. image:: img/3-6_create_block_2.png
       :width: 90%
 
-#. Add a **Toggle Block** to your dashboard.
+#. 在仪表板中添加一个 **Toggle Block**。
 
    .. image:: img/3-7_toggle_block.png
       :width: 90%
 
-#. Create a new feed for this block. This feed will control the LED, so name it LED.
+#. 为这个 block 创建一个新的 feed。该 feed 将用于控制 LED，因此将其命名为 LED。
 
    .. image:: img/3-8_connect_feed.png
       :width: 90%
 
-#. Select the **LED** feed and proceed to the next step.
+#. 选择 **LED** feed，然后进入下一步。
 
    .. image:: img/3-9_connect_feed_2.png
       :width: 90%
 
-#. Complete the block settings (mainly Block Title, On Text, and Off Text), then click on the **Create block** button at the bottom right to finish.
+#. 完成 block 设置（主要是 Block Title、On Text 和 Off Text），然后点击右下角的 **Create block** 按钮完成。
 
    .. image:: img/3-10_create_block_2.png
       :width: 90%
 
-#. Create two additional **Text Blocks** to display temperature and humidity. For these blocks, create feeds named **temperature** and **humidity**.
+#. 再创建两个 **Text Blocks** 来显示温度和湿度。对于这两个 block，创建名为 **temperature** 和 **humidity** 的 feed。
 
    .. image:: img/3-11_text_block.png
       :width: 90%
@@ -127,17 +127,17 @@ You can also buy them separately from the links below.
    .. image:: img/3-12_connect_feed.png
       :width: 90%
 
-#. After creating the blocks, your dashboard should look similar to this:
+#. 创建这些 block 后，你的仪表板应类似下图：
 
    .. image:: img/3-13_connect_feed.png
       :width: 90%
 
-#. Adjust the layout as needed using the **Edit Layout** option.
+#. 根据需要，使用 **Edit Layout** 选项调整布局。
 
    .. image:: img/3-14_edit_layout.png
       :width: 50%
 
-#. Click on **API Key** to view your username and API key. Make a note of these credentials, as they will be required in your code.
+#. 点击 **API Key** 查看你的用户名和 API Key。请记下这些凭据，因为代码中会用到。
 
    .. image:: img/3-15_api_key.png
       :width: 90%
@@ -146,18 +146,18 @@ You can also buy them separately from the links below.
       :width: 90%
 
 
-3. Run the Code
+3. 运行代码
 +++++++++++++++++++++++++++++++++
 
-#. Then, connect pico 2 w board to the computer using the USB cable.
+#. 然后，使用 USB 线将 pico 2 w 板连接到电脑。
 
-#. Open the ``8.3_adafruitio.py`` file under the path of ``pico-2w-kit/micropython/iot/8.3_adafruitio``, or copy this code into your IDE.
+#. 打开 ``pico-2w-kit/micropython/iot/8.3_adafruitio`` 路径下的 ``8.3_adafruitio.py`` 文件，或将此代码复制到你的 IDE 中。
       
    .. note::
-      This code depends on the ``lib/umqtt/simple.mpy`` file. Make sure to upload it to the Pico board before running the script.
+      此代码依赖 ``lib/umqtt/simple.mpy`` 文件。运行脚本前请确保已将其上传到 Pico 板。
 
    .. note::
-      Before running the code, ensure you have updated the Wi-Fi credentials and Adafruit IO configuration (as mentioned in Step 2.13).
+      运行代码前，请确保已更新 Wi-Fi 凭据和 Adafruit IO 配置（如第 2.13 步所述）。
 
    .. code-block:: python
       :emphasize-lines: 10,11,16,17
@@ -281,12 +281,12 @@ You can also buy them separately from the links below.
       except Exception as e:
          print("Error:", e)
 
-#. Once the code is successfully saved to the Pico and executed, you will see the following message in the serial monitor, confirming successful communication with Adafruit IO.
+#. 代码成功保存到 Pico 并执行后，你将在串口监视器中看到以下消息，确认已与 Adafruit IO 成功通信。
    
    .. image:: img/3-17_micropython.png
       :width: 90%
 
-#. Navigate back to Adafruit IO. You can now view the temperature and humidity readings on the dashboard or use the LED toggle switch to control the on/off state of the external LED connected to the circuit.
+#. 返回 Adafruit IO。现在你可以在仪表板上查看温度和湿度读数，或使用 LED 拨动开关控制电路中外部 LED 的开/关状态。
 
    .. image:: img/3-18_adafruitio.png
       :width: 90%

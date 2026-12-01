@@ -1,29 +1,29 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 61: How to Write Modular Code With Micropython Functions
+第61课：如何用 MicroPython 函数编写模块化代码
 =============================================================================
 
-This tutorial covers using functions in MicroPython on the Raspberry Pi Pico W:
+本教程介绍如何在 Raspberry Pi Pico W 上使用 MicroPython 函数：
 
-* **Concept Overview**: Intro to modular programming with functions.
-* **Example Implementation**: Calculate rectangle's perimeter, area, and diagonal using functions. Define and call functions in MicroPython. Use return values to pass results.
-* **Homework Assignment**: Write a program to input grades, find the highest, lowest, calculate average, and sort them using functions.
-* **Key Takeaways**: Learn modular programming, define and use functions in MicroPython.
+* **概念概述**：介绍使用函数的模块化编程。
+* **示例实现**：使用函数计算矩形的周长、面积和对角线。在 MicroPython 中定义并调用函数。使用返回值传递结果。
+* **作业**：编写程序输入成绩，找出最高分和最低分，计算平均分，并使用函数排序。
+* **要点**：学习模块化编程，在 MicroPython 中定义并使用函数。
 
 
-**Video** 
+**视频**
 
 .. raw:: html
 

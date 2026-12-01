@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_alarm_lamp:
 
-7.3 Building an Alarm Siren Lamp
+7.3 制作报警器警笛灯
 =======================================================
 
-In this project, we'll create an **Alarm Siren Lamp** using the Raspberry Pi Pico 2 W. This device simulates the flashing lights and siren sound of a police car or emergency vehicle. It's a fun way to learn about PWM (Pulse Width Modulation), interrupts, and controlling multiple components like LEDs and buzzers.
+在本项目中，我们将使用 Raspberry Pi Pico 2 W 制作一个 **报警器警笛灯**。该设备模拟警车或急救车的闪烁灯光和警笛声。这是一个有趣的方式，可以学习 PWM（脉宽调制）、中断以及控制 LED 和蜂鸣器等多种器件。
 
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_led`
@@ -79,7 +79,7 @@ You can also buy them separately from the links below.
         - 3(1KΩ, 220Ω, 10KΩ)
         - |link_resistor_buy|
     *   - 8
-        - Passive :ref:`cpn_buzzer`
+        - 无源 :ref:`cpn_buzzer`
         - 1
         - |link_passive_buzzer_buy|
     *   - 9
@@ -91,37 +91,37 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Understanding the Components**
+**了解各器件**
 
-* **Passive Buzzer**: Requires an external signal to produce sound. We'll use PWM to generate varying frequencies, creating a siren effect.
-* **LED**: Will simulate the flashing light of a siren by changing brightness.
-* **Slide Switch**: Acts as an on/off switch to control the alarm.
-* **NPN Transistor (S8050)**: Used to drive the buzzer, as the Pico's GPIO pins cannot supply enough current directly.
-* **Resistor and Capacitor**: Used to debounce the slide switch, ensuring stable readings.
+* **无源蜂鸣器**：需要外部信号才能产生声音。我们将使用 PWM 生成不同的频率，营造警笛效果。
+* **LED**：将通过改变亮度来模拟警笛的闪烁灯光。
+* **拨动开关**：用作控制报警器的开关。
+* **NPN 三极管（S8050）**：用于驱动蜂鸣器，因为 Pico 的 GPIO 引脚无法直接提供足够的电流。
+* **电阻和电容**：用于为拨动开关消抖，确保读数稳定。
 
-**Schematic**
+**原理图**
 
 |sch_alarm_siren_lamp|
 
-* GP17 is connected to the middle pin of the slider, along with a 10K resistor and a capacitor (filter) in parallel to GND, which allows the slider to output a steady high or low level when toggled to the left or right.
-* As soon as GP15 is high, the NPN transistor conducts, causing the passive buzzer to start sounding. This passive buzzer is programmed to gradually increase in frequency to produce a siren sound.
-* An LED is connected to GP16 and is programmed to periodically change its brightness in order to simulate a siren.
+* GP17 连接到拨动开关的中间引脚，同时与一个 10K 电阻和一个电容（滤波）并联到 GND，这样当开关拨向左侧或右侧时，就能输出稳定的高电平或低电平。
+* 一旦 GP15 变为高电平，NPN 三极管导通，无源蜂鸣器开始发声。该无源蜂鸣器经过编程，频率逐渐升高，从而产生警笛声。
+* LED 连接到 GP16，并通过编程定期改变其亮度，以模拟警笛灯。
 
 
 
-**Wiring**
+**接线**
 
 |wiring_alarm_siren_lamp|
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script to control the buzzer and LED based on the position of the slide switch.
+我们将编写一个 MicroPython 脚本，根据拨动开关的位置控制蜂鸣器和 LED。
 
 .. note::
 
-    * Open the ``7.3_alarm_siren_lamp.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 打开 ``7.3_alarm_siren_lamp.py`` （位于 ``pico-2w-kit-main/micropython``），或将代码复制到 Thonny 中，然后点击“运行”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -185,21 +185,19 @@ We'll write a MicroPython script to control the buzzer and LED based on the posi
         led.deinit()
         print("Program stopped.")
 
-Once the code is running, toggle the slide switch to the ON position.
-The buzzer should emit a siren sound, and the LED should flash accordingly.
-Toggle the switch to OFF to stop the alarm.
+运行代码后，将拨动开关拨到 ON 位置。蜂鸣器应发出警笛声，LED 应相应地闪烁。将开关拨到 OFF 即可停止报警。
 
-**Understanding the Code**
+**代码解析**
 
-#. Initialization:
+#. 初始化：
 
-   * **buzzer**: PWM object on GP15.
-   * **led**: PWM object on GP16, frequency set to 1kHz for smooth brightness control.
-   * **switch**: Input pin on GP17 with an internal pull-down resistor.
+   * **buzzer**：GP15 上的 PWM 对象。
+   * **led**：GP16 上的 PWM 对象，频率设为 1kHz 以实现平滑的亮度控制。
+   * **switch**：GP17 上的输入引脚，带内部下拉电阻。
 
-#. Interval Mapping Function:
+#. 区间映射函数：
 
-   Maps a value from one range to another, useful for scaling the loop variable to desired frequency and brightness ranges.
+   将一个值从一个范围映射到另一个范围，用于将循环变量缩放到所需的频率和亮度范围。
 
    .. code-block:: python
 
@@ -210,16 +208,16 @@ Toggle the switch to OFF to stop the alarm.
                 return out_min
             return int((x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min)
 
-#. Main Loop:
+#. 主循环：
 
-   * Checks the state of the switch.
-   * If the switch is ON (``switch.value() == 1``):
+   * 检查开关的状态。
+   * 如果开关为 ON（``switch.value() == 1``）：
 
-     * Runs two loops to simulate the siren effect:
-     * Increasing frequency and brightness.
-     * Decreasing frequency and brightness.
-     * The buzzer frequency varies between 500 Hz and 2000 Hz.
-     * The LED brightness varies from off to full brightness and back.
+     * 运行两个循环以模拟警笛效果：
+     * 频率和亮度逐渐升高。
+     * 频率和亮度逐渐降低。
+     * 蜂鸣器频率在 500 Hz 和 2000 Hz 之间变化。
+     * LED 亮度从熄灭变为最亮，再返回。
 
      .. code-block:: python
 
@@ -233,7 +231,7 @@ Toggle the switch to OFF to stop the alarm.
                 
                 utime.sleep(0.01)
 
-   * If the switch is OFF: Turns off the LED and buzzer.
+   * 如果开关为 OFF：关闭 LED 和蜂鸣器。
 
      .. code-block:: python
 
@@ -244,7 +242,7 @@ Toggle the switch to OFF to stop the alarm.
                 buzzer.duty_u16(0)
                 utime.sleep(0.1)
 
-   * Exception Handling: Captures a keyboard interrupt (Ctrl+C) to cleanly deinitialize the PWM objects.
+   * 异常处理：捕获键盘中断（Ctrl+C），以便干净地反初始化 PWM 对象。
 
      .. code-block:: python
     
@@ -254,27 +252,27 @@ Toggle the switch to OFF to stop the alarm.
             led.deinit()
             print("Program stopped.")
 
-**Experimenting Further**
+**拓展实验**
 
-* Adjusting the Siren Effect:
+* 调整警笛效果：
 
-  * Modify the frequency range in the ``interval_mapping`` function to change the pitch.
-  * Adjust the delay in the loops (``utime.sleep(0.01)``) to speed up or slow down the siren cycle.
+  * 修改 ``interval_mapping`` 函数中的频率范围以改变音调。
+  * 调整循环中的延时（``utime.sleep(0.01)``），以加快或减慢警笛循环。
 
-* Add More LEDs:
+* 添加更多 LED：
 
-  * Incorporate additional LEDs of different colors to create a more dynamic light show.
-  * Use multiple GPIO pins and PWM channels.
+  * 加入更多不同颜色的 LED，打造更动态的灯光效果。
+  * 使用多个 GPIO 引脚和 PWM 通道。
 
-* Motion Activation:
+* 运动触发：
 
-  Replace the slide switch with a motion sensor (e.g., PIR sensor) to trigger the alarm when movement is detected.
+  用运动传感器（例如 PIR 传感器）替换拨动开关，在检测到移动时触发报警。
 
-* Remote Control:
+* 遥控：
 
-  Integrate an IR receiver to control the alarm using a remote control.
+  接入红外接收头，使用遥控器控制报警器。
 
 
-**Conclusion**
+**小结**
 
-You've successfully built an Alarm Siren Lamp using the Raspberry Pi Pico 2 W! This project demonstrates how to control multiple components and create interactive effects. It's a great foundation for more complex projects like security systems, emergency signals, or creative art installations.
+你已经成功使用 Raspberry Pi Pico 2 W 制作了一个报警器警笛灯！本项目演示了如何控制多种器件并创建交互效果。这是构建更复杂项目（如安防系统、紧急信号或创意艺术装置）的良好基础。

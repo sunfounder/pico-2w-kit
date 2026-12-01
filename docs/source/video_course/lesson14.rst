@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 14:  Understanding Variable Types and Arrays in Micropython
+第 14 课：在 MicroPython 中理解变量类型和数组
 ==========================================================================
 
-This tutorial covers how MicroPython handles variables and arrays using the Raspberry Pi Pico W:
+本教程基于 Raspberry Pi Pico W，介绍 MicroPython 如何处理变量和数组：
 
-* **Variables in MicroPython**: Explains dynamic typing, variable types, and common pitfalls like unintended type conversions.
-* **Basic Operations**: Demonstrates arithmetic operations, highlighting how division results in a float.
-* **String Operations**: Explains string concatenation and type errors when mixing strings with other types.
-* **Boolean Operations**: Introduces Boolean variables and logical operations (AND, OR, NOT).
-* **Arrays (Lists)**: Shows how to create and manipulate one-dimensional and two-dimensional arrays, access elements, and modify lists.
-* **Advanced Array Manipulations**: Covers array concatenation and handling mixed data types.
-* **Practical Examples**: Real-time examples illustrating variables and arrays.
-* **Homework Assignment**: Practice creating and manipulating arrays and experimenting with data types.
+* **MicroPython 中的变量**：讲解动态类型、变量类型，以及意外的类型转换等常见陷阱。
+* **基本运算**：演示算术运算，强调除法会得到浮点数。
+* **字符串操作**：讲解字符串拼接，以及字符串与其他类型混合时的类型错误。
+* **布尔运算**：介绍布尔变量和逻辑运算（AND、OR、NOT）。
+* **数组（列表）**：演示如何创建和操作一维和二维数组、访问元素以及修改列表。
+* **数组进阶操作**：介绍数组合并以及处理混合数据类型。
+* **实际示例**：用实时示例说明变量和数组。
+* **课后作业**：练习创建和操作数组，并尝试不同的数据类型。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

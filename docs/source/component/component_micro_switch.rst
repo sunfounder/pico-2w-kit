@@ -1,56 +1,56 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_micro_switch:
 
-Micro Switch
+微动开关
 ========================
 
 |img_micro_switch|
 
-The construction of a micro switch is really simple. The main parts of the switch are:
+微动开关的结构非常简单。开关的主要部件有：
 
 |img_micro_switch2|
 
-* 1.Plunger (Actuator)
-* 2.Cover
-* 3.Moving piece
-* 4.Support
-* 5.Case
-* 6.NO terminal: normally open
-* 7.NC terminal: normally closed
-* 8.Contact
-* 9.Moving arm
+* 1.推杆（执行器）
+* 2.外壳盖
+* 3.动片
+* 4.支架
+* 5.壳体
+* 6.NO 端子：常开
+* 7.NC 端子：常闭
+* 8.触点
+* 9.动臂
 
 
-After a micro switch makes physical contact with an object, its contacts change position. The basic working principle is as follows.
+微动开关与物体发生物理接触后，其触点会改变位置。基本工作原理如下。
 
-When the plunger is in the released or rest position.
+当推杆处于释放或静止位置时。
 
-* The normally closed circuit can carry current.
-* The normally open circuit is electrically insulated.
+* 常闭电路可以通电。
+* 常开电路处于电气绝缘状态。
 
-When the plunger is depressed or switched.
+当推杆被按下或切换时。
 
-* The normally closed circuit is open.
-* The normally open circuit is closed.
+* 常闭电路断开。
+* 常开电路闭合。
 
 |img_micro_switch1|
 
- **Example**
+ **示例**
 
-* :ref:`py_micro` (For MicroPython User)
-* :ref:`ar_micro` (For Arduino User)
+* :ref:`py_micro` （适用于 MicroPython 用户）
+* :ref:`ar_micro` （适用于 Arduino 用户）
 
 .. * :ref:`per_service_bell` (For Piper Make User)

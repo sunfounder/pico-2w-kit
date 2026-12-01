@@ -1,73 +1,73 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-8.11 Write data to bluetooth
+8.11 向蓝牙写入数据
 =================================
 
-In this project, the Raspberry Pi Pico 2 W acts as a peripheral device in a Bluetooth Low Energy (BLE) network. It provides a custom BLE service with a characteristic that supports both reading and notification. A central device, such as a phone, can connect to the Pico W to receive text messages sent via BLE.
+在本项目中，Raspberry Pi Pico 2 W 充当低功耗蓝牙（BLE）网络中的外围设备。它提供一个自定义 BLE 服务，其中的特征同时支持读取和通知。手机等中心设备可以连接到 Pico W，接收通过 BLE 发送的文本消息。
 
-The onboard LED shows the connection status: it lights up when a central device connects and turns off when the device disconnects. You can customize the device name or let the system generate it automatically based on its MAC address. The script continuously advertises the BLE service and lets users input text through the terminal, which it then sends to all connected central devices.
+板载 LED 显示连接状态：中心设备连接时点亮，断开时熄灭。你可以自定义设备名称，也可以让系统根据 MAC 地址自动生成。脚本会持续广播 BLE 服务，并允许用户通过终端输入文本，然后将其发送给所有已连接的中心设备。
 
-1. Build the circuit
+1. 搭建电路
 +++++++++++++++++++++++++++++++++
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
 
-This project does not require building any additional circuits. Simply use a USB data cable to connect the Raspberry Pi Pico 2 W to your computer.
+本项目无需搭建任何额外电路。只需用 USB 数据线将 Raspberry Pi Pico 2 W 连接到电脑。
 
-2. Run the code
+2. 运行代码
 +++++++++++++++++++++++++++++++++
 
-Copy the following code into your IDE. Alternatively, you can find it in our repository at the path: ``pico-2w-kit/micropython/iot/8.11-write_to_ble/8.11-write_to_ble.py``.
+把下面的代码复制到你的 IDE 中。也可以在我们的仓库中找到，路径为：``pico-2w-kit/micropython/iot/8.11-write_to_ble/8.11-write_to_ble.py``。
 
-Note: This code depends on the ``ble_advertising.py`` file. Make sure to upload it to the Pico board before running the script.
+注意：本代码依赖 ``ble_advertising.py`` 文件。运行脚本前请务必将其上传到 Pico 板。
 
 .. code-block:: python
 
@@ -172,43 +172,43 @@ Note: This code depends on the ``ble_advertising.py`` file. Make sure to upload 
    if __name__ == "__main__":
        demo()
 
-3. Read data from bluetooth
+3. 从蓝牙读取数据
 +++++++++++++++++++++++++++++++++
 
-To interact with the services and characteristics defined in this code, use a generic Bluetooth® Low Energy central app, such as LightBlue (available for iOS and Android) or nRF Connect (for Android).
+要与本代码中定义的服务和特征交互，请使用通用的 Bluetooth® Low Energy 中心设备应用，例如 LightBlue（支持 iOS 和 Android）或 nRF Connect（支持 Android）。
 
-This section uses LightBlue as an example to demonstrate how to control the Pico 2 W’s features via Bluetooth. 
+本节以 LightBlue 为例，演示如何通过蓝牙控制 Pico 2 W 的功能。
 
-a. Install LightBlue
+a. 安装 LightBlue
 
-   Download the LightBlue app from the |link_lightblue_apple| (for iOS) or |link_lightblue_google| (for Android).
+   从 |link_lightblue_apple| （iOS 版）或 |link_lightblue_google| （Android 版）下载 LightBlue 应用。
 
    .. image:: img/lightblue.png
       :width: 90%
 
-b. Connect to Pico 2 W
+b. 连接 Pico 2 W
 
-   Launch LightBlue and enable location and Bluetooth permissions if prompted. On the **Peripherals** page, search for “pico” in the search bar, and tap to connect to the Pico 2 W device.
+   启动 LightBlue，如果提示授权，请开启定位和蓝牙权限。在 **Peripherals** 页面，于搜索栏中搜索“pico”，然后点击连接 Pico 2 W 设备。
 
    .. image:: img/11-1-connect-pico.png
       :width: 60%
       :align: center
 
-c. Read data form BLE
+c. 从 BLE 读取数据
 
-   After connecting, LightBlue displays detailed information about the Pico 2 W Bluetooth device. Scroll down to locate the **Service (3ec837af-b0c6-4e7e-a8c5-4b31311d98cf)** and **Characteristic (945c4d90-825d-452f-820a-0d8b0cc74a12)**.
+   连接后，LightBlue 会显示 Pico 2 W 蓝牙设备的详细信息。向下滚动找到 **Service (3ec837af-b0c6-4e7e-a8c5-4b31311d98cf)** 和 **Characteristic (945c4d90-825d-452f-820a-0d8b0cc74a12)**。
 
-   Tap the characteristic 945c4d90-825d-452f-820a-0d8b0cc74a12. The app shows the properties of this characteristic: it supports reading and notifications.
+   点击特征 945c4d90-825d-452f-820a-0d8b0cc74a12。应用会显示该特征的属性：支持读取和通知。
 
    .. image:: img/11-2-new.png
       :width: 100%
 
-   In the top-right corner, select **"UTF-8 String"** as the data type.
+   在右上角选择 **"UTF-8 String"** 作为数据类型。
 
    .. image:: img/11-4-new.png
       :width: 100%
     
-   Tap Read to retrieve the current value. Since no data is defined yet, the value displays as “No Value”. Next, return to the computer and enter "hello" in the terminal. Switch back to LightBlue and tap **"Read"** again. The message "hello" now appears, sent from the Pico 2 W to the phone.
+   点击 Read 获取当前值。由于尚未定义数据，值显示为“No Value”。接着回到电脑，在终端中输入 "hello"。再切回 LightBlue，再次点击 **"Read"**，此时会出现 "hello" 消息，由 Pico 2 W 发送到手机。
 
    .. image:: img/11-6-new.png
       :width: 100%
@@ -217,7 +217,7 @@ c. Read data form BLE
       :align: center
       :width: 80%
 
-   To continuously monitor updates, you can also tap **"Subscribe"** to subscribe to this characteristic. When you send new characters from the terminal, they will automatically update and display on your phone.
+   如需持续监控更新，也可以点击 **"Subscribe"** 订阅该特征。当你从终端发送新的字符时，它们会自动更新并显示在手机上。
 
    .. image:: img/11-8-new.png
       :width: 100%

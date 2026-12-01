@@ -1,13 +1,13 @@
 .. _projects_micropython:
 
-MicroPython Projects
+MicroPython 项目
 =======================
-In this section, you will learn the history of MicroPython, how to install MicroPython in Pico 2 W, the basic syntax, and a dozen interesting and practical projects to help you learn MicroPython quickly.
+本节将介绍 MicroPython 的历史、如何在 Pico 2 W 中安装 MicroPython、基本语法，以及十多个有趣又实用的项目，帮助你快速学会 MicroPython。
 
-We recommend that you read the chapters in order.
+建议按顺序阅读各章。
 
 
-1. Get Started
+1. 快速开始
 ------------------------
 
 .. toctree::
@@ -23,7 +23,7 @@ We recommend that you read the chapters in order.
 
 
 
-2. Output & Input
+2. 输出与输入
 ------------------------
 
 .. toctree::
@@ -46,7 +46,7 @@ We recommend that you read the chapters in order.
     py_transistor
     py_relay
 
-3. Sound & Display & Movement
+3. 声音、显示与运动
 ---------------------------------
 
 .. toctree::
@@ -60,7 +60,7 @@ We recommend that you read the chapters in order.
     py_pump
     py_servo
 
-4. Controller
+4. 控制器
 ------------------------
 
 .. toctree::
@@ -70,7 +70,7 @@ We recommend that you read the chapters in order.
     py_keypad
     py_mpr121
 
-5. Microchip
+5. 芯片
 ------------------------
 
 .. toctree::
@@ -81,7 +81,7 @@ We recommend that you read the chapters in order.
     py_74hc595_4dig
     py_74hc595_matrix
 
-6. Advanced
+6. 进阶
 ------------------------
 
 .. toctree::
@@ -93,7 +93,7 @@ We recommend that you read the chapters in order.
     py_irremote
     py_rfid
 
-7. Funny Project
+7. 趣味项目
 ------------------------
 
 .. toctree::
@@ -112,7 +112,7 @@ We recommend that you read the chapters in order.
     py_somatosensory_controller
     py_digital_bubble_level
 
-8. IoT Project
+8. IoT 项目
 ------------------------
 
 **Wi-Fi**
@@ -130,7 +130,7 @@ We recommend that you read the chapters in order.
     iotproject/8-sunfounder_controller
     iotproject/9-plant_monitor
 
-**Bluetooth**
+**蓝牙**
 
 .. toctree::
     :maxdepth: 1

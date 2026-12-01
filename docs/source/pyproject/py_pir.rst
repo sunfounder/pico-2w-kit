@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_pir:
 
-2.10 Detect Human Movement
+2.10 检测人体移动
 ========================================
 
-In this lesson, we'll learn how to use a Passive Infrared (PIR) sensor with the Raspberry Pi Pico 2 W to detect human movement. PIR sensors are commonly used in security systems, automatic lighting, and other applications where motion detection is required. They detect infrared radiation emitted by warm objects, such as humans or animals, in their field of view.
+本课中，我们将学习如何使用人体红外传感器（PIR）配合 Raspberry Pi Pico 2 W 检测人体移动。PIR 传感器常用于安防系统、自动照明，以及其他需要检测移动的场合。它们可以检测视野内人体或动物等温暖物体发出的红外辐射。
 
 :ref:`cpn_pir`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_pir`
@@ -72,36 +72,36 @@ You can also buy them separately from the links below.
         - |link_pir_buy|
 
 
-**Schematic**
+**原理图**
 
 |sch_pir|
 
-When the PIR module detects someone passing by, GP14 will be high, otherwise it will be low.
+当 PIR 模块检测到有人经过时，GP14 为高电平，否则为低电平。
 
 .. note::
 
-    The PIR sensor have two potentiometers:
+    PIR 传感器上有两个电位器：
 
-    * **Sensitivity Adjustment**: Controls the range of detection.
-    * **Time Delay Adjustment**: Controls how long the output remains HIGH after motion is detected.
+    * **灵敏度调节**：控制检测范围。
+    * **延时调节**：控制检测到移动后输出保持高电平的时间。
 
-    For initial testing, turn both potentiometers counterclockwise to their minimum positions. This sets the sensor to its most sensitive and shortest delay settings, allowing you to observe immediate responses.
+    初次测试时，将两个电位器都逆时针旋到最小位置。这样传感器处于最高灵敏度和最短延时状态，便于观察到即时响应。
 
     |img_PIR_TTE|
 
-**Wiring**
+**接线**
 
 |wiring_pir|
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program that uses an interrupt to detect motion and prints a message when motion is detected.
+我们将编写一个 MicroPython 程序，使用中断检测人体移动，并在检测到移动时打印一条消息。
 
 .. note::
 
-    * Open the ``2.10_detect_human_movement.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``2.10_detect_human_movement.py``，或把代码复制到 Thonny 中，然后点击 "Run" 或按 F5 运行。
 
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
     
 
@@ -123,39 +123,39 @@ We'll write a MicroPython program that uses an interrupt to detect motion and pr
     while True:
         utime.sleep(1)
 
-When the code is running, you will observe the following phenomenon:
+运行代码后，你将观察到以下现象：
 
-* Move in front of the PIR sensor.
-* When motion is detected, "Motion detected!" should appear in the console.
+* 在人体红外传感器（PIR）前方移动。
+* 检测到移动时，控制台应显示 "Motion detected!"。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``import machine``: Access to hardware functions.
-   * ``import utime``: Time-related functions.
+   * ``import machine``：访问硬件功能。
+   * ``import utime``：与时间相关的函数。
 
-#. Initialize the PIR Sensor Pin:
+#. 初始化 PIR 传感器引脚：
 
-   * ``pir_sensor = machine.Pin(14, machine.Pin.IN)``: Sets up GP14 as an input pin.
+   * ``pir_sensor = machine.Pin(14, machine.Pin.IN)``：将 GP14 设置为输入引脚。
 
-#. Define the Interrupt Handler:
+#. 定义中断处理函数：
 
-   * ``def motion_detected(pin)``: Function that gets called when motion is detected.
-   * ``print("Motion detected!")``: Prints a message to the console.
+   * ``def motion_detected(pin)``：检测到移动时被调用的函数。
+   * ``print("Motion detected!")``：向控制台打印一条消息。
 
-#. Set Up the Interrupt:
+#. 设置中断：
 
-   * ``pir_sensor.irq(trigger=machine.Pin.IRQ_RISING, handler=motion_detected)``: Configures an interrupt that triggers on the rising edge of the signal from the PIR sensor.
+   * ``pir_sensor.irq(trigger=machine.Pin.IRQ_RISING, handler=motion_detected)``：配置一个在 PIR 传感器信号上升沿触发的中断。
 
-#. Main Loop:
+#. 主循环：
 
-   * ``while True``: An infinite loop.
-   * ``utime.sleep(1)``: The loop sleeps for 1 second in each iteration. The main loop doesn't need to do anything because the interrupt handles the motion detection.
+   * ``while True``：一个无限循环。
+   * ``utime.sleep(1)``：循环在每次迭代中休眠 1 秒。主循环无需做任何事，因为移动检测由中断处理。
 
-**Example Code for Measuring Duration**
+**测量持续时间的示例代码**
 
-You can modify the code to measure the duration of motion detection and the intervals between detections.
+你可以修改代码，测量移动检测的持续时间以及两次检测之间的间隔。
 
 .. code-block:: python
 
@@ -183,36 +183,36 @@ You can modify the code to measure the duration of motion detection and the inte
     while True:
         utime.sleep(1)
 
-* Interrupts for Both Edges: set up the interrupt to trigger on both rising and falling edges using ``machine.Pin.IRQ_RISING`` | ``machine.Pin.IRQ_FALLING``.
-* Tracking Time:
+* 双边沿中断：使用 ``machine.Pin.IRQ_RISING`` | ``machine.Pin.IRQ_FALLING`` 设置中断，使其在上升沿和下降沿都触发。
+* 记录时间：
 
-  * Use ``utime.ticks_ms()`` to get the current time in milliseconds.
-  * Calculate the duration between triggers to measure how long the PIR sensor output remains ``HIGH`` or ``LOW``.
+  * 使用 ``utime.ticks_ms()`` 获取当前时间（毫秒）。
+  * 计算两次触发之间的时长，以测量 PIR 传感器输出保持 ``HIGH`` 或 ``LOW`` 的时间。
 
-**Practical Applications**
+**实际应用**
 
-* **Security Systems**: Detect intruders or unauthorized movement.
-* **Automatic Lighting**: Turn lights on when motion is detected.
-* **Energy Saving**: Power down devices when no movement is detected for a period.
+* **安防系统**：检测入侵者或未经授权的移动。
+* **自动照明**：检测到移动时打开灯光。
+* **节能**：在一段时间内未检测到移动时关闭设备电源。
 
-**Troubleshooting Tips**
+**故障排除提示**
 
-* False Triggers:
+* 误触发：
 
-  * PIR sensors can be sensitive to environmental factors like temperature changes or sunlight.
-  * Avoid pointing the sensor directly at heat sources or windows.
+  * PIR 传感器可能对温度变化或阳光等环境因素比较敏感。
+  * 避免将传感器直接对准热源或窗户。
 
-* Sensor Not Detecting Motion:
+* 传感器检测不到移动：
 
-  * Ensure the sensor has had time to initialize (some sensors require up to 60 seconds).
-  * Adjust the sensitivity potentiometer.
+  * 确认传感器已有足够的初始化时间（某些传感器最多需要 60 秒）。
+  * 调节灵敏度电位器。
 
-* Interference: 
+* 干扰：
 
-  * Keep the sensor away from electronics that may cause electromagnetic interference.
+  * 让传感器远离可能产生电磁干扰的电子设备。
 
-**Conclusion**
+**小结**
 
-By integrating a PIR sensor with the Raspberry Pi Pico 2 W, you've added motion detection capabilities to your projects. Understanding how to read sensor inputs and handle interrupts allows you to create responsive and efficient programs.
+通过将人体红外传感器（PIR）与 Raspberry Pi Pico 2 W 结合，你为项目增加了移动检测能力。理解如何读取传感器输入并处理中断，让你能够编写响应及时、高效的程序。
 
 

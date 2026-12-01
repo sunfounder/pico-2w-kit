@@ -1,69 +1,69 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_relay:
 
 
-2.16 Control Another Circuit with a Relay
+2.16 用继电器控制另一个电路
 ==========================================
 
-In this lesson, we will learn how to control another circuit using a **relay** and the Raspberry Pi Pico 2 W. A relay acts like a switch controlled by a low-voltage circuit (like Pico) to operate a high-voltage circuit. For example, you can use a relay to turn on a lamp or any other device, making it possible to automate electrical appliances.
+本课中，我们将学习如何使用 **继电器** 和 Raspberry Pi Pico 2 W 控制另一个电路。继电器就像一个由低压电路（如 Pico）控制的开关，用来操作高压电路。例如，你可以用继电器打开一盏灯或任何其他设备，从而实现对电器的自动化控制。
 
 .. warning::
-    Modification of electrical appliances comes with great danger, do not try it lightly, please do it under the guidance of professionals.
+    改装电器存在极大危险，请勿轻易尝试，请在专业人员指导下进行。
 
 * :ref:`cpn_relay`
 
-Here we only use a simple circuit powered by a breadboard power module as an example to show how to control it using relay.
+这里我们仅以面包板电源模块供电的简单电路为例，演示如何使用继电器控制它。
 
 * :ref:`cpn_power_module`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -72,7 +72,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_transistor`
@@ -87,32 +87,32 @@ You can also buy them separately from the links below.
         - 1
         - |link_relay_buy|
 
-**Circuit Diagram**
+**电路图**
 
 |sch_relay_1|
 
-* Relay Activation:
+* 继电器吸合：
 
-  * The relay's coil is energized by the transistor when the Pico outputs a **high signal** (3.3V) to GP15.
-  * The transistor allows current to flow through the relay, activating the switch inside.
-  * The relay makes a "click" sound when switching, indicating the control of the load circuit.
+  * 当 Pico 向 GP15 输出 **高电平信号** （3.3V）时，三极管为继电器线圈通电。
+  * 三极管让电流流过继电器，使内部的开关动作。
+  * 继电器切换时会发出“咔哒”声，表示对负载电路的控制。
 
-* Flyback Diode:
+* 续流二极管：
 
-  * The diode is placed across the relay coil to protect the transistor from voltage spikes that occur when the relay is turned off.
+  * 二极管并联在继电器线圈两端，保护三极管免受继电器关断时产生的电压尖峰损坏。
 
-**Wiring Diagram**
+**接线图**
 
 |wiring_relay_1|
 
-**Code**
+**代码**
 
 
 .. note::
 
-    * You can open the file ``2.16_relay.ino`` under the path of ``pico-2w-kit-main/arduino/2.16_relay``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/2.16_relay`` 下的文件 ``2.16_relay.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 .. code-block:: arduino
 
@@ -135,21 +135,21 @@ You can also buy them separately from the links below.
      delay(2000);  // Wait for 2 seconds
    }
 
-After uploading the code, you should hear a "click" sound from the relay every 2 seconds as it switches on and off.
+上传代码后，你应该每 2 秒听到继电器吸合与断开时发出的“咔哒”声。
 
-**Understanding the Code**
+**代码解析**
 
-#. Defining the Relay Pin:
+#. 定义继电器引脚：
 
-   Assigns ``relayPin`` to GPIO 15, which controls the transistor and thus the relay.
+   将 ``relayPin`` 指定为 GPIO 15，用它控制三极管，从而控制继电器。
 
    .. code-block:: arduino
 
         const int relayPin = 15;  // GPIO pin connected to the transistor base
 
-#. Setting Up the Pin Modes:
+#. 设置引脚模式：
 
-   Sets ``relayPin`` as an output. Initializes the relay in the OFF state.
+   将 ``relayPin`` 设置为输出。把继电器初始化为关闭状态。
 
    .. code-block:: arduino
 
@@ -158,13 +158,13 @@ After uploading the code, you should hear a "click" sound from the relay every 2
           digitalWrite(relayPin, LOW);  // Ensure the relay is off at startup
         }
 
-#. Controlling the Relay:
+#. 控制继电器：
 
-   * Sets ``relayPin`` ``HIGH`` to turn on the transistor, energizing the relay coil.
-   * Waits for 2 seconds.
-   * Sets ``relayPin`` ``LOW`` to turn off the transistor, de-energizing the relay coil.
-   * Waits for another 2 seconds.
-   * Repeats the cycle indefinitely.
+   * 将 ``relayPin`` 置为 ``HIGH``，导通三极管，为继电器线圈通电。
+   * 等待 2 秒。
+   * 将 ``relayPin`` 置为 ``LOW``，关断三极管，使继电器线圈断电。
+   * 再等待 2 秒。
+   * 无限重复该循环。
 
    .. code-block:: arduino
 
@@ -178,18 +178,18 @@ After uploading the code, you should hear a "click" sound from the relay every 2
         Serial.println("Relay OFF");
         delay(2000);  // Wait for 2 seconds
 
-**Experimenting Further**
+**拓展实验**
 
-* **Set a Timer**: Modify the code to turn the relay on for 10 minutes and then automatically turn it off.
-* **Control Home Appliances**: With appropriate guidance, you can connect high-voltage devices to the relay for automation tasks such as turning lights or fans on and off.
+* **设置定时器**：修改代码，让继电器吸合 10 分钟后自动断开。
+* **控制家用电器**：在适当指导下，你可以将高压设备接到继电器上，完成开关灯或风扇等自动化任务。
 
-  * The circuit should look like this: To demonstrate controlling an external circuit safely, we'll add an external 5V power supply (through a breadboard power module) to power an LED. This simulates how you could control higher voltage devices (like home appliances) using the relay. Here's how to modify the circuit:
+  * 电路应如下图所示：为了安全地演示控制外部电路，我们将增加一个外部 5V 电源（通过面包板电源模块）为 LED 供电。这模拟了如何使用继电器控制更高电压的设备（如家用电器）。修改电路的方法如下：
 
     |sch_relay_2|
   
     |wiring_relay_2|
 
-  * Code to Control the Relay:
+  * 控制继电器的代码：
 
     .. code-block:: arduino
     
@@ -212,39 +212,39 @@ After uploading the code, you should hear a "click" sound from the relay every 2
          delay(2000);  // Wait for 2 seconds
        }
 
-    When the relay is activated (GP15 outputs high), the Normally Open (NO) and Common (C) pins of the relay connect, allowing the external 5V power to flow through the LED. The LED will light up, simulating how a relay can control an external appliance.
+    当继电器吸合（GP15 输出高电平）时，继电器的常开（NO）引脚与公共（C）引脚连通，外部 5V 电源得以流过 LED。LED 点亮，模拟继电器如何控制外部电器。
 
-    When the relay is deactivated (GP15 outputs low), the Normally Open (NO) pin disconnects from the Common (C) pin, cutting off the external power, and the LED turns off.
+    当继电器断开（GP15 输出低电平）时，常开（NO）引脚与公共（C）引脚断开，外部电源被切断，LED 熄灭。
 
 
-**Safety Considerations for Controlling Real Appliances**
+**控制真实电器的安全注意事项**
 
-This example uses an LED and a 5V power source to demonstrate relay control. If you are controlling higher voltage devices (like household appliances), ensure:
+本示例使用 LED 和 5V 电源演示继电器控制。如果你要控制更高电压的设备（如家用电器），请确保：
 
-* **Proper Voltage Rating**: Use a relay rated for the appropriate voltage and current for your appliance.
-* **Isolation**: For safety, ensure proper isolation between the low-voltage control circuit (like the Pico) and the high-voltage appliance circuit.
-* **Fuse Protection**: Consider adding fuses or circuit breakers to protect against short circuits or overloads.
-* **Professional Guidance**: When working with high-voltage circuits, always seek professional guidance to ensure safe operation.
+* **合适的额定电压**：使用额定电压和额定电流适合你所用电器的继电器。
+* **隔离**：为了安全，请确保低压控制电路（如 Pico）与高压电器电路之间有良好的隔离。
+* **保险丝保护**：考虑加装保险丝或断路器，以防短路或过载。
+* **专业指导**：操作高压电路时，务必寻求专业指导以确保安全运行。
 
-This project can serve as the basis for home automation, such as controlling lamps, fans, or other devices based on timers or sensors connected to the Raspberry Pi Pico 2 W.
+本项目可以作为家庭自动化的基础，例如根据定时器或连接到 Raspberry Pi Pico 2 W 的传感器来控制灯、风扇或其他设备。
 
-**Using the NC Terminal**
+**使用 NC 端子**
 
-* If you connect your controlled circuit between COM and NC:
+* 如果将受控电路接在 COM 与 NC 之间：
 
-  * The circuit will be closed (ON) when the relay is not energized.
-  * The circuit will be open (OFF) when the relay is energized.
-  * Example: Controlling an External Device
-  * Warning: Do not attempt to control high-voltage devices without proper knowledge and safety precautions.
+  * 继电器未通电时，电路闭合（开启）。
+  * 继电器通电时，电路断开（关闭）。
+  * 示例：控制外部设备
+  * 警告：在没有相应知识和安全措施的情况下，请勿尝试控制高压设备。
 
-* If you want to control a small DC motor or another device:
+* 如果你想控制一个小型直流电机或其他设备：
 
-  * Replace the LED with the device you want to control.
-  * Ensure the device's voltage and current requirements are compatible.
-  * Provide an appropriate power supply for the device.
-  * Connect the device in series with the relay's COM and NO (or NC) terminals.
+  * 用你想控制的设备替换 LED。
+  * 确保设备的电压和电流要求相互匹配。
+  * 为该设备提供合适的电源。
+  * 将设备与继电器的 COM 和 NO（或 NC）端子串联。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to control another circuit using a relay and the Raspberry Pi Pico. By using a transistor to switch the relay coil, you've safely controlled a higher-current circuit without overloading the Pico's GPIO pins. Understanding how to use relays opens up many possibilities for controlling various devices and appliances in your projects.
+本课中，你学习了如何使用继电器和 Raspberry Pi Pico 控制另一个电路。通过用三极管开关继电器线圈，你在不使 Pico 的 GPIO 引脚过载的情况下安全地控制了电流更大的电路。掌握继电器的用法，可以为你的项目控制各种设备和电器带来许多可能。
 

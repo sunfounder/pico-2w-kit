@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_button:
 
-2.5 Reading Button Value
+2.5 读取按键值
 ==============================================
 
-In this lesson, we'll learn how to read input from a pushbutton using the Raspberry Pi Pico 2 W. So far, we've used the GPIO pins mainly for output, like lighting up LEDs. Now, we'll use a GPIO pin as an input to detect when a button is pressed. This is a fundamental skill for creating interactive projects.
+本课中，我们将学习如何使用 Raspberry Pi Pico 2 W 读取按键的输入。到目前为止，我们主要把 GPIO 引脚用于输出，例如点亮 LED。现在，我们将把一个 GPIO 引脚用作输入，来检测按键是否被按下。这是制作交互式项目的一项基本技能。
 
 * :ref:`cpn_button`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -75,17 +75,17 @@ You can also buy them separately from the links below.
         - 1
         - |link_button_buy|
 
-**Circuit Diagram**
+**电路图**
 
 |sch_button|
 
-As long as one side of the button pin is connected to 3.3v, and the other side pin is connected to GP14, then when the button is pressed, GP14 will be high. However, when the button is not pressed, GP14 is in a suspended state and may be high or low. In order to get a stable low level when the button is not pressed, GP14 needs to be reconnected to GND through a 10K pull-down resistor.
+只要按键一端接 3.3v，另一端接 GP14，那么按下按键时 GP14 就会变为高电平。然而，按键未按下时，GP14 处于悬空状态，可能是高电平也可能是低电平。为了在按键未按下时获得稳定的低电平，需要通过一个 10K 下拉电阻将 GP14 再次连接到 GND。
 
-* **Button Not Pressed**: The GP14 pin is connected to GND through the resistor, so it reads **LOW (0)**.
-* **Button Pressed**: The GP14 pin is connected to 3.3V through the button, so it reads **HIGH (1)**.
+* **按键未按下**：GP14 引脚通过电阻连接到 GND，因此读数为 **LOW (0)**。
+* **按键按下**：GP14 引脚通过按键连接到 3.3V，因此读数为 **HIGH (1)**。
 
 
-**Wiring Diagram**
+**接线图**
 
 
 
@@ -96,9 +96,9 @@ As long as one side of the button pin is connected to 3.3v, and the other side p
 .. #. Insert the button into the breadboard and straddle the central dividing line.
 
 .. note::
-    A four-pin button is shaped like an H. Its left two pins or right two pins are connected, which means that when it crosses the central gap, it connects two half rows with the same row number. (For example, in my circuit, E23 and F23 are already connected, as are E25 and F25).
+    四脚按键的形状像字母 H。它左侧的两个引脚或右侧的两个引脚是相连的，也就是说，当它跨过中间的空隙时，会把同一行号的两半行连接起来。（例如在我的电路中，E23 和 F23 已经相连，E25 和 F25 也是如此。）
 
-    Until the button is pressed, the left and right pins are independent of each other and current cannot flow from one side to the other.
+    在按键被按下之前，左右两侧的引脚彼此独立，电流无法从一侧流向另一侧。
 
 .. #. Use a jumper wire to connect one of the button pins to the positive bus (mine is the pin on the upper right).
 .. #. Connect the other pin (upper left or lower left) to GP14 with a jumper wire.
@@ -107,14 +107,14 @@ As long as one side of the button pin is connected to 3.3v, and the other side p
 
 |wiring_button|
 
-**Writing the Code**
+**编写代码**
 
-We'll write a simple program that prints a message when the button is pressed.
+我们将编写一个简单的程序，在按键被按下时打印一条消息。
 
 .. note::
 
-  * Open the ``2.5_read_button_value.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-  * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+  * 打开 ``2.5_read_button_value.py`` （位于 ``pico-2w-kit-main/micropython``），或将代码复制到 Thonny 中，然后点击“运行”或按 F5。
+  * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -129,46 +129,46 @@ We'll write a simple program that prints a message when the button is pressed.
             print("Button pressed!")
             utime.sleep(0.2)  # Debounce delay
 
-When the code is running, you will observe the following phenomenon:
+运行代码后，你将观察到以下现象：
 
-* **Not Pressed**: No message should appear.
-* **Pressed**: "Button pressed!" should appear in the console each time you press the switch.
+* **未按下**：不显示任何消息。
+* **已按下**：每次按下开关时，控制台都会显示 "Button pressed!"。
 
 
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to the hardware functions.
-   * ``utime``: Allows us to use time-related functions like delays.
+   * ``machine``：提供对硬件功能的访问。
+   * ``utime``：让我们可以使用延时等与时间相关的函数。
 
-#. Set Up the Button Pin:
+#. 设置按键引脚：
 
-   * ``button = machine.Pin(14, machine.Pin.IN)``: Initializes GPIO pin 14 as an input.
+   * ``button = machine.Pin(14, machine.Pin.IN)``：将 GPIO 引脚 14 初始化为输入。
 
-#. Main Loop:
+#. 主循环：
 
-   * ``while True``: Creates an infinite loop.
-   * ``if button.value() == 1``: Checks if the button is pressed.
-   * ``button.value()`` returns 1 when the pin reads high (button pressed).
-   * ``print("Button pressed!")``: Prints a message to the console.
-   * ``utime.sleep(0.2)``: Waits for 200 milliseconds to debounce the button.
+   * ``while True``：创建一个无限循环。
+   * ``if button.value() == 1``：检查按键是否被按下。
+   * 当引脚读取到高电平时（按键被按下），``button.value()`` 返回 1。
+   * ``print("Button pressed!")``：向控制台打印一条消息。
+   * ``utime.sleep(0.2)``：等待 200 毫秒，为按键消抖。
 
-**Alternate Wiring: Pull-Up Resistor**
+**另一种接线：上拉电阻**
 
-You can also wire the button using a pull-up resistor configuration.
+你也可以使用上拉电阻配置来连接按键。
 
-#. Connect a 10kΩ resistor between GP14 and the 3.3V rail. This pulls the pin high when the button is not pressed.
+#. 在 GP14 和 3.3V 电源轨之间连接一个 10kΩ 电阻。这样在按键未被按下时，引脚被拉高。
 
     |sch_button_pullup|
 
     |wiring_button_pullup|
 
-   * **Button Not Pressed**: The GP14 pin is connected to 3.3V through the resistor, so it reads HIGH (1).
-   * **Button Pressed**: The GP14 pin is connected to GND through the button, so it reads LOW (0).
+   * **按键未按下**：GP14 引脚通过电阻连接到 3.3V，因此读取为高电平（1）。
+   * **按键按下**：GP14 引脚通过按键连接到 GND，因此读取为低电平（0）。
 
-#. Modified Code for Pull-Up Configuration.
+#. 上拉配置的修改代码。
 
    .. code-block:: python
    
@@ -183,13 +183,13 @@ You can also wire the button using a pull-up resistor configuration.
                print("Button pressed!")
                utime.sleep(0.2)
 
-**Using Internal Pull-Up/Pull-Down Resistors**
+**使用内部上拉/下拉电阻**
 
-The Raspberry Pi Pico 2 W allows you to enable internal pull-up or pull-down resistors, eliminating the need for external resistors.
+Raspberry Pi Pico 2 W 允许你启用内部上拉或下拉电阻，无需使用外部电阻。
 
-Using internal resistors simplifies wiring and saves space by eliminating the need for additional external resistors on the breadboard.
+使用内部电阻可以简化接线，并节省面包板上额外外部电阻所占的空间。
 
-* Enabling Internal Pull-Down Resistor:
+* 启用内部下拉电阻：
 
   .. code-block:: python
   
@@ -204,7 +204,7 @@ Using internal resistors simplifies wiring and saves space by eliminating the ne
               print("Button pressed!")
               utime.sleep(0.2)
 
-* Enabling Internal Pull-Up Resistor:
+* 启用内部上拉电阻：
 
   .. code-block:: python
 
@@ -219,10 +219,10 @@ Using internal resistors simplifies wiring and saves space by eliminating the ne
             print("Button pressed!")
             utime.sleep(0.2)
 
-**Experimenting Further**
+**拓展实验**
 
-* **Multiple Buttons**: Connect additional buttons to other GPIO pins and modify the code to handle multiple inputs.
-* **LED Control**: Combine button input with LED output to toggle the LED state when the button is pressed.
+* **多个按键**：将更多按键连接到其他 GPIO 引脚，并修改代码以处理多个输入。
+* **LED 控制**：将按键输入与 LED 输出结合，在按键被按下时切换 LED 状态。
 
 .. code-block:: python
 
@@ -239,6 +239,6 @@ Using internal resistors simplifies wiring and saves space by eliminating the ne
             led.value(led_state)
             utime.sleep(0.2)
 
-**Conclusion**
+**小结**
 
-Reading input from a button is a fundamental skill in microcontroller programming. It allows you to make your projects interactive and responsive to user input. Understanding how to use pull-up and pull-down resistors ensures reliable and stable readings from your input devices.
+读取按键输入是微控制器编程中的一项基本技能。它可以让你制作的项目具有交互性，并能响应用户输入。了解如何使用上拉和下拉电阻，可以确保从输入器件获得可靠、稳定的读数。

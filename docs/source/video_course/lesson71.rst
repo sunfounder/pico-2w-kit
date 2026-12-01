@@ -1,29 +1,29 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 71:  Allow Thread to Complete Task Before Termination
+第 71 课：在终止前让线程完成任务
 ===================================================================================
 
-This tutorial covers gracefully terminating a multi-threaded program on the Raspberry Pi Pico W:
+本教程介绍如何在 Raspberry Pi Pico W 上优雅地终止多线程程序：
 
-* **Wiring Setup**: Connect servo control to GPIO 17, power to pin 40, ground to pin 38. Connect button to GPIO 16 and ground.
-* **Code Implementation**: Import ``machine``, ``time``, ``_thread``, ``Servo``. Set up pins for button and servo. Implement a toggle switch for servo movement, using threading for clean exits.
-* **Handling Clean Termination**: Use a global ``running`` variable to manage loop execution. Implement a lock to control critical sections. Ensure the servo completes movement before terminating.
-* **Homework Assignment**: Modify the program to handle more components or sensors, ensuring clean termination in all cases.
+* **接线准备**：将舵机控制引脚连接到 GPIO 17，电源连接到引脚 40，接地连接到引脚 38。将按键连接到 GPIO 16 和接地。
+* **代码实现**：导入 ``machine``、``time``、``_thread``、``Servo``。为按键和舵机设置引脚。实现用于舵机运动的切换开关，并使用线程实现干净退出。
+* **处理干净终止**：使用全局 ``running`` 变量管理循环执行。实现一个锁来控制临界区。确保舵机在终止前完成运动。
+* **课后作业**：修改程序以处理更多元件或传感器，确保在所有情况下都能干净终止。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

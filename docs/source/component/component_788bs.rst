@@ -1,64 +1,56 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_dot_matrix:
 
-LED Dot Matrix
+LED 点阵
 ==========================
 
 |img_led_matrix|
 
-LED dot matrices are generally classified into two types: Common Cathode (CC) and Common Anode (CA). While they appear similar externally, their internal configurations differ. The type can be identified through testing. In this kit, a CA dot matrix is used, as indicated by the "788BS" label on the side.
+LED 点阵通常分为共阴极（CC）和共阳极（CA）两种。它们外观相似，但内部结构不同，可通过测试来辨别类型。本套件使用的是共阳极点阵，侧面标有“788BS”字样。
 
-Refer to the figure below for the pin arrangement. The pins are positioned at both ends on the back of the dot matrix. Using the label side as a reference, the pins on this end are numbered 1 to 8, while those on the opposite end are numbered 9 to 16.
+引脚排列请参考下图。引脚位于点阵背面的两端：以有标签的一侧为参照，这一端的引脚编号为 1 到 8，另一端的引脚编号为 9 到 16。
 
-The external view:
+外观图：
 
 |img_788bs_i|
 
 
-Below the figures show their internal structure. You can see in a CA LED
-dot matrix, ROW represents the anode of the LED, and COL is cathode;
-it's contrary for a CC one. One thing in common: for both types, pin 13,
-3, 4, 10, 6, 11, 15, and 16 are all COL, when pin 9, 14, 8, 12, 1, 7, 2,
-and 5 are all ROW. If you want to turn on the first LED at the top left
-corner, for a CA LED dot matrix, just set pin 9 as High and pin 13 as
-Low, and for a CC one, set pin 13 as High and pin 9 as Low. If you want
-to light up the whole first column, for CA, set pin 13 as Low and ROW 9,
-14, 8, 12, 1, 7, 2, and 5 as High, when for CC, set pin 13 as High and
-ROW 9, 14, 8, 12, 1, 7, 2, and 5 as Low. Consider the following figures
-for better understanding.
+下图展示了它们的内部结构。可以看到，在共阳极 LED 点阵中，ROW 代表 LED 的正极，COL 为负极；共阴极点阵则相反。两者的共同点是：13、3、4、10、6、11、15、16 号引脚都是 COL，而 9、14、8、12、1、7、2、5 号引脚都是 ROW。如果要点亮左上角的第一个 LED，对共阳极点阵只需将 9 号引脚设为高电平、13 号引脚设为低电平；对共阴极点阵则将 13 号引脚设为高电平、9 号引脚设为低电平。如果要点亮整个第一列，对共阳极点阵需将 13 号引脚设为低电平，并将 9、14、8、12、1、7、2、5 号 ROW 引脚设为高电平；对共阴极点阵则将 13 号引脚设为高电平，并将这些 ROW 引脚设为低电平。结合下面的图示会更容易理解。
 
-The internal view:
+内部结构图：
 
 |img_788bs_sche|
 
-Pin numbering corresponding to the above rows and columns:
+上述行与列对应的引脚编号：
 
-=========== ====== ====== ===== ====== ===== ====== ====== ======
-**COL**     **1**  **2**  **3** **4**  **5** **6**  **7**  **8**
-**Pin No.** **13** **3**  **4** **10** **6** **11** **15** **16**
-**ROW**     **1**  **2**  **3** **4**  **5** **6**  **7**  **8**
-**Pin No.** **9**  **14** **8** **12** **1** **7**  **2**  **5**
-=========== ====== ====== ===== ====== ===== ====== ====== ======
++----------+--------+--------+-------+--------+-------+--------+--------+--------+
+| **列**   | **1**  | **2**  | **3** | **4**  | **5** | **6**  | **7**  | **8**  |
++----------+--------+--------+-------+--------+-------+--------+--------+--------+
+| **引脚** | **13** | **3**  | **4** | **10** | **6** | **11** | **15** | **16** |
++----------+--------+--------+-------+--------+-------+--------+--------+--------+
+| **行**   | **1**  | **2**  | **3** | **4**  | **5** | **6**  | **7**  | **8**  |
++----------+--------+--------+-------+--------+-------+--------+--------+--------+
+| **引脚** | **9**  | **14** | **8** | **12** | **1** | **7**  | **2**  | **5**  |
++----------+--------+--------+-------+--------+-------+--------+--------+--------+
 
-In addition, two 74HC595 chips are used here. One is to control the rows
-of the LED dot matrix while the other, the columns.
+此外，这里还使用了两片 74HC595 芯片：一片用于控制 LED 点阵的行，另一片控制列。
 
 
-**Example**
+**示例**
 
-* :ref:`py_74hc_788bs` (For MicroPython User)
-* :ref:`py_bubble_level` (For MicroPython User)
-* :ref:`ar_74hc_788bs` (For Arduino User)
+* :ref:`py_74hc_788bs` （适用于 MicroPython 用户）
+* :ref:`py_bubble_level` （适用于 MicroPython 用户）
+* :ref:`ar_74hc_788bs` （适用于 Arduino 用户）

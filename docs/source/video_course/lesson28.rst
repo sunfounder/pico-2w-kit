@@ -1,32 +1,32 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 28: Connecting the Raspberry Pi Pico W to WiFi
+第 28 课：将 Raspberry Pi Pico W 连接到 WiFi
 =============================================================================
 
-This tutorial covers setting up a client-server relationship between a Raspberry Pi Pico W and a PC over Wi-Fi:
+本教程介绍通过 Wi-Fi 在 Raspberry Pi Pico W 与 PC 之间建立客户端-服务器关系：
 
-* **Introduction**: Goal is to connect the Raspberry Pi Pico W to Wi-Fi and establish a client-server relationship with a PC.
-* **Understanding Client-Server Relationship**: Uses a McDonald's analogy to explain the concept, with the PC as the client and the Pico W as the server.
-* **Setting Up the Raspberry Pi Pico W as a Server**: Explains how to connect to Wi-Fi, retrieve an IP address, and set up a UDP server.
-* **Creating a Client on the PC**: Provides code for the PC client to send commands to the Raspberry Pi Pico W server.
-* **Sending and Receiving Data**: Shows how the server decodes client commands and sends responses.
-* **Practical Demonstration**: Runs the server and client, showing data exchange with the Pico W displaying its IP on an OLED.
+* **简介**：目标是让 Raspberry Pi Pico W 连接到 Wi-Fi，并与 PC 建立客户端-服务器关系。
+* **理解客户端-服务器关系**：用麦当劳的比喻来解释这个概念，PC 作为客户端，Pico W 作为服务器。
+* **将 Raspberry Pi Pico W 设置为服务器**：讲解如何连接 Wi-Fi、获取 IP 地址并设置 UDP 服务器。
+* **在 PC 上创建客户端**：提供 PC 客户端向 Raspberry Pi Pico W 服务器发送命令的代码。
+* **收发数据**：演示服务器如何解码客户端命令并发送响应。
+* **实际演示**：运行服务器和客户端，演示数据交换，并由 Pico W 在 OLED 上显示其 IP。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

@@ -1,52 +1,49 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_motor:
 
-DC Motor
+直流电机
 ===================
 
 |img_dc_motor|
 
-This is a 3V DC motor. It operates when a high voltage level is applied to one terminal and a low voltage level to the other, causing the motor to rotate.
+这是一个 3V 直流电机。当一端施加高电平、另一端施加低电平时，电机就会转动。
 
-* **Size**: 25*20*15MM
-* **Operation Voltage**: 1-6V
-* **Free-run Current** (3V): 70m
-* **A Free-run Speed** (3V): 13000RPM
-* **Stall Current** (3V): 800mA
-* **Shaft Diameter**: 2mm
+* **尺寸**：25 *20* 15MM
+* **工作电压**：1-6V
+* **空载电流** （3V）：70m
+* **空载转速** （3V）：13000RPM
+* **堵转电流** （3V）：800mA
+* **轴径**：2mm
 
-Direct current (DC) motor is a continuous actuator that converts electrical energy into mechanical energy. DC motors make rotary pumps, fans, compressors, impellers, and other devices work by producing continuous angular rotation.
+直流（DC）电机是一种连续执行器，可将电能转换为机械能。直流电机通过持续产生角向旋转，使旋转泵、风扇、压缩机、叶轮等设备工作。
 
-A DC motor consists of two parts, the fixed part of the motor called the **stator** and the internal part of the motor called the **rotor** (or **armature** of a DC motor) that rotates to produce motion.
-The key to generating motion is to position the armature within the magnetic field of the permanent magnet (whose field extends from the north pole to the south pole). The interaction of the magnetic field and the moving charged particles (the current-carrying wire generates the magnetic field) produces the torque that rotates the armature.
+直流电机由两部分组成：电机中固定不动的部分称为 **定子**，电机内部旋转以产生运动的部分称为 **转子** （或称直流电机的 **电枢**）。产生运动的关键在于将电枢置于永磁体的磁场中（磁场从 N 极延伸到 S 极）。磁场与运动的带电粒子（通电导线会产生磁场）之间的相互作用产生转矩，使电枢旋转。
 
 |img_dc_motor_sche|
 
-Current flows from the positive terminal of the Power Pack through the circuit, through the copper brushes to the commutator, and then to the armature.
-But because of the two gaps in the commutator, this flow reverses halfway through each complete rotation.
-This continuous reversal essentially converts the DC power from the Power Pack to AC, allowing the armature to experience torque in the right direction at the right time to maintain rotation.
+电流从电源组的正极流出，经电路、铜刷到换向器，再到电枢。但由于换向器上有两个缺口，电流在每转半圈时就会反向。这种持续的换向实际上把电源组提供的直流电转换为交流电，使电枢在正确的时刻受到正确方向的转矩，从而维持旋转。
 
-* `DC Motor - MagLab <https://nationalmaglab.org/education/magnet-academy/watch-play/interactive/dc-motor>`_
-* `Fleming's left-hand rule for motors - Wikipedia <https://en.wikipedia.org/wiki/Fleming%27s_left-hand_rule_for_motors>`_
+* `直流电机 - MagLab <https://nationalmaglab.org/education/magnet-academy/watch-play/interactive/dc-motor>`_
+* `电动机的弗莱明左手定则 - 维基百科 <https://en.wikipedia.org/wiki/Fleming%27s_left-hand_rule_for_motors>`_
 
 
 
-**Example**
+**示例**
 
-* :ref:`py_motor` (For MicroPython User)
-* :ref:`ar_motor` (For Arduino User)
+* :ref:`py_motor` （适用于 MicroPython 用户）
+* :ref:`ar_motor` （适用于 Arduino 用户）
 
 .. * :ref:`per_smart_fan` (For Piper Make User)

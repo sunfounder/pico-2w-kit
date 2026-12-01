@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_pir:
 
-2.10 Detect Human Movement
+2.10 检测人体移动
 ==========================
 
-In this lesson, we'll learn how to use a Passive Infrared (PIR) sensor with the Raspberry Pi Pico 2 W to detect human movement. PIR sensors are commonly used in security systems, automatic lighting, and other applications where motion detection is required. They detect infrared radiation emitted by warm objects, such as humans or animals, in their field of view.
+本课中，我们将学习如何使用人体红外传感器（PIR）配合 Raspberry Pi Pico 2 W 检测人体移动。PIR 传感器常用于安防系统、自动照明，以及其他需要检测移动的场合。它们可以检测视野内人体或动物等温暖物体发出的红外辐射。
 
 :ref:`cpn_pir`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_pir`
@@ -72,35 +72,35 @@ You can also buy them separately from the links below.
         - |link_pir_buy|
 
 
-**Schematic**
+**原理图**
 
 |sch_pir|
 
-When the PIR module detects someone passing by, GP14 will be high, otherwise it will be low.
+当 PIR 模块检测到有人经过时，GP14 为高电平，否则为低电平。
 
 .. note::
 
-    The PIR sensor have two potentiometers:
+    PIR 传感器上有两个电位器：
 
-    * **Sensitivity Adjustment**: Controls the range of detection.
-    * **Time Delay Adjustment**: Controls how long the output remains HIGH after motion is detected.
+    * **灵敏度调节**：控制检测范围。
+    * **延时调节**：控制检测到移动后输出保持高电平的时间。
 
-    For initial testing, turn both potentiometers counterclockwise to their minimum positions. This sets the sensor to its most sensitive and shortest delay settings, allowing you to observe immediate responses.
+    初次测试时，将两个电位器都逆时针旋到最小位置。这样传感器处于最高灵敏度和最短延时状态，便于观察到即时响应。
 
 
     |img_PIR_TTE|
 
-**Wiring**
+**接线**
 
 |wiring_pir|
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * You can open the file ``2.10_detect_human_movement.ino`` under the path of ``pico-2w-kit-main/arduino/2.10_detect_human_movement``. 
-    * Or copy this code into **Arduino IDE**.
-    * Don't forget to select the board(Raspberry Pi Pico) and the correct port before clicking the **Upload** button.
+    * 你可以在 ``pico-2w-kit-main/arduino/2.10_detect_human_movement`` 路径下打开文件 ``2.10_detect_human_movement.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 点击 **Upload** 按钮之前，别忘了选择开发板（Raspberry Pi Pico）和正确的端口。
 
 
 
@@ -134,25 +134,25 @@ When the PIR module detects someone passing by, GP14 will be high, otherwise it 
      delay(500);  // Wait half a second before checking again
    }
 
-When the code is running and the Serial Monitor is open:
+运行代码并打开串口监视器后：
 
-* Move in front of the PIR sensor. The Serial Monitor should display "Motion detected!"
-* Stop moving or move out of the sensor's range. After a short delay, the Serial Monitor should display "Motion ended!"
+* 在 PIR 传感器前移动，串口监视器应显示 "Motion detected!"
+* 停止移动或走出传感器检测范围。稍等片刻后，串口监视器应显示 "Motion ended!"
 
-**Understanding the Code**
+**代码解析**
 
-#. Reading the PIR Sensor:
+#. 读取 PIR 传感器：
 
-   Reads the current state of the PIR sensor. It will be HIGH when motion is detected and LOW when no motion is detected.
+   读取 PIR 传感器的当前状态。检测到移动时为高电平（HIGH），未检测到移动时为低电平（LOW）。
 
    .. code-block:: Arduino
 
       val = digitalRead(pirPin);
 
-#. Detecting Motion:
+#. 检测移动：
 
-   * When motion is detected, and it's the first detection, it prints "Motion detected!" and updates pirState.
-   * When motion ends, it prints "Motion ended!" and updates pirState.
+   * 当检测到移动且是首次检测时，打印 "Motion detected!" 并更新 pirState。
+   * 当移动结束时，打印 "Motion ended!" 并更新 pirState。
   
    .. code-block:: Arduino
 
@@ -169,29 +169,29 @@ When the code is running and the Serial Monitor is open:
       }
 
 
-**Practical Applications**
+**实际应用**
 
-* **Security Systems**: Detect intruders or unauthorized movement.
-* **Automatic Lighting**: Turn lights on when motion is detected.
-* **Energy Saving**: Power down devices when no movement is detected for a period.
+* **安防系统**：检测入侵者或未经授权的移动。
+* **自动照明**：检测到移动时打开灯光。
+* **节能**：在一段时间内未检测到移动时关闭设备电源。
 
-**Troubleshooting Tips**
+**故障排除提示**
 
-* False Triggers:
+* 误触发：
 
-  * PIR sensors can be sensitive to environmental factors like temperature changes or sunlight.
-  * Avoid pointing the sensor directly at heat sources or windows.
+  * PIR 传感器可能对温度变化或阳光等环境因素比较敏感。
+  * 避免将传感器直接对准热源或窗户。
 
-* Sensor Not Detecting Motion:
+* 传感器检测不到移动：
 
-  * Ensure the sensor has had time to initialize (some sensors require up to 60 seconds).
-  * Adjust the sensitivity potentiometer.
+  * 确认传感器已有足够的初始化时间（某些传感器最多需要 60 秒）。
+  * 调节灵敏度电位器。
 
-* Interference: 
+* 干扰：
 
-  * Keep the sensor away from electronics that may cause electromagnetic interference.
+  * 让传感器远离可能产生电磁干扰的电子设备。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use a PIR sensor with the Raspberry Pi Pico to detect human movement. You've set up the hardware, written code to read the sensor's output, and tested it to respond to motion. Understanding how to adjust the PIR sensor's settings allows you to tailor it to your specific application, whether it's for security, automation, or interactive projects.
+本课中，你学习了如何使用 PIR 传感器配合 Raspberry Pi Pico 检测人体移动。你完成了硬件连接，编写代码读取传感器的输出，并测试了它对移动的响应。了解如何调整 PIR 传感器的设置，你就可以根据具体应用（无论是安防、自动化还是互动项目）对它进行适配。
 

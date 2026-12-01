@@ -1,48 +1,48 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_power_module:
 
-Power Supply Module
+电源模块
 ===================
 
-This breadboard power module provides 3.3V and 5V outputs and features a series diode for reverse polarity protection.
+这款面包板电源模块提供 3.3V 和 5V 输出，并带有串联二极管用于反接保护。
 
-It accepts input voltages ranging from 6.5V to 12V and efficiently generates both 3.3V and 5V outputs.
+它可接受 6.5V 到 12V 的输入电压，并高效地生成 3.3V 和 5V 输出。
 
-This module is an essential tool for experimenters and prototypers working with electronic circuits on breadboards or perforated/veroboards, offering a reliable and convenient power supply solution.
+该模块是在面包板或洞洞板、万用板上进行电路实验的实验者和原型开发者必不可少的工具，可提供可靠便捷的电源解决方案。
 
 
 |img_power_module|
 
-**Features**
-    #. Plug directly to MB102 Standard breadboard.
-    #. Input voltage: 6.5-12 V (DC) or 5V USB power supply.
-    #. Output voltage: 3.3V and 5V can switch over.
-    #. Maximum output current: <700 mA.
-    #. External Input voltage ON/OFF switch.
-    #. Independent control of upper and Lower Bread Board Power Rails. Can switch over to 0V, 3.3V, 5V using jumpers on any rail.
-    #. On-board two groups of 3.3V, 5V DC output plug pin, convenient external lead use.
-    #. USB device connector onboard for power output to external device.
-    #. Size: 5.3cm x 3.5cm.
+**特性**
+    #. 直接插入 MB102 标准面包板。
+    #. 输入电压：6.5-12 V（DC）或 5V USB 电源。
+    #. 输出电压：3.3V 和 5V 可切换。
+    #. 最大输出电流：<700 mA。
+    #. 外部输入电压开/关切换。
+    #. 独立控制上下两条面包板电源轨。可使用任意电源轨上的跳线帽切换为 0V、3.3V、5V。
+    #. 板载两组 3.3V、5V 直流输出插针，便于外部引线使用。
+    #. 板载 USB 设备接口，可向外部设备输出电源。
+    #. 尺寸：5.3cm x 3.5cm。
 
 
-**Example**
+**示例**
 
-* :ref:`py_motor` (For MicroPython User)
-* :ref:`ar_motor` (For Arduino User)
-* :ref:`py_relay` (For MicroPython User)
-* :ref:`ar_relay` (For Arduino User)
-* :ref:`py_pump` (For MicroPython User)
-* :ref:`ar_pump` (For Arduino User)
+* :ref:`py_motor` （适用于 MicroPython 用户）
+* :ref:`ar_motor` （适用于 Arduino 用户）
+* :ref:`py_relay` （适用于 MicroPython 用户）
+* :ref:`ar_relay` （适用于 Arduino 用户）
+* :ref:`py_pump` （适用于 MicroPython 用户）
+* :ref:`ar_pump` （适用于 Arduino 用户）

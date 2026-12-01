@@ -1,49 +1,49 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_7_segment:
 
-7-segment Display
+七段数码管
 ======================
 
 |img_7seg|
 
 
-A 7-segment display is an 8-shaped component that houses 7 LEDs, each referred to as a segment. When powered, each segment lights up to form part of a numeral.
+七段数码管是一种呈“8”字形的元件，内部封装有 7 个 LED，每个 LED 称为一段。通电后，各段点亮并组合成数字的一部分。
 
-There are two types of pin configurations: Common Cathode (CC) and Common Anode (CA). As the names suggest, a CC display connects all the cathodes of the 7 LEDs, while a CA display connects all the anodes of the 7 segments.
+引脚配置有共阴极（CC）和共阳极（CA）两种。顾名思义，共阴极数码管将 7 个 LED 的阴极全部连接在一起，共阳极数码管则将 7 段的阳极全部连接在一起。
 
-In this kit, we use a Common Cathode 7-segment display. Below is its electronic symbol.
+本套件使用的是共阴极七段数码管，其电路符号如下。
 
 |img_7seg_cathode|
 
-Each of the LEDs in the display is given a positional segment with one of its connection pins led out from the rectangular plastic package. These LED pins are labeled from "a" through to "g" representing each individual LED. The other LED pins are connected together forming a common pin. So by forward biasing the appropriate pins of the LED segments in a particular order, some segments will brighten and others stay dim, thus showing the corresponding character on the display. 
+数码管中的每个 LED 都有自己的段位，各有一根引脚从矩形塑料封装中引出。这些 LED 引脚用“a”到“g”标记，分别代表单个 LED。其余 LED 引脚则连接在一起，形成公共引脚。因此，按特定顺序给相应的 LED 段引脚施加正向偏置，部分段会变亮、其余段保持暗淡，从而在数码管上显示出对应字符。
 
 
-* `Seven-segment Display - Wikipedia <https://en.wikipedia.org/wiki/Seven-segment_display>`_
+* `七段数码管 - 维基百科 <https://en.wikipedia.org/wiki/Seven-segment_display>`_
 
-**Display Codes** 
+**显示码**
 
-To help you get to know how 7-segment displays(Common Cathode) display Numbers, we have drawn the following table. Numbers are the number 0-F displayed on the 7-segment display; (DP) GFEDCBA refers to the corresponding LED set to 0 or 1, For example, 00111111 means that DP and G are set to 0, while others are set to 1. Therefore, the number 0 is displayed on the 7-segment display, while HEX Code corresponds to hexadecimal number.
+为了帮助你了解七段数码管（共阴极）如何显示数字，我们绘制了下表。表中“数字”是七段数码管上显示的 0-F；“（DP）GFEDCBA”表示对应的 LED 被置为 0 还是 1，例如 00111111 表示 DP 和 G 置为 0、其余置为 1，因此七段数码管上显示数字 0；而“十六进制码”对应十六进制数。
 
-.. list-table:: Glyph Code
+.. list-table:: 字形代码
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Numbers	
-        - Binary Code
-        - Hex Code  
+    *   - 数字
+        - 二进制码
+        - 十六进制码
     *   - 0	
         - 00111111	
         - 0x3f
@@ -74,22 +74,22 @@ To help you get to know how 7-segment displays(Common Cathode) display Numbers, 
     *   - 9	
         - 01101111	
         - 0x6f
-    *   - A	
+    *   - A
         - 01110111	
         - 0x77
     *   - B
         - 01111100	
         - 0x7c
-    *   - C	
+    *   - C
         - 00111001	
         - 0x39
-    *   - D	
+    *   - D
         - 01011110	
         - 0x5e
-    *   - E	
+    *   - E
         - 01111001	
         - 0x79
-    *   - F	
+    *   - F
         - 01110001	
         - 0x71
 
@@ -98,7 +98,7 @@ To help you get to know how 7-segment displays(Common Cathode) display Numbers, 
 
 .. :ref:`LED Segment Display`
 
-**Example**
+**示例**
 
-* :ref:`py_74hc_7seg` (For MicroPython User)
-* :ref:`ar_74hc_7seg` (For Arduino User)
+* :ref:`py_74hc_7seg` （适用于 MicroPython 用户）
+* :ref:`ar_74hc_7seg` （适用于 Arduino 用户）

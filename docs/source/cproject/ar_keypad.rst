@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _ar_keypad:
 
-4.2 Using a 4x4 Keypad
+4.2 使用 4x4 矩阵键盘
 =================================================
 
-In this lesson, we'll learn how to interface a **4x4 matrix keypad** with the Raspberry Pi Pico 2 W to detect which keys are pressed. Matrix keypads are commonly used in devices like calculators, telephones, vending machines, and security systems for numerical input.
+本课中，我们将学习如何将 **4x4 矩阵键盘** 与 Raspberry Pi Pico 2 W 连接，检测哪些按键被按下。矩阵键盘常用于计算器、电话、自动售货机和安防系统等设备中进行数字输入。
 
 * :ref:`cpn_keypad`
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - PURCHASE LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 购买链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT INTRODUCTION	
-        - QUANTITY
-        - PURCHASE LINK
+    *   - 序号
+        - 元件说明
+        - 数量
+        - 购买链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,7 +65,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -76,41 +76,41 @@ You can also buy them separately from the links below.
         - 1
         - |link_keypad_buy|
 
-**Understanding the 4x4 Keypad**
+**认识 4x4 矩阵键盘**
 
-A 4x4 keypad consists of:
+4x4 矩阵键盘由以下部分组成：
 
-* **16 keys** arranged in 4 rows and 4 columns.
-* **8 pins**: 4 connected to rows and 4 connected to columns.
+* **16 个按键**，按 4 行 4 列排列。
+* **8 个引脚**：4 个连接行，4 个连接列。
 
-When you press a key, it connects a specific row and column, allowing us to identify the key based on the row and column numbers.
+按下某个按键时，它会连通特定的行和列，我们就能根据行号和列号确定是哪个按键。
 
-Here's how the keys are arranged:
+按键的排列方式如下：
 
 |img_keypad|
 
-**Schematic**
+**原理图**
 
 |sch_keypad_ar|
 
-The rows of the keyboard (G2 ~ G5) are programmed to go high; if one of G6 ~ G9 is read high, then we know which key is pressed.
+将键盘的各行（G2 ~ G5）依次置为高电平；如果读到 G6 ~ G9 中某一个为高电平，就能知道按下的是哪个按键。
 
-For example, if G6 is read high, then numeric key 1 is pressed; this is because the control pins of numeric key 1 are G2 and G6, when numeric key 1 is pressed, G2 and G6 will be connected together and G6 is also high.
+例如，如果读到 G6 为高电平，说明数字键 1 被按下；这是因为数字键 1 的控制引脚是 G2 和 G6，按下数字键 1 时 G2 与 G6 连通，G6 也就变为高电平。
 
 
-**Wiring**
+**接线**
 
 |wiring_keypad_ar|
 
-**Writing the Code**
+**编写代码**
 
 
 .. note::
 
-    * You can open the file ``4.2_4x4_keypad.ino`` under the path of ``pico-2w-kit-main/arduino/4.2_4x4_keypad``. 
-    * Or copy this code into **Arduino IDE**.
-    * Then select the Raspberry Pi Pico board and the correct port before clicking the Upload button.
-    * The ``Adafruit Keypad`` library is used here, you can install it from the **Library Manager**.
+    * 可以打开路径 ``pico-2w-kit-main/arduino/4.2_4x4_keypad`` 下的文件 ``4.2_4x4_keypad.ino``。
+    * 或者把这段代码复制到 **Arduino IDE** 中。
+    * 然后选择 Raspberry Pi Pico 开发板和正确的端口，再点击“上传”按钮。
+    * 这里使用了 ``Adafruit Keypad`` 库，可以在 **库管理器** 中安装。
 
       .. image:: img/lib_ad_keypad.png
 
@@ -166,23 +166,23 @@ For example, if G6 is read high, then numeric key 1 is pressed; this is because 
       delay(10); // Short delay to improve stability
     }
 
-After uploading the code, press any key on the keypad. The corresponding key label (e.g., '1', 'A') should appear in the Serial Monitor.
+上传代码后，按下键盘上的任意按键。串口监视器中应显示对应的按键标签（如 '1'、'A'）。
 
-Ensure that each key press is accurately detected and displayed. Test all keys to confirm proper functionality.
+确保每次按键都能被准确检测并显示。逐一测试所有按键，确认功能正常。
 
-**Understanding the Code**
+**代码解析**
 
-#. Including the Library:
+#. 引入库：
 
-   This line includes the Adafruit Keypad library, which provides functions to interact with the keypad.
+   这一行引入了 Adafruit Keypad 库，它提供了与键盘交互的函数。
 
    .. code-block:: arduino
 
       #include "Adafruit_Keypad.h"
 
-#. Defining the Keypad Layout:
+#. 定义键盘布局：
 
-   ``ROWS`` and ``COLS`` define the dimensions of the keypad. ``keys`` is a 2D array representing the label of each key on the keypad.
+   ``ROWS`` 和 ``COLS`` 定义键盘的尺寸。 ``keys`` 是一个二维数组，表示键盘上每个按键的标签。
 
    .. code-block:: arduino
 
@@ -196,26 +196,26 @@ Ensure that each key press is accurately detected and displayed. Test all keys t
         { '*', '0', '#', 'D' }
       };
 
-#. Connecting the Keypad to GPIO Pins:
+#. 将键盘连接到 GPIO 引脚：
 
-   ``rowPins`` and ``colPins`` are arrays that store the GPIO pins connected to the keypad's rows and columns, respectively.
+   ``rowPins`` 和 ``colPins`` 分别是保存键盘行、列所连 GPIO 引脚的数组。
 
    .. code-block:: arduino
 
       byte rowPins[ROWS] = { 2, 3, 4, 5 };
       byte colPins[COLS] = { 6, 7, 8, 9 };
 
-#. Initializing the Keypad Object:
+#. 初始化键盘对象：
 
-   This line creates an instance of the ``Adafruit_Keypad`` class, initializing it with the keymap and pin configurations.
+   这一行创建 ``Adafruit_Keypad`` 类的实例，并用按键映射表和引脚配置进行初始化。
 
    .. code-block:: arduino
 
       Adafruit_Keypad myKeypad = Adafruit_Keypad(makeKeymap(keys), rowPins, colPins, ROWS, COLS);
 
-#. Setup Function:
+#. Setup 函数：
 
-   Initializes serial communication for debugging and starts the keypad.
+   初始化串口通信用于调试，并启动键盘。
 
    .. code-block:: arduino
 
@@ -224,10 +224,10 @@ Ensure that each key press is accurately detected and displayed. Test all keys t
         myKeypad.begin();        // Initialize the keypad
       }
 
-#. Loop Function:
+#. Loop 函数：
 
-   * Continuously checks for key events.
-   * When a key is pressed, it prints the key value to the Serial Monitor.
+   * 持续检测按键事件。
+   * 当有按键按下时，把键值打印到串口监视器。
 
    .. code-block:: arduino
 
@@ -244,24 +244,24 @@ Ensure that each key press is accurately detected and displayed. Test all keys t
         delay(10); // Short delay to improve stability
       }
 
-**Further Exploration**
+**进一步探索**
 
-* Implementing Key Debouncing:
+* 实现按键消抖：
 
-  Improve the reliability of key detection by implementing debouncing techniques to filter out false triggers caused by mechanical noise.
+  通过消抖技术滤除机械噪声引起的误触发，提高按键检测的可靠性。
 
-* Creating a Password Entry System:
+* 制作密码输入系统：
 
-  Use the keypad to enter a password and control access to certain functionalities in your project.
+  使用键盘输入密码，控制对项目中某些功能的访问权限。
 
-* Integrating with Other Components:
+* 与其他器件结合：
 
-  Combine the keypad with LCD displays, LEDs, or buzzers to create more complex user interfaces.
+  将键盘与 LCD 显示屏、LED 或蜂鸣器结合，实现更复杂的用户界面。
 
-* Building a Simple Calculator:
+* 制作简易计算器：
 
-  Use the keypad to input numbers and perform basic arithmetic operations displayed on an LCD.
+  使用键盘输入数字，执行基本算术运算并显示在 LCD 上。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to interface a 4x4 matrix keypad with the Raspberry Pi Pico using the Adafruit Keypad library. By detecting key presses, you can create interactive projects such as key-based input systems, password entry mechanisms, and more. Understanding how to read and process keypad inputs is essential for building user-friendly interfaces in your electronics projects.
+本课中，你学会了如何使用 Adafruit Keypad 库将 4x4 矩阵键盘与 Raspberry Pi Pico 连接。通过检测按键按下，你可以制作键盘输入系统、密码输入装置等互动项目。掌握如何读取和处理键盘输入，是制作易用界面所必需的。

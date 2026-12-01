@@ -1,47 +1,47 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_lipo_charger:
 
-Li-po Charger Module
+锂电池充电模块
 =================================================
 
 
 |lipo_module|
 
-This Li-Po charger module is designed specifically for the Raspberry Pi Pico, Pico H, Pico W and Pico 2 W. To use it, simply plug the module and the Pico into a breadboard as shown below, connect a Power Pack to the module, and it's ready to go.
+这款锂电池充电模块专为 Raspberry Pi Pico、Pico H、Pico W 和 Pico 2 W 设计。使用时，只需按下图将模块和 Pico 插到面包板上，再为模块接上电源包，即可使用。
 
-When the Pico 2 W is connected to a computer or power socket via a USB cable, the indicator light on the Li-Po charger module will turn on, indicating that the Power Pack is charging. Once the USB cable is disconnected, the Pico 2 W will automatically switch to Power Pack power, allowing your project to continue running seamlessly.
+当 Pico 2 W 通过 USB 线连接到电脑或电源插座时，锂电池充电模块上的指示灯会亮起，表示电源包正在充电。拔掉 USB 线后，Pico 2 W 会自动切换到电源包供电，让你的项目无缝继续运行。
 
 .. note::
-    For some computers with poor performance, sometimes if you plug in your Pico 2 W to your computer with this charging module attached, it may cause the computer not to recognize your Pico 2 W.
+    对于一些性能较差的电脑，有时在装有该充电模块的情况下将 Pico 2 W 插入电脑，可能会导致电脑无法识别 Pico 2 W。
 
-    The reason is that after plugging in, while charging the Power Pack, the USB port voltage is pulled down, resulting in the Pico 2 W power supply is insufficient to be recognized by the computer.
+    原因是插入后，在为电源包充电的同时，USB 端口电压被拉低，导致 Pico 2 W 的供电不足以被电脑识别。
     
-    In this case, you need to pull out the Li-Po charging module and then plug in the Pico 2 W again.
+    这种情况下，需要拔出锂电池充电模块，然后重新插入 Pico 2 W。
 
 |lipo_wire|
 
-**Features**
+**特性**
 
-* Input voltage: 5V
-* Output voltage: 3.3V
-* Size: 20mmx7mm
-* Interface model: PH2.0
+* 输入电压：5V
+* 输出电压：3.3V
+* 尺寸：20mmx7mm
+* 接口型号：PH2.0
 
 
 
-**Schematic**
+**原理图**
 
 |sch_lipo_charger|

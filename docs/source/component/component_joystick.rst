@@ -1,39 +1,39 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_joystick:
 
-Joystick Module
+摇杆模块
 =======================
 
 |img_joystick_pic|
 
-A joystick works by converting the movement of its stick into electronic signals that a computer can interpret.
+摇杆的工作原理是将其杆体的移动转换为计算机可以解读的电子信号。
 
-To convey the full range of motion, the joystick measures the stick's position along two axes: the X-axis (left to right) and the Y-axis (up to down). These X-Y coordinates precisely define the stick's position, much like in geometry.
+为了表达完整的运动范围，摇杆沿两个轴测量杆体的位置：X 轴（从左到右）和 Y 轴（从上到下）。这些 X-Y 坐标精确定义了杆体的位置，就像几何学中一样。
 
-The joystick determines the stick's position by tracking the movement of its shafts. In a traditional analog joystick, this is achieved using two potentiometers (variable resistors), which adjust resistance based on the stick's position.
+摇杆通过跟踪其轴杆的移动来确定杆体的位置。在传统的模拟摇杆中，这通过两个电位器（可变电阻）实现，它们根据杆体的位置调节阻值。
 
-Additionally, the joystick includes a digital input that is triggered when the stick is pressed down.
+此外，摇杆还包含一个数字输入，在杆体被按下时触发。
 
 |img_joystick|
 
 
-*  `Joystick - Wikipedia <https://en.wikipedia.org/wiki/Analog_stick>`_
+*  `摇杆 - 维基百科 <https://en.wikipedia.org/wiki/Analog_stick>`_
 
 
-**Example**
+**示例**
 
-* :ref:`py_joystick` (For MicroPython User)
-* :ref:`ar_joystick` (For Arduino User)
+* :ref:`py_joystick` （适用于 MicroPython 用户）
+* :ref:`ar_joystick` （适用于 Arduino 用户）

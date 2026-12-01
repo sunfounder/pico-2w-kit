@@ -1,61 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_74hc_led:
 
-5.1 Using the 74HC595 Shift Register
+5.1 使用 74HC595 移位寄存器
 =======================================
 
-In this lesson, we'll learn how to use the **74HC595 shift register** to control multiple LEDs with just a few GPIO pins on the Raspberry Pi Pico 2 W. The 74HC595 is an integrated circuit (IC) that allows you to expand the number of digital outputs using a serial input. This is incredibly useful when you want to control many outputs but have limited GPIO pins available.
+本课中，我们将学习如何使用 **74HC595 移位寄存器**，仅用 Raspberry Pi Pico 2 W 上少量 GPIO 引脚控制多个 LED。74HC595 是一款集成电路（IC），可以通过串行输入扩展数字输出的数量。当你需要控制很多输出但可用 GPIO 引脚有限时，这非常有用。
 
 * :ref:`cpn_74hc595`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -64,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -79,30 +79,30 @@ You can also buy them separately from the links below.
         - 1
         - |link_74hc595_buy|
 
-**Understanding the 74HC595 Shift Register**
+**认识 74HC595 移位寄存器**
 
-The **74HC595** is an 8-bit serial-in, parallel-out shift register with output latches. It has the ability to take serial data input and convert it into parallel output, allowing you to control 8 outputs using only 3 GPIO pins from the Pico.
+**74HC595** 是一款带输出锁存器的 8 位串入并出移位寄存器。它能够接收串行数据输入并将其转换为并行输出，因此你只需使用 Pico 的 3 个 GPIO 引脚就能控制 8 路输出。
 
-**Key Pins on the 74HC595:**
+**74HC595 的关键引脚：**
 
 |img_74jc595_pin|
 
-* **DS (Pin 14)**: Serial Data Input
-* **SHCP (Pin 11)**: Shift Register Clock Input
-* **STCP (Pin 12)**: Storage Register Clock Input (Latch Pin)
-* **OE (Pin 13)**: Output Enable (Active Low, connect to GND)
-* **MR (Pin 10)**: Master Reset (Active Low, connect to 3.3V)
-* **Q0-Q7 (Pins 15, 1-7)**: Parallel Outputs
-* **VCC (Pin 16)**: Connect to 3.3V
-* **GND (Pin 8)**: Connect to GND
+* **DS（引脚 14）**：串行数据输入
+* **SHCP（引脚 11）**：移位寄存器时钟输入
+* **STCP（引脚 12）**：存储寄存器时钟输入（锁存引脚）
+* **OE（引脚 13）**：输出使能（低电平有效，接 GND）
+* **MR（引脚 10）**：主复位（低电平有效，接 3.3V）
+* **Q0-Q7（引脚 15、1-7）**：并行输出
+* **VCC（引脚 16）**：接 3.3V
+* **GND（引脚 8）**：接 GND
 
-**Schematic**
+**原理图**
 
 |sch_74hc_led|
 
 
 
-**Wiring**
+**接线**
 
 .. The 74HC595 is a 16-pin IC with a semi-circular notch on one side (usually the left side of the label). With the notch facing upwards, its pins are shown in the diagram below.
 
@@ -124,15 +124,15 @@ The **74HC595** is an 8-bit serial-in, parallel-out shift register with output l
 
 
 
-**Writing the Code**
+**编写代码**
 
-Now, let's write a MicroPython program to control the LEDs through the 74HC595 shift register.
+现在，让我们编写一个 MicroPython 程序，通过 74HC595 移位寄存器控制 LED。
 
 .. note::
 
-    * Open the ``5.1_microchip_74hc595.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+    * 打开 ``5.1_microchip_74hc595.py`` （位于 ``pico-2w-kit-main/micropython``），或将代码复制到 Thonny 中，然后点击“运行”或按 F5。
 
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
     
 
@@ -186,25 +186,25 @@ Now, let's write a MicroPython program to control the LEDs through the 74HC595 s
         shift_out(0x00)
         utime.sleep(0.5)
 
-When you run the code, the LEDs connected to the 74HC595 shift register will display dynamic light patterns:
+运行代码后，连接到 74HC595 移位寄存器的 LED 将显示动态灯光图案：
 
-* **First Sequence**: LEDs light up one after another from left to right. Each LED turns on in sequence, creating the effect of a light moving across the row.
-* **Second Sequence**: LEDs light up one after another from right to left, reversing the direction of the movement.
-* **Third Sequence**: LEDs create a growing bar effect, where LEDs turn on cumulatively from left to right until all LEDs are lit.
-* **Final Step**: All LEDs turn off briefly before the entire sequence repeats.
+* **第一段序列**：LED 从左到右依次点亮。每个 LED 依次亮起，形成灯光在整行中移动的效果。
+* **第二段序列**：LED 从右到左依次点亮，改变灯光移动的方向。
+* **第三段序列**：LED 形成逐渐增长的光柱效果，LED 从左到右累积点亮，直到所有 LED 全部点亮。
+* **最后一步**：所有 LED 短暂熄灭，然后整个序列重复。
 
-This results in an eye-catching display of lights moving back and forth and a bar growing across the LEDs, looping continuously.
+这样就能呈现出灯光来回移动、光柱逐渐增长并持续循环的醒目效果。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to GPIO pins.
-   * ``utime``: Contains time-related functions.
+   * ``machine``：提供对 GPIO 引脚的控制。
+   * ``utime``：包含与时间相关的函数。
 
-#. Define Control Pins:
+#. 定义控制引脚：
 
-   We define the GPIO pins connected to the 74HC595.
+   我们定义了连接到 74HC595 的 GPIO 引脚。
 
    .. code-block:: python
 
@@ -212,12 +212,12 @@ This results in an eye-catching display of lights moving back and forth and a ba
       RCLK = machine.Pin(1, machine.Pin.OUT)  # Latch Clock
       SRCLK = machine.Pin(2, machine.Pin.OUT) # Shift Clock
 
-#. Shift Out Function:
+#. 移位输出函数：
 
-   * This function sends 8 bits of data to the shift register.
-   * It sends the most significant bit (MSB) first.
-   * Pulses the shift register clock (SRCLK) to shift in each bit.
-   * After all bits are shifted in, it pulses the register clock (RCLK) to latch the data to the outputs.
+   * 该函数向移位寄存器发送 8 位数据。
+   * 它先发送最高有效位（MSB）。
+   * 脉冲触发移位寄存器时钟（SRCLK），以移入每一位数据。
+   * 所有位都移入后，脉冲触发寄存器时钟（RCLK），将数据锁存到输出端。
 
    .. code-block:: python
 
@@ -235,9 +235,9 @@ This results in an eye-catching display of lights moving back and forth and a ba
           RCLK.low()
           utime.sleep_us(1)
     
-#. Main Loop:
+#. 主循环：
 
-   * Lights up each LED one by one from Q0 to Q7.
+   * 从 Q0 到 Q7 逐个点亮每个 LED。
 
    .. code-block:: python
 
@@ -247,7 +247,7 @@ This results in an eye-catching display of lights moving back and forth and a ba
           utime.sleep(0.2)
 
 
-   * Lights up each LED one by one from Q7 to Q0.
+   * 从 Q7 到 Q0 逐个点亮每个 LED。
 
    .. code-block:: python
 
@@ -256,7 +256,7 @@ This results in an eye-catching display of lights moving back and forth and a ba
           shift_out(data)
           utime.sleep(0.2)
 
-   * Gradually lights up LEDs to create a bar that grows from Q0 to Q7.
+   * 逐渐点亮 LED，形成从 Q0 到 Q7 逐段增长的光柱。
 
    .. code-block:: python
 
@@ -265,32 +265,32 @@ This results in an eye-catching display of lights moving back and forth and a ba
           shift_out(data)
           utime.sleep(0.2)
 
-   * Sends 0x00 to turn off all LEDs.
+   * 发送 0x00 关闭所有 LED。
 
    .. code-block:: python
 
      shift_out(0x00)
      utime.sleep(0.5)
 
-**Experimenting Further**
+**拓展实验**
 
-* Create Custom Patterns:
+* 创建自定义图案：
 
-  Modify the data sent to create different LED patterns. For example, to blink alternate LEDs:
+  修改发送的数据以创建不同的 LED 图案。例如，要交替点亮 LED：
  
   .. code-block:: python
 
     shift_out(0b10101010)
 
-* Control More LEDs:
+* 控制更多 LED：
 
-  Chain multiple 74HC595 chips together to control more outputs. Connect the Q7' (Pin 9) of the first chip to DS (Pin 14) of the second chip.
+  将多个 74HC595 芯片串联以控制更多输出。将第一个芯片的 Q7'（引脚 9）连接到第二个芯片的 DS（引脚 14）。
 
-* Integrate with Sensors:
+* 与传感器结合：
 
-  Use inputs from sensors or buttons to change the LED patterns dynamically.
+  使用传感器或按键的输入来动态改变 LED 图案。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to use the 74HC595 shift register to expand the output capabilities of your Raspberry Pi Pico 2 W. This technique is invaluable when working with projects that require controlling many outputs with limited GPIO pins.
+在本课中，你学习了如何使用 74HC595 移位寄存器扩展 Raspberry Pi Pico 2 W 的输出能力。当你需要用有限的 GPIO 引脚控制大量输出时，这项技术非常有用。
 

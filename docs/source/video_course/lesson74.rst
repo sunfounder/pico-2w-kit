@@ -1,29 +1,29 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 74:  Create a MicroPython Class for Controlling RGB LED
+第 74 课：创建用于控制 RGB LED 的 MicroPython 类
 ===================================================================================
 
-This tutorial covers creating a MicroPython library for controlling an RGB LED with the Raspberry Pi Pico W:
+本教程介绍如何在 Raspberry Pi Pico W 上创建用于控制 RGB LED 的 MicroPython 库：
 
-* **Concept Overview**: Control RGB LED with a custom RGB_LED class using PWM.
-* **Example Implementation**: Connect RGB LED to GPIO pins, define a class to manage color changes via PWM, and prompt user input to adjust LED color.
-* **Homework Assignment**: Extend the RGB_LED class to add color patterns or more features. Ensure the main program remains simple and leverages the library.
-* **Key Takeaways**: Learn to structure code using custom classes for hardware control and handle user inputs efficiently in MicroPython.
+* **概念概述**：使用自定义的 RGB_LED 类并通过 PWM 控制 RGB LED。
+* **示例实现**：将 RGB LED 连接到 GPIO 引脚，定义一个通过 PWM 管理颜色变化的类，并提示用户输入以调整 LED 颜色。
+* **课后作业**：扩展 RGB_LED 类，添加颜色图案或更多功能。确保主程序保持简单并调用该库。
+* **要点总结**：学习使用自定义类组织硬件控制代码，并在 MicroPython 中高效处理用户输入。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

@@ -1,48 +1,48 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_pir:
 
-PIR Motion Sensor Module
+人体红外传感器（PIR）模块
 ==================================
 
 |img_pir|
 
-The PIR (Passive Infrared) sensor detects infrared radiation, enabling it to sense the presence of organisms that emit heat.
+PIR（被动红外）传感器可检测红外辐射，从而能够感知散发体温的生物的存在。
 
-The sensor is divided into two slots connected to a differential amplifier. When a stationary object is in front of the sensor, both slots receive an equal amount of infrared radiation, resulting in zero output. However, when a moving object passes in front of the sensor, one slot detects more radiation than the other. This imbalance causes the output to fluctuate between high and low. These fluctuations in output voltage indicate motion detection.
+传感器分为两个槽，连接到差分放大器。当传感器前方有静止物体时，两个槽接收到的红外辐射量相等，输出为零。然而，当有移动物体从传感器前方经过时，其中一个槽检测到的辐射多于另一个。这种不平衡会使输出在高电平和低电平之间波动。输出电压的这些波动即表示检测到运动。
 
 |img_PIR_working_principle|
 
-After the sensing module is wired, there is a one-minute initialization. During the initialization, module will output for 0~3 times at intervals. Then the module will be in the standby mode. Please keep the interference of light source and other sources away from the surface of the module so as to avoid the misoperation caused by the interfering signal. Even you'd better use the module without too much wind, because the wind can also interfere with the sensor.
+感应模块接线完成后，有一分钟的初始化时间。初始化期间，模块会以一定间隔输出 0~3 次。之后模块将进入待机模式。请让光源及其他干扰源远离模块表面，以避免干扰信号引起的误动作。最好甚至在风力不太大的环境中使用模块，因为风也会干扰传感器。
 
 |img_pir_back|
 
-**Distance Adjustment**
+**距离调节**
 
-Turning the knob of the distance adjustment potentiometer clockwise, the range of sensing distance increases, and the maximum sensing distance range is about 0-7 meters. If turn it anticlockwise, the range of sensing distance is reduced, and the minimum sensing distance range is about 0-3 meters.
+顺时针转动距离调节电位器的旋钮，感应距离范围增大，最大感应距离范围约为 0-7 米。如果逆时针转动，感应距离范围减小，最小感应距离范围约为 0-3 米。
 
-**Delay adjustment**
+**延时调节**
 
-Rotate the knob of the delay adjustment potentiometer clockwise, you can also see the sensing delay increasing. The maximum of the sensing delay can reach up to 300s. On the contrary, if rotate it anticlockwise, you can shorten the delay with a minimum of 5s. 
+顺时针转动延时调节电位器的旋钮，你也可以看到感应延时增加。感应延时的最大值可达 300s。相反，如果逆时针转动，可以缩短延时，最小为 5s。
 
-**Two Trigger Modes**
+**两种触发模式**
 
-Choosing different modes by using the jumper cap.
+通过跳线帽选择不同的模式。
 
-* **H**: Repeatable trigger mode, after sensing the human body, the module outputs high level. During the subsequent delay period, if somebody enters the sensing range,the output will keep being the high level.
-* **L**: Non-repeatable trigger mode, outputs high level when it senses the human body. After the delay, the output will change from high level into low level automatically.
+* **H**：可重复触发模式，感应到人体后，模块输出高电平。在随后的延时期间，如果有人进入感应范围，输出将保持高电平。
+* **L**：不可重复触发模式，感应到人体时输出高电平。延时结束后，输出会自动从高电平变为低电平。
 
 .. Example 
 .. -------------------
@@ -50,10 +50,10 @@ Choosing different modes by using the jumper cap.
 .. :ref:`Intruder Alarm`
 
 
-**Example**
+**示例**
 
-* :ref:`py_pir` (For MicroPython User)
-* :ref:`py_passage_counter` (For MicroPython User)
-* :ref:`ar_pir` (For Arduino User)
+* :ref:`py_pir` （适用于 MicroPython 用户）
+* :ref:`py_passage_counter` （适用于 MicroPython 用户）
+* :ref:`ar_pir` （适用于 Arduino 用户）
 
 .. * :ref:`per_lucky_cat` (For Piper Make User)

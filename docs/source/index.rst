@@ -1,66 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-|link_pico2w_kit| - A Versatile Hardware Programming Kit
+|link_pico2w_kit| - 一款多功能的硬件编程套件
 ======================================================================
 
 * |link_pico2w_starter_Kit|
 
-Thanks for choosing our |link_pico2w_kit|.
+感谢你选择我们的 |link_pico2w_kit|。
 
 .. note::
-    This document is available in the following languages.
+    本文档提供以下语言版本。
 
         * |link_en_tutorials|
         * |link_jp_tutorials|
         * |link_german_tutorials|
 
 
-    Please click on the respective links to access the document in your preferred language.
+    请点击相应的链接，以你偏好的语言访问本文档。
 
 
-Thank you for choosing the SunFounder Pico 2 W Starter Kit
+感谢你选择 SunFounder Pico 2 W 入门套件
 
-The Pico 2 W Kit is a comprehensive learning and development kit built around the Raspberry Pi Pico 2 W microcontroller. 
-It comes equipped with a variety of modules, including sensors (ultrasonic, RFID, MPU6050, water level), display components 
-(LEDs, dot matrix, 7-segment display, I2C LCD1602), and actuators like motors, servos, and pumps. This kit is designed to 
-enable users to explore hardware programming, interactive projects, and creative designs.
-This documentation is divided into two sections based on the programming environment:
+Pico 2 W 套件是一套以 Raspberry Pi Pico 2 W 微控制器为核心的综合性学习与开发套件。它配备了多种模块，包括传感器（超声波、RFID、MPU6050、水位）、显示器件（LED、点阵、七段数码管、I2C LCD1602），以及电机、舵机、水泵等执行器件。本套件旨在让用户探索硬件编程、互动项目和创意设计。本文档根据编程环境分为两部分：
 
-* :ref:`projects_micropython`: Learn to program and control the kit using MicroPython, focusing on hands-on examples and hardware interaction.
-* :ref:`projects_arduino`: Utilize the Arduino IDE and C/C++ programming to achieve the same hardware functionality through structured exercises and projects.
+* :ref:`projects_micropython`：学习使用 MicroPython 为套件编程并控制它，侧重动手示例与硬件交互。
+* :ref:`projects_arduino`：使用 Arduino IDE 和 C/C++ 编程，通过系统的练习和项目实现相同的硬件功能。
 
-Whether you are a beginner or an experienced programmer, the Pico 2 W Kit provides all the tools and guidance you need to start building exciting projects.
+无论你是初学者还是经验丰富的程序员，Pico 2 W 套件都提供了开始搭建精彩项目所需的全部工具和指导。
 
-Please feel free to e-mail us if you are interested in learning other projects we don't have. We will update our online tutorials as soon as possible.
+如果你有兴趣学习我们尚未提供的其他项目，欢迎发邮件告诉我们。我们会尽快更新在线教程。
 
-Here is the email: service@sunfounder.com.
+邮箱：service@sunfounder.com。
 
 
-**Source Code download**
+**源代码下载**
 
 * :download:`SunFounder Pico 2 W Starter Kit <https://github.com/sunfounder/pico-2w-kit/archive/refs/heads/main.zip>`
 
-* Or check out the code at `Pico 2 W Starter Kit - GitHub <https://github.com/sunfounder/pico-2w-kit>`_
+* 也可以在 `Pico 2 W 入门套件 - GitHub <https://github.com/sunfounder/pico-2w-kit>`_ 查看代码
 
 
-**Content**
+**目录**
 
 .. toctree::
     :maxdepth: 2
 
-    About This Kit <self>
+    关于本套件 <self>
     introduction_to_pico_2w
     download_the_code
     pyproject/for_micropython_user
@@ -70,8 +66,8 @@ Here is the email: service@sunfounder.com.
     faq
 
 
-Copyright Notice
+版权声明
 --------------------------
 
-All contents including but not limited to texts, images, and code in this manual are owned by the SunFounder Company. You should only use it for personal study,investigation, enjoyment, or other non-commercial or nonprofit purposes, under therelated regulations and copyrights laws, without infringing the legal rights of the author and relevant right holders. For any individual or organization that uses these for commercial profit without permission, the Company reserves the right to take legal action.
+本手册中的所有内容，包括但不限于文字、图片和代码，均归 SunFounder 公司所有。你只能在遵守相关规定和版权法律、不侵犯作者及相关权利人合法权益的前提下，将其用于个人学习、研究、娱乐或其他非商业、非营利目的。对于任何未经许可将这些内容用于商业获利的个人或组织，本公司保留采取法律手段的权利。
 

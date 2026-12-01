@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_led_bar:
 
-2.2 Display the Level
+2.2 显示电平
 =============================
 
-In this lesson, we'll learn how to control an LED Bar Graph using the Raspberry Pi Pico . An LED Bar Graph consists of 10 LEDs arranged in a line, typically used to display levels such as volume, signal strength, or other measurements. We'll light up the LEDs sequentially to create a level display effect.
+在本课中，我们将学习如何使用 Raspberry Pi Pico 控制 LED 光柱。LED 光柱由 10 个排成一行的 LED 组成，通常用于显示音量、信号强度或其他测量值等电平。我们将依次点亮 LED，以形成电平显示效果。
 
 |img_led_bar_pin|
 
 * :ref:`cpn_led_bar`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -77,25 +77,25 @@ You can also buy them separately from the links below.
         - 1
         - 
 
-**Circuit Diagram**
+**电路图**
 
 |sch_ledbar|
 
-In this project, each of the 10 LEDs in the LED Bar Graph is connected to the Raspberry Pi Pico 2 W. The anodes (positive terminals) of the LEDs are connected to GPIO pins GP6 through GP15. The cathodes (negative terminals) are connected through 220Ω resistors to the GND (ground) pin.
+本项目将 LED 光柱中的 10 个 LED 分别连接到 Raspberry Pi Pico 2 W。LED 的正极（阳极）连接到 GPIO 引脚 GP6 至 GP15。负极（阴极）通过 220Ω 电阻连接到 GND（接地）引脚。
 
 
 
-**Wiring Diagram**
+**接线图**
 
 |wiring_ledbar|
 
-**Writing the Code**
+**编写代码**
 
 .. note::
 
-    * Open the ``2.2_display_the_level.py`` file under the path of ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click "Run Current Script" or simply press **F5** to run it.
+    * 打开 ``pico-2w-kit-main/micropython`` 路径下的 ``2.2_display_the_level.py`` 文件，或将此代码复制到 Thonny 中，然后点击 "Run Current Script" 或直接按 **F5** 运行。
 
-    * Make sure the "MicroPython (Raspberry Pi Pico).COMxx" interpreter is selected in the bottom right corner of Thonny.
+    * 确保已在 Thonny 右下角选择 "MicroPython (Raspberry Pi Pico).COMxx" 解释器。
 
 .. code-block:: python
 
@@ -121,22 +121,22 @@ In this project, each of the 10 LEDs in the LED Bar Graph is connected to the Ra
           led.value(0)  # Turn the LED off
           utime.sleep(0.2)
 
-When you run the program, the LEDs on the LED Bar Graph will light up sequentially from the first to the last, creating an increasing level effect. Then, they will turn off one by one, simulating a decreasing level.
+运行程序后，LED 光柱上的 LED 会从第一个到最后一个依次点亮，形成逐格上升的电平显示效果。随后它们会逐个熄灭，模拟电平逐格下降。
 
-**Understanding the Code**
+**代码解析**
 
-In this project, we control multiple LEDs using lists and loops in MicroPython, which makes the code efficient and easy to read.
+本项目使用 MicroPython 中的列表和循环来控制多个 LED，使代码高效且易于阅读。
 
-Let's break down the key parts of the code:
+下面我们来拆解代码的关键部分：
 
-1. Importing Modules:
+1. 导入模块：
 
-   * ``import machine``: Provides access to the Raspberry Pi Pico 2 W's hardware functionalities.
-   * ``import utime``: Allows us to use time-related functions like delays.
+   * ``import machine``：提供对 Raspberry Pi Pico 2 W 硬件功能的访问。
+   * ``import utime``：让我们可以使用延时等与时间相关的函数。
 
-2. Defining Pins and Initializing LEDs:
+2. 定义引脚并初始化 LED：
 
-   * We create a list ``pins`` containing the GPIO pin numbers connected to the LEDs and initialize an empty list ``leds`` to store the LED objects.
+   * 我们创建一个列表 ``pins``，包含连接 LED 的 GPIO 引脚编号，并初始化一个空列表 ``leds`` 用于存放 LED 对象。
 
      .. code-block:: python
 
@@ -144,7 +144,7 @@ Let's break down the key parts of the code:
       pins = [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
       leds = []
      
-   * Using a ``for`` loop, we iterate over each pin number, set it as an output pin, and append the corresponding ``Pin`` object to the ``leds`` list.
+   * 使用 ``for`` 循环遍历每个引脚编号，将其设置为输出引脚，并把对应的 ``Pin`` 对象追加到 ``leds`` 列表中。
      
      .. code-block:: python
 
@@ -152,14 +152,14 @@ Let's break down the key parts of the code:
             led = machine.Pin(pin_number, machine.Pin.OUT)
             leds.append(led)
      
-3. Creating the Level Display Effect:
+3. 创建电平显示效果：
 
-   * The ``while True:`` loop runs indefinitely.
-   * Increasing Level:
+   * ``while True:`` 循环会一直运行。
+   * 电平上升：
 
-     * Use a ``for`` loop to iterate over each ``led`` in the ``leds`` list.
-     * ``led.value(1)`` turns the LED on.
-     * ``utime.sleep(0.2)`` adds a 200ms delay before the next LED turns on.
+     * 使用 ``for`` 循环遍历 ``leds`` 列表中的每个 ``led``。
+     * ``led.value(1)`` 点亮 LED。
+     * ``utime.sleep(0.2)`` 在下一个 LED 点亮前增加 200ms 延时。
      
      .. code-block:: python
 
@@ -167,10 +167,10 @@ Let's break down the key parts of the code:
             led.value(1)
             utime.sleep(0.2)
      
-   * Decreasing Level:
+   * 电平下降：
 
-     * Turn off each LED one by one using another ``for`` loop.
-     * ``led.value(0)`` turns the LED off.
+     * 使用另一个 ``for`` 循环逐个关闭每个 LED。
+     * ``led.value(0)`` 关闭 LED。
 
      .. code-block:: python
 
@@ -178,17 +178,17 @@ Let's break down the key parts of the code:
             led.value(0)
             utime.sleep(0.2)
   
-**Experimenting Further**
+**拓展实验**
 
-Feel free to experiment with the code:
+欢迎自行尝试修改代码：
 
-* Change the Speed:
+* 改变速度：
 
-  * Adjust the delay in ``utime.sleep(0.2)`` to make the LEDs light up faster or slower.
+  * 调整 ``utime.sleep(0.2)`` 中的延时，可让 LED 点亮得更快或更慢。
 
-* Reverse the Order:
+* 反转顺序：
 
-  * Use ``reversed(leds)`` to reverse the sequence of the LEDs.
+  * 使用 ``reversed(leds)`` 反转 LED 的顺序。
 
     .. code-block:: python
 
@@ -196,9 +196,9 @@ Feel free to experiment with the code:
             led.value(1)
             utime.sleep(0.2)
     
-* Create a Ping-Pong Effect:
+* 制作乒乓球效果：
 
-  * Make the LEDs light up from left to right and then back from right to left.
+  * 让 LED 从左到右依次点亮，再从右到左返回。
 
     .. code-block:: python
 
@@ -210,13 +210,13 @@ Feel free to experiment with the code:
                 led.value(0)
                 utime.sleep(0.1)
     
-**Conclusion**
+**小结**
 
-By controlling each LED individually, we've created a simple yet effective level display using the Raspberry Pi Pico 2 W. This project demonstrates the power of lists and loops in Python, allowing us to manage multiple outputs efficiently.
+通过分别控制每个 LED，我们用 Raspberry Pi Pico 2 W 实现了一个简单而有效的电平显示。本项目展示了 Python 中列表和循环的强大之处，让我们能高效地管理多个输出。
 
-Understanding how to work with multiple GPIO pins and using programming structures like lists and loops is essential for more complex projects, such as creating animations, controlling multiple sensors, or building interactive devices.
+掌握如何使用多个 GPIO 引脚，以及如何运用列表和循环等编程结构，对于实现更复杂的项目（如制作动画、控制多个传感器或搭建交互设备）至关重要。
 
-**References**
+**参考资料**
 
 * |link_python_for|
 * |link_python_list|

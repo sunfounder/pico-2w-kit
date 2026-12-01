@@ -1,63 +1,63 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_temp:
 
 
-2.13 Thermometer
+2.13 温度计
 ===========================
 
-In this lesson, we'll learn how to use a **thermistor** with the Raspberry Pi Pico 2 W to measure temperature. A thermistor is a type of resistor whose resistance varies significantly with temperature. Specifically, we'll use a Negative Temperature Coefficient (NTC) thermistor, which decreases its resistance as the temperature increases.
+本课中，我们将学习如何使用 **热敏电阻** 配合 Raspberry Pi Pico 2 W 测量温度。热敏电阻是一种阻值随温度显著变化的电阻。具体来说，我们将使用负温度系数（NTC）热敏电阻，其阻值随温度升高而减小。
 
 
 * :ref:`cpn_thermistor`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -66,7 +66,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
@@ -78,22 +78,22 @@ You can also buy them separately from the links below.
         - |link_thermistor_buy|
 
 
-**Understanding the Thermistor**
+**了解热敏电阻**
 
-An NTC thermistor is a temperature-sensitive resistor. Its resistance decreases as the temperature rises. By incorporating it into a voltage divider circuit, we can measure the voltage across it, which changes with temperature. Using the Raspberry Pi Pico 2 W's analog-to-digital converter (ADC), we can read this voltage and calculate the corresponding temperature.
+NTC 热敏电阻是一种对温度敏感的电阻。其阻值随温度升高而减小。将它接入分压电路后，我们可以测量其两端的电压，而该电压随温度变化。利用 Raspberry Pi Pico 2 W 的模数转换器（ADC），我们可以读取这一电压并计算出相应的温度。
 
-**Circuit Diagram**
+**电路图**
 
 |sch_temp|
 
-In this circuit, a 10K resistor and an NTC thermistor form a voltage divider, with GP28 reading the voltage across the thermistor. The 10K resistor also provides protection by limiting current.
+在该电路中，10K 电阻与 NTC 热敏电阻构成分压电路，GP28 读取热敏电阻两端的电压。10K 电阻还通过限流起到保护作用。
 
-* **High Temperature**: The thermistor's resistance decreases, lowering its voltage and the GP28 reading. At high enough temperatures, resistance approaches zero, and GP28 reads close to 0.
-* **Low Temperature**: The thermistor's resistance increases, raising its voltage and the GP28 value. In extreme cold, resistance becomes nearly infinite, and GP28 reads close to 65535.
+* **高温**：热敏电阻阻值减小，其两端电压降低，GP28 的读数也随之降低。温度足够高时，阻值趋近于零，GP28 读数接近 0。
+* **低温**：热敏电阻阻值增大，其电压和 GP28 的读数随之升高。在极冷环境中，阻值几乎无穷大，GP28 读数接近 65535。
 
-The 10K resistor ensures 3.3V and GND are not directly connected, preventing a short circuit.
+10K 电阻确保 3.3V 与 GND 不会直接相连，从而防止短路。
 
-**Wiring Diagram**
+**接线图**
 
 |wiring_temp|
  
@@ -102,18 +102,18 @@ The 10K resistor ensures 3.3V and GND are not directly connected, preventing a s
 .. #. Connect another lead of thermistor to the negative power bus.
 
 .. note::
-    * The thermistor is black and marked 103.
-    * The color ring of the 10K ohm resistor is red, black, black, red and brown.
+    * 热敏电阻为黑色，标有 103。
+    * 10K 欧姆电阻的色环为红、黑、黑、红、棕。
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython program to read the analog value from the thermistor, calculate the temperature in Celsius and Fahrenheit, and display it.
+我们将编写一个 MicroPython 程序，读取热敏电阻的模拟值，计算摄氏度与华氏度温度并显示出来。
 
 .. note::
 
-    * Open the ``2.13_thermometer.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``2.13_thermometer.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
 
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -154,73 +154,73 @@ We'll write a MicroPython program to read the analog value from the thermistor, 
         # Wait before the next reading
         utime.sleep(2)
 
-When the code is running, the console will display the temperature in Celsius and Fahrenheit.
+代码运行时，控制台会显示以摄氏度和华氏度表示的温度。
 
-* Try touching the thermistor to see the temperature increase.
-* Use ice or a cold object to observe the temperature decrease.
+* 试着用手指触摸热敏电阻，观察温度升高。
+* 用冰块或冷的物体接触它，观察温度下降。
 
-**Understanding the Code**
+**代码解析**
 
-#. Import Modules:
+#. 导入模块：
 
-   * ``machine``: Provides access to hardware-related functions.
-   * ``utime``: Allows us to use time-related functions like sleep.
-   * ``math``: Contains mathematical functions like log.
+   * ``machine``：提供对硬件相关功能的访问。
+   * ``utime``：让我们可以使用与时间相关的函数，例如 sleep。
+   * ``math``：包含 log 等数学函数。
 
-#. Constants:
+#. 常量：
 
-   * ``BETA``: The Beta coefficient of the thermistor (provided in the datasheet, commonly around 3950).
-   * ``T0``: Reference temperature in Kelvin (25°C + 273.15).
-   * ``R0``: Resistance of the thermistor at T0 (10 kΩ).
+   * ``BETA``：热敏电阻的 Beta 系数（见数据手册，通常约为 3950）。
+   * ``T0``：以开尔文表示的参考温度（25°C + 273.15）。
+   * ``R0``：热敏电阻在 T0 时的阻值（10 kΩ）。
 
-#. Initialize the ADC Pin:
+#. 初始化 ADC 引脚：
 
-   * ``thermistor = machine.ADC(28)``: Sets up GP28 as an analog input.
+   * ``thermistor = machine.ADC(28)``：将 GP28 设为模拟输入。
 
-#. Main Loop:
+#. 主循环：
 
-   * ``analog_value = thermistor.read_u16()``: Reads the raw analog value.
-   * ``voltage = analog_value * 3.3 / 65535``: Converts the raw value to a voltage.
-   * ``Rt = (voltage * R0) / (3.3 - voltage)``: Uses the voltage divider formula to find the thermistor's resistance.
-   * ``tempK = 1 / ( (1 / T0) + (1 / BETA) * math.log(Rt / R0) )``: Uses the Steinhart-Hart equation simplified for a single Beta value.
-   * Convert Kelvin to Celsius and Fahrenheit:
+   * ``analog_value = thermistor.read_u16()``：读取原始模拟值。
+   * ``voltage = analog_value * 3.3 / 65535``：将原始值转换为电压。
+   * ``Rt = (voltage * R0) / (3.3 - voltage)``：用分压公式求出热敏电阻的阻值。
+   * ``tempK = 1 / ( (1 / T0) + (1 / BETA) * math.log(Rt / R0) )``：使用针对单一 Beta 值简化的 Steinhart-Hart 方程。
+   * 将开尔文转换为摄氏度和华氏度：
      
      .. code-block:: python
     
         tempC = tempK - 273.15
         tempF = tempC * 9 / 5 + 32
 
-   * ``print('Temperature: {:.2f}°C {:.2f}°F'.format(tempC, tempF))``: Print the Results
-   * ``utime.sleep(2)``: Waits 2 seconds before taking the next reading.
+   * ``print('Temperature: {:.2f}°C {:.2f}°F'.format(tempC, tempF))``：打印结果
+   * ``utime.sleep(2)``：等待 2 秒后采集下一次读数。
 
 
-**Understanding the Temperature Calculation**
+**理解温度计算**
 
-* Steinhart-Hart Equation:
+* Steinhart-Hart 方程：
 
-The Steinhart-Hart equation provides a model of the thermistor's resistance as a function of temperature:
+Steinhart-Hart 方程给出了热敏电阻阻值随温度变化的模型：
 
 |temp_format|
 
-* ``T`` is the temperature of the thermistor in Kelvin.
-* ``T0`` is a reference temperature, usually at 25°C (which is 273.15 + 25 in Kelvin).
-* ``B`` is the beta parameter of the material, the beta coefficient of the NTC thermistor used in this kit is 3950.
-* ``R`` is the resistance we measure.
-* ``R0`` is the resistance at the reference temperature T0, the resistance of the NTC thermistor in this kit at 25°C is 10 kilohms.
+* ``T`` 是热敏电阻的温度，单位为开尔文。
+* ``T0`` 是参考温度，通常为 25°C（即 273.15 + 25 开尔文）。
+* ``B`` 是材料的 beta 参数，本套件所用 NTC 热敏电阻的 beta 系数为 3950。
+* ``R`` 是我们测得的阻值。
+* ``R0`` 是参考温度 T0 下的阻值，本套件中 NTC 热敏电阻在 25°C 时的阻值为 10 千欧。
 
-**Safety Note**
+**安全提示**
 
-Be careful when applying heat to the thermistor. Do not expose it to high temperatures that could damage it or the Raspberry Pi Pico 2.
+给热敏电阻加热时请小心。不要让它接触过高的温度，以免损坏热敏电阻或 Raspberry Pi Pico 2。
 
-**Experimenting Further**
+**拓展实验**
 
-* **Data Logging**: Modify the code to log temperature readings to a file on the Pico.
-* **Temperature Thresholds**: Add conditions to trigger actions when the temperature exceeds or falls below certain values (e.g., turn on an LED or activate a buzzer).
-* **Display Output**: Connect an LCD or OLED display to show the temperature readings.
+* **数据记录**：修改代码，将温度读数记录到 Pico 上的文件中。
+* **温度阈值**：添加条件，在温度高于或低于特定值时触发动作（例如点亮 LED 或启动蜂鸣器）。
+* **显示输出**：连接 LCD 或 OLED 显示屏来显示温度读数。
 
-**Conclusion**
+**小结**
 
-By using a thermistor with the Raspberry Pi Pico 2 W, you've created a basic thermometer capable of measuring temperature changes. This project demonstrates how to read analog inputs, perform calculations, and interpret sensor data to derive meaningful information.
+借助热敏电阻与 Raspberry Pi Pico 2 W，你制作出一个能测量温度变化的基本温度计。本项目演示了如何读取模拟输入、进行计算，并解读传感器数据以得出有意义的信息。
 
 
 

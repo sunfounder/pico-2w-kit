@@ -1,62 +1,62 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_rfid:
 
 
-6.5 Interfacing RFID
+6.5 连接 RFID
 ===========================================
 
-In this lesson, we'll explore how to use **Radio Frequency Identification (RFID)** technology with the Raspberry Pi Pico 2 W. RFID allows for wireless communication between a reader and tags, which can be used for identification, authentication, and data storage.
+本课中，我们将探索如何将 **射频识别（RFID）** 技术用于 Raspberry Pi Pico 2 W。RFID 允许读写器与标签之间进行无线通信，可用于识别、认证和数据存储。
 
 * :ref:`cpn_mfrc522`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,47 +65,47 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_mfrc522`
         - 1
         - |link_rfid_buy|
 
-**Understanding RFID**
+**了解 RFID**
 
-RFID technology uses electromagnetic fields to automatically identify and track tags attached to objects. The tags contain electronically stored information, which can be read from a distance without direct line-of-sight.
+RFID 技术利用电磁场自动识别和跟踪附着在物体上的标签。标签内包含以电子方式存储的信息，可以在一定距离外读取，无需直视。
 
-* **RFID Reader (MFRC522):** A device that emits radio waves to communicate with RFID tags.
-* **RFID Tag:** A small object, such as a card or key fob, that contains a microchip and antenna. It can be passive (no battery) or active (battery-powered).
+* **RFID 读写器（MFRC522）：** 一种发射无线电波与 RFID 标签通信的设备。
+* **RFID 标签：** 一种小型物体，例如卡片或钥匙扣，内含微芯片和天线。它可以是无源的（不带电池），也可以是有源的（由电池供电）。
 
-**Schematic**
+**原理图**
 
 |sch_rfid|
 
-**Wiring**
+**接线**
 
 |wiring_rfid|
 
-**Writing the Code**
+**编写代码**
 
-We'll write two separate scripts:
+我们将编写两个独立的脚本：
 
 .. note::
 
-    Here you need to use the libraries in ``mfrc522`` folder, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    这里需要使用 ``mfrc522`` 文件夹中的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
-1. Writing Data to an RFID Tag:
+1. 向 RFID 标签写入数据：
 
-   * ``SimpleMFRC522`` class from the ``mfrc522`` library simplifies interactions with the RFID reader.
-   * The reader is initialized with the specified SPI pins.
-   * Prompts the user to input data to write.
-   * Instructs the user to place the tag near the reader.
-   * Writes the data to the tag using ``reader.write(data)``.
+   * ``mfrc522`` 库中的 ``SimpleMFRC522`` 类简化了与 RFID 读写器的交互。
+   * 使用指定的 SPI 引脚初始化读写器。
+   * 提示用户输入要写入的数据。
+   * 提示用户把标签靠近读写器。
+   * 使用 ``reader.write(data)`` 把数据写入标签。
 
    .. note::
 
-       Open the ``6.5_rfid_write.py`` file from ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click “Run Current Script” or simply press F5 to run it.
+       打开 ``pico-2w-kit-main/micropython`` 中的 ``6.5_rfid_write.py`` 文件，或把这段代码复制到 Thonny 中，然后点击“Run Current Script”或直接按 F5 运行。
 
    .. code-block:: python
 
@@ -126,37 +126,37 @@ We'll write two separate scripts:
 
         write_to_tag()
 
-   After running, the following occurs:
+   运行后会发生以下情况：
    
-   * The program displays: 
+   * 程序显示：
    
      .. code-block::
    
        Enter data to write to the tag:"
    
-   * You input the text you want to write to the RFID tag and press Enter.
-   * The program then shows:
+   * 你输入想写入 RFID 标签的文本并按回车。
+   * 程序接着显示：
    
      .. code-block::
        
        Place your tag near the reader...
    
-   * You place the RFID tag near the reader module.
-   * After successfully writing the data, it displays:
+   * 你把 RFID 标签靠近读写模块。
+   * 数据写入成功后，会显示：
    
      .. code-block::
    
        Data written successfully!
 
-2. Reading Data from an RFID Tag:
+2. 从 RFID 标签读取数据：
 
-   * Instructs the user to place the tag near the reader.
-   * Reads the tag's ID and stored text using ``reader.read()``.
-   * Prints out the tag's ID and the data read from the tag.
+   * 提示用户把标签靠近读写器。
+   * 使用 ``reader.read()`` 读取标签的 ID 和已存储的文本。
+   * 打印标签的 ID 以及从标签读到的数据。
 
    .. note::
 
-       Open the ``6.5_rfid_read.py`` file from ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click “Run Current Script” or simply press F5 to run it.
+       打开 ``pico-2w-kit-main/micropython`` 中的 ``6.5_rfid_read.py`` 文件，或把这段代码复制到 Thonny 中，然后点击“Run Current Script”或直接按 F5 运行。
 
 
    .. code-block:: python
@@ -178,33 +178,32 @@ We'll write two separate scripts:
    
        read_from_tag()
    
-   After running, the program prints the message "Place your tag near the reader...".
-   You need to place an RFID tag near the MFRC522 reader module, then program prints the retrieved information to the console. The output will look something like:
+   运行后，程序会打印消息 "Place your tag near the reader..."。你需要把 RFID 标签靠近 MFRC522 读写模块，随后程序会把读取到的信息打印到控制台。输出大致如下：
    
    .. code-block:: 
    
        Tag ID: 1234567890
        Data: Your stored message
 
-**Understanding the Code**
+**代码解析**
 
-* **RFID Communication**: The MFRC522 module communicates with the RFID tag using radio waves. When the tag is within range, the reader can read or write data to the tag's memory.
-* **SPI Interface**: The module communicates with the Pico via the SPI protocol, allowing for fast data transfer.
-* **Data Storage**: RFID tags have limited storage capacity, suitable for storing small amounts of data like IDs or short text.
+* **RFID 通信**：MFRC522 模块通过无线电波与 RFID 标签通信。当标签进入有效范围时，读写器可以读写标签存储器中的数据。
+* **SPI 接口**：该模块通过 SPI 协议与 Pico 通信，可实现快速的数据传输。
+* **数据存储**：RFID 标签的存储容量有限，适合存储 ID 或简短文本这样的小量数据。
 
-**Applications**
+**应用**
 
-* **Access Control Systems**: Use RFID tags as keys to unlock doors or devices.
-* **Inventory Management**: Track items in a warehouse or store by tagging them with RFID tags.
-* **Attendance Systems**: Record attendance by scanning RFID tags assigned to individuals.
+* **门禁系统**：把 RFID 标签当作钥匙，用来开门或解锁设备。
+* **库存管理**：给仓库或商店中的物品贴上 RFID 标签，以此来跟踪它们。
+* **考勤系统**：通过扫描分配给个人的 RFID 标签来记录考勤。
 
-**Experimenting Further**
+**拓展实验**
 
-* **Multiple Tags**: Try writing different data to multiple tags and reading them back.
-* **Security Measures**: Implement basic authentication to prevent unauthorized access.
-* **Data Formatting**: Store structured data, such as JSON or CSV, for more complex applications.
+* **多个标签**：尝试向多个标签写入不同的数据，再把它们读回来。
+* **安全措施**：实现基础的认证，防止未经授权的访问。
+* **数据格式**：存储 JSON 或 CSV 等结构化数据，用于更复杂的应用。
 
-**Conclusion**
+**小结**
 
-In this lesson, you've learned how to interface an RFID reader with the Raspberry Pi Pico 2 W to read and write data to RFID tags. This technology opens up possibilities for numerous applications in identification, tracking, and automation.
+在本课中，你学会了如何把 RFID 读写器与 Raspberry Pi Pico 2 W 连接，从而读写 RFID 标签中的数据。这项技术为身份识别、追踪和自动化领域的众多应用带来了可能。
 

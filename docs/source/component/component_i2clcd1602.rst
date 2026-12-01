@@ -1,60 +1,60 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_i2c_lcd:
 
 I2C LCD1602
-==============
+===============
 
 |i2c_lcd1602|
 
-* **GND**: Ground
-* **VCC**: Voltage supply, 5V.
-* **SDA**: Serial data line. Connect to VCC through a pullup resistor.
-* **SCL**: Serial clock line. Connect to VCC through a pullup resistor.
+* **GND**：接地
+* **VCC**：供电电压，5V。
+* **SDA**：串行数据线。通过上拉电阻连接到 VCC。
+* **SCL**：串行时钟线。通过上拉电阻连接到 VCC。
 
-As we know, LCDs and other displays greatly enhance human-machine interaction. However, they share a common drawback: connecting them to a controller requires multiple I/O pins, which can quickly consume the available ports and limit the controller's ability to perform other functions.
+众所周知，LCD 等显示屏极大地增强了人机交互。但它们有一个共同的缺点：将其连接到控制器需要占用多个 I/O 引脚，很快就会耗尽可用的端口，并限制控制器执行其他功能的能力。
 
-To address this issue, the LCD1602 with an I2C module was developed. The I2C module features a built-in PCF8574 chip that converts I2C serial data into parallel data, allowing the LCD to operate while significantly reducing the number of I/O pins required.
+为解决这一问题，人们开发了带 I2C 模块的 LCD1602。该 I2C 模块内置 PCF8574 芯片，可将 I2C 串行数据转换为并行数据，使 LCD 得以工作，同时显著减少所需的 I/O 引脚数量。
 
-* `PCF8574 Datasheet <https://www.ti.com/lit/ds/symlink/pcf8574.pdf?ts=1627006546204&ref_url=https%253A%252F%252Fwww.google.com%252F>`_
+* `PCF8574 数据手册 <https://www.ti.com/lit/ds/symlink/pcf8574.pdf?ts=1627006546204&ref_url=https%253A%252F%252Fwww.google.com%252F>`_
 
-**I2C Address**
+**I2C 地址**
 
-The default address is basically 0x27, in a few cases it may be 0x3F.
+默认地址基本上是 0x27，少数情况下可能是 0x3F。
 
-Taking the default address of 0x27 as an example, the device address can be modified by shorting the A0/A1/A2 pads; in the default state, A0/A1/A2 is 1, and if the pad is shorted, A0/A1/A2 is 0.
+以默认地址 0x27 为例，可通过短接 A0/A1/A2 焊盘来修改设备地址；默认状态下 A0/A1/A2 为 1，若焊盘被短接，则 A0/A1/A2 为 0。
 
 |i2c_address|
 
-**Backlight/Contrast**
+**背光/对比度**
 
-Backlight can be enabled by jumper cap, unplugg the jumper cap to disable the backlight. The blue potentiometer on the back is used to adjust the contrast (the ratio of brightness between the brightest white and the darkest black).
+背光可通过跳线帽启用，拔下跳线帽即可关闭背光。背面的蓝色电位器用于调节对比度（最亮白色与最暗黑色之间的亮度比）。
 
 
 |back_lcd1602|
 
-* **Shorting Cap**: Backlight can be enabled by this cap, unplugg this cap to disable the backlight.
-* **Potentiometer**: It is used to adjust the contrast (the clarity of the displayed text), which is increased in the clockwise direction and decreased in the counterclockwise direction.
+* **短接帽**：用此帽可启用背光，拔下此帽即可关闭背光。
+* **电位器**：用于调节对比度（显示文字的清晰度），顺时针方向增大，逆时针方向减小。
 
 
 
 
-**Example**
+**示例**
 
-* :ref:`py_lcd` (For MicroPython User)
-* :ref:`py_room_temp` (For MicroPython User)
-* :ref:`py_guess_number` (For MicroPython User)
-* :ref:`py_iot_openweather` (For MicroPython User)
-* :ref:`ar_lcd` (For Arduino User)
+* :ref:`py_lcd` （适用于 MicroPython 用户）
+* :ref:`py_room_temp` （适用于 MicroPython 用户）
+* :ref:`py_guess_number` （适用于 MicroPython 用户）
+* :ref:`py_iot_openweather` （适用于 MicroPython 用户）
+* :ref:`ar_lcd` （适用于 Arduino 用户）

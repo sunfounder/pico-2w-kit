@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 19:  Button Control of RGB LED in Micropython
+第 19 课：在 MicroPython 中用按键控制 RGB LED
 =============================================================================
 
-This tutorial covers using multiple push buttons to control the RGB channels of an LED on the Raspberry Pi Pico W:
+本教程介绍使用多个按键控制 Raspberry Pi Pico W 上 LED 的 RGB 通道：
 
-* **Introduction**: Overview of using three push buttons to control RGB LED channels.
-* **Homework Solution**: Solution for creating toggle switches for RGB LED using push buttons.
-* **Circuit Setup**: Wiring three push buttons and RGB LED to the Pico W, connecting through GPIO pins and resistors.
-* **Code Explanation**: Initializes GPIO, creates objects for LED channels and buttons, and implements toggle logic for each channel.
-* **Practical Demonstration**: Demonstrates code execution, testing button functionality, and debugging techniques.
+* **简介**：概述如何使用三个按键控制 RGB LED 的各个通道。
+* **作业讲解**：使用按键为 RGB LED 实现切换开关的解答。
+* **电路搭建**：将三个按键和 RGB LED 连接到 Pico W，通过 GPIO 引脚和电阻连接。
+* **代码解析**：初始化 GPIO，为 LED 通道和按键创建对象，并实现每个通道的切换逻辑。
+* **实际演示**：演示代码执行、测试按键功能以及调试技巧。
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

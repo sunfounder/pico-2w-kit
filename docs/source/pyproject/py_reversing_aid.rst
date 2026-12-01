@@ -2,63 +2,61 @@
 
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_reversing_aid:
 
-7.10 Building a Reversing Aid
+7.10 制作倒车辅助系统
 =================================
 
-In this project, we'll create a **Reversing Aid System** using the Raspberry Pi Pico 2 W, an ultrasonic sensor, an LED, and a buzzer. 
-This system simulates how real-world parking sensors work by detecting the distance to an obstacle and providing audio and visual 
-feedback that changes based on proximity. You can attach this setup to a remote-controlled car to mimic the experience of reversing into a garage.
+在本项目中，我们将使用 Raspberry Pi Pico 2 W、超声波模块、一个 LED 和蜂鸣器制作一个 **倒车辅助系统**。该系统通过检测与障碍物的距离，并根据距离远近提供不断变化的声音和灯光提示，来模拟现实中泊车雷达的工作方式。你可以把这套装置安装到遥控小车上，模拟倒车入库的体验。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -67,7 +65,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_transistor`
@@ -78,7 +76,7 @@ You can also buy them separately from the links below.
         - 2(1KΩ, 220Ω)
         - |link_resistor_buy|
     *   - 7
-        - Active :ref:`cpn_buzzer`
+        - 有源蜂鸣器 :ref:`cpn_buzzer`
         - 1
         -
     *   - 8
@@ -90,34 +88,34 @@ You can also buy them separately from the links below.
         - 1
         - |link_ultrasonic_buy|
 
-**Understanding the Components**
+**了解各器件**
 
-* **Ultrasonic Sensor (HC-SR04):** Measures the distance to an object by sending out ultrasonic waves and measuring the time it takes for the echo to return.
-* **Buzzer:** Provides audio feedback; beeps more frequently as the object gets closer.
-* **LED:** Provides visual feedback; blinks more rapidly as the object gets closer.
+* **超声波模块（HC-SR04）：** 通过发出超声波并测量回波返回所需的时间，来测量与物体的距离。
+* **蜂鸣器：** 提供声音反馈；物体越近，蜂鸣越频繁。
+* **LED：** 提供灯光反馈；物体越近，闪烁越快。
 
-**Schematic**
+**原理图**
 
 |sch_reversing_aid|
 
 
-**Wiring**
+**接线**
 
 |wiring_reversing_aid| 
 
-**Writing the Code**
+**编写代码**
 
-We'll write a MicroPython script that:
+我们将编写一个 MicroPython 脚本，它可以：
 
-* Measures the distance using the ultrasonic sensor.
-* Adjusts the beep frequency of the buzzer and the blink rate of the LED based on the distance.
-* Provides continuous feedback as the object moves closer or further away.
+* 使用超声波模块测量距离。
+* 根据距离调整蜂鸣器的鸣叫频率和 LED 的闪烁频率。
+* 在物体靠近或远离时持续提供反馈。
 
 .. note::
 
-    * Open the ``7.10_reversing_aid.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``7.10_reversing_aid.py``，或把代码复制到 Thonny 中，然后点击 "Run" 或按 F5 运行。
 
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
 
 .. code-block:: python
 
@@ -178,17 +176,15 @@ We'll write a MicroPython script that:
     except KeyboardInterrupt:
         print("Measurement stopped by User")
 
-Once the code is running, place an object at varying distances from the ultrasonic sensor.
-Observe the changes in the beep frequency and LED blink rate.
-The console will display the measured distance.
+运行代码后，把物体放在与超声波模块不同距离的位置。观察蜂鸣频率和 LED 闪烁频率的变化。控制台会显示测量到的距离。
 
-**Understanding the Code**
+**代码解析**
 
-#. Distance Measurement:
+#. 距离测量：
 
-   * The ``measure_distance()`` function sends a 10-microsecond pulse to the TRIG pin.
-   * It then measures the time until the ECHO pin goes high and then back low.
-   * Calculates the distance based on the time it takes for the ultrasonic pulse to return.
+   * ``measure_distance()`` 函数向 TRIG 引脚发送一个 10 微秒的脉冲。
+   * 然后测量 ECHO 引脚变为高电平再回到低电平所经历的时间。
+   * 根据超声波脉冲返回所需的时间计算出距离。
 
    .. code-block:: python
 
@@ -212,10 +208,10 @@ The console will display the measured distance.
             return distance
 
 
-#. Alert Function:
+#. 报警函数：
 
-   * The ``alert(interval)`` function turns the buzzer and LED on for 0.1 seconds and then off.
-   * The interval parameter adjusts the pause between alerts based on the distance.
+   * ``alert(interval)`` 函数让蜂鸣器和 LED 响 0.1 秒后再关闭。
+   * interval 参数根据距离调整两次提示之间的暂停时间。
 
    .. code-block:: python
 
@@ -238,10 +234,10 @@ The console will display the measured distance.
             distance = (timepassed * 0.0343) / 2  # Convert to cm
             return distance
 
-#. Main Loop:
+#. 主循环：
 
-   * Continuously measures the distance.
-   * Adjusts the alert frequency according to predefined distance thresholds.
+   * 持续测量距离。
+   * 根据预设的距离阈值调整提示频率。
 
    .. code-block:: python
 
@@ -263,34 +259,34 @@ The console will display the measured distance.
         except KeyboardInterrupt:
             print("Measurement stopped by User")
         
-**Safety Considerations**
+**安全注意事项**
 
-* Voltage Levels:
+* 电压水平：
 
-  * Be cautious with the ECHO pin voltage from the ultrasonic sensor if using 5V.
-  * Use a voltage divider or level shifter to protect the Pico's GPIO pins.
+  * 如果使用 5V 供电，要注意超声波模块 ECHO 引脚的电压。
+  * 使用分压电路或电平转换器来保护 Pico 的 GPIO 引脚。
 
-* Power Supply:
+* 电源：
 
-  Ensure the power supply can handle the current requirements of all components.
+  确保电源能够满足所有器件的电流需求。
 
-**Experimenting Further**
+**拓展实验**
 
-* Visual Display:
+* 可视化显示：
 
-  Add an LCD or OLED display to show the distance visually.
+  增加一个 LCD 或 OLED 显示屏，以可视化的方式显示距离。
 
-* Multiple Sensors:
+* 多个传感器：
 
-  Use additional ultrasonic sensors to cover more directions.
+  使用额外的超声波模块，覆盖更多方向。
 
-* Advanced Alerts:
+* 更高级的提示：
 
-  Implement different tones or patterns on the buzzer for different distances.
+  针对不同距离，让蜂鸣器发出不同的音调或节奏。
 
-**Conclusion**
+**小结**
 
-You've successfully built a Reversing Aid System using the Raspberry Pi Pico 2 W! This project demonstrates how sensors can be used to provide real-time feedback, a fundamental concept in robotics and automation.
+你已经成功用 Raspberry Pi Pico 2 W 制作了一个倒车辅助系统！本项目演示了如何用传感器提供实时反馈，这是机器人和自动化领域的一个基本概念。
 
 
 

@@ -1,32 +1,32 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 27:  Creating Lissajous Patterns on an OLED Display
+第 27 课：在 OLED 显示屏上创建利萨如图形
 =============================================================================
 
-This tutorial covers generating Lissajous patterns on an OLED display using the Raspberry Pi Pico W:
+本教程介绍使用 Raspberry Pi Pico W 在 OLED 显示屏上生成利萨如图形：
 
-* **Introduction**: Goal is to generate a floating "potato chip" Lissajous pattern on an OLED display using the Raspberry Pi Pico W.
-* **Recap and Setup**: Reviews drawing circles and introduces the math for Lissajous patterns using sine and cosine functions.
-* **Generating the Pattern**: Provides code to draw a circle, then modifies it to create the Lissajous pattern using trigonometric functions.
-* **Enhancing the Pattern**: Adjusts parameters and adds phase shift for a rotating effect.
-* **Practical Demonstration**: Shows the Lissajous pattern on the OLED, optimizing speed for smooth animations.
-* **Homework Assignment**: Task to create a Lissajous pattern and post results on YouTube, experimenting with parameters.
+* **简介**：目标是在 OLED 显示屏上使用 Raspberry Pi Pico W 生成一个漂浮的“薯片”利萨如图形。
+* **回顾与设置**：回顾绘制圆形，并介绍使用正弦和余弦函数生成利萨如图形的数学原理。
+* **生成图形**：提供绘制圆形的代码，然后修改它，使用三角函数创建利萨如图形。
+* **改进图形**：调整参数并添加相位偏移以实现旋转效果。
+* **实际演示**：在 OLED 上显示利萨如图形，并优化速度以获得平滑动画。
+* **课后作业**：创建利萨如图形并将结果发布到 YouTube，尝试不同的参数。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

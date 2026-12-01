@@ -1,70 +1,70 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_transistor:
 
-2.15 Two Kinds of Transistors
+2.15 两种三极管
 ==========================================
 
-In this lesson, we'll explore two types of transistors: the **S8050 (NPN)** and the **S8550 (PNP)**. Transistors are commonly used as electronic switches, and we’ll see how both types can be used to control an LED with a button.
+本节课我们将认识两种三极管：**S8050（NPN）** 和 **S8550（PNP）**。三极管常用作电子开关，我们也会看到如何用这两种三极管配合按键控制 LED。
 
 |img_NPN&PNP|
 
-* **NPN (S8050)**: This type of transistor allows current to flow from the **collector** to the **emitter** when a high signal is applied to the **base**.
-* **PNP (S8550)**: For PNP transistors, current flows from the **emitter** to the **collector** when a low signal is applied to the **base**.
+* **NPN（S8050）**：当 **基极** 施加高电平时，这类三极管允许电流从 **集电极** 流向 **发射极**。
+* **PNP（S8550）**：对于 PNP 三极管，当 **基极** 施加低电平时，电流从 **发射极** 流向 **集电极**。
 
 
-While both transistors serve similar purposes, they behave oppositely when it comes to signal control. Let’s use these transistors to control an LED based on button input.
+虽然两种三极管的用途相似，但在信号控制上表现相反。接下来我们就用这两种三极管，根据按键输入来控制 LED。
 
 
 :ref:`cpn_transistor`
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -73,11 +73,11 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_resistor`
-        - 3(220Ω, 1KΩ, 10KΩ)
+        - 3（220Ω、1KΩ、10KΩ）
         - |link_resistor_buy|
     *   - 6
         - :ref:`cpn_led`
@@ -89,37 +89,37 @@ You can also buy them separately from the links below.
         - |link_button_buy|
     *   - 8
         - :ref:`cpn_transistor`
-        - 1(S8050/S8550)
+        - 1（S8050/S8550）
         - |link_transistor_buy|
 
 
-**Way to connect NPN (S8050) transistor**
+**NPN（S8050）三极管的接线方式**
 
 |sch_s8050|
 
-In this circuit, pressing the button sends a **high signal** to the GP14 pin. When GP15 outputs a high signal, the NPN transistor conducts, allowing current to flow through the LED, lighting it up.
+在本电路中，按下按键会向 GP14 引脚发送 **高电平信号**。当 GP15 输出高电平时，NPN 三极管导通，电流流过 LED，使其点亮。
 
 
 |wiring_s8050|
 
-**Way to connect PNP(S8550) transistor**
+**PNP（S8550）三极管的连接方式**
 
 |sch_s8550|
 
-For the PNP transistor circuit, the button starts with a low signal on GP14 and changes to high when pressed. When GP15 outputs a **low signal**, the PNP transistor conducts, allowing current to flow and lighting up the LED.
+在 PNP 三极管电路中，按键未按下时 GP14 为低电平，按下后变为高电平。当 GP15 输出 **低电平** 时，PNP 三极管导通，电流流过并使 LED 点亮。
 
 |wiring_s8550|
 
 
 
-**Writing the Code**
+**编写代码**
 
-Both the NPN and PNP transistors can be controlled with the same code. The button's status is read, and depending on whether it's pressed or not, the Pico outputs a high or low signal to GP15.
+NPN 和 PNP 三极管都可以用同一份代码控制。程序读取按键状态，并根据按键是否按下，由 Pico 向 GP15 输出高电平或低电平信号。
 
 .. note::
 
-    * Open the ``2.15_transistor.py`` from ``pico-2w-kit-main/micropython`` or copy the code into Thonny, then click "Run" or press F5.
-    * Ensure the correct interpreter is selected: MicroPython (Raspberry Pi Pico).COMxx. 
+    * 从 ``pico-2w-kit-main/micropython`` 打开 ``2.15_transistor.py``，或将代码复制到 Thonny 中，然后点击“Run”或按 F5。
+    * 确保已选择正确的解释器：MicroPython (Raspberry Pi Pico).COMxx。
     
 
 .. code-block:: python
@@ -138,19 +138,19 @@ Both the NPN and PNP transistors can be controlled with the same code. The butto
             signal.value(0)  # Send low signal to the transistor
 
 
-**Results**
+**结果**
 
-* NPN Circuit (S8050):
+* NPN 电路（S8050）：
 
-  The LED lights up when the button is pressed because the NPN transistor conducts when a high signal is applied to its base.
+  按下按键时 LED 点亮，因为 NPN 三极管在基极施加高电平信号时导通。
 
-* PNP Circuit (S8550):
+* PNP 电路（S8550）：
 
-  The LED lights up when the button is released because the PNP transistor conducts when a low signal is applied to its base.
+  松开按键时 LED 点亮，因为 PNP 三极管在基极施加低电平信号时导通。
 
-Both circuits demonstrate how transistors can be used to control current flow based on different types of signals.
+这两个电路都演示了如何用三极管根据不同类型的信号控制电流通断。
 
-**Conclusion**
+**小结**
 
-By experimenting with these two transistors, you gain a better understanding of how NPN and PNP transistors function and how to use them in circuits to control electronic devices.
+通过动手实验这两种三极管，你能更好地理解 NPN 与 PNP 三极管的工作原理，以及如何在电路中用它们控制电子器件。
 

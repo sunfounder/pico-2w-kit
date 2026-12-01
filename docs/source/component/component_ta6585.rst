@@ -1,58 +1,51 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_ta6586:
 
-TA6586 - Motor Driver Chip
+TA6586 - 电机驱动芯片
 =================================
 
 |img_ta6586|
 
-TA6586 is a monolithic IC designed for driving bi-directional DC motor. It has
-two pins of logic inputs for controlling the direction, forward and backward.
-The circuit feature good anti-interference performance, small standby current and
-low output saturation pressure drop. It has a built-in clamp diode to reverse the impact
-of the release of inductive load current, making it in the drive relays, DC motors,
-stepper motors or control the use of switching power safe and reliable.
-TA6586 is suitable for toy vehicles, remote-controlled aircraft motor drive, automatic
-valve motor, electromagnetic lock drive, precision instruments and other circuits.
+TA6586 是一款用于驱动双向直流电机的单片 IC。它有两个逻辑输入引脚，用来控制正转和反转方向。该电路抗干扰性能好、待机电流小、输出饱和压降低。它内置钳位二极管，可抑制感性负载电流释放时的冲击，使其在驱动继电器、直流电机、步进电机或控制开关电源时安全可靠。TA6586 适用于玩具车、遥控飞机电机驱动、自动阀门电机、电磁锁驱动、精密仪器等电路。
 
-**Features**
+**特性**
 
-* Low stand-by current: ≦2uA
-* Wide supply voltage range
-* Built-in Brake Function
-* Thermal Shutdown protection
-* Over Current Limit and Short Circuit Protect Function
-* DIP8 Pb-Free package.
+* 待机电流低：≦2uA
+* 宽电源电压范围
+* 内置制动功能
+* 过热关断保护
+* 过流限制与短路保护功能
+* DIP8 无铅封装。
 
-**Pin Function**
+**引脚功能**
 
 |img_ta6586_pin|
 
 
-**Input Truth Table**
+**输入真值表**
 
 |img_ta6586_priciple|
 
 
-**Example**
+**示例**
 
-* :ref:`py_motor` (For MicroPython User)
-* :ref:`ar_motor` (For Arduino User)
-* :ref:`py_pump` (For MicroPython User)
-* :ref:`ar_pump` (For Arduino User)
-* :ref:`py_iot_sunfounder_controller_plant` (For MicroPython User)
+* :ref:`py_motor` （适用于 MicroPython 用户）
+* :ref:`ar_motor` （适用于 Arduino 用户）
+* :ref:`py_pump` （适用于 MicroPython 用户）
+* :ref:`ar_pump` （适用于 Arduino 用户）
+* :ref:`py_iot_sunfounder_controller_plant` （适用于 MicroPython 用户）
 
 .. * :ref:`per_smart_fan` (For Piper Make User)

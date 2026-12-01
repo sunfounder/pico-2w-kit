@@ -1,33 +1,33 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-Lesson 32: Mobile Weather Station Project
+第32课：可移动气象站项目
 =============================================================================
 
-This tutorial covers creating a portable weather station using the Raspberry Pi Pico W:
+本教程介绍如何使用 Raspberry Pi Pico W 制作一个可移动的气象站：
 
-* **Connecting to WiFi**: Import libraries, create a WLAN object, and connect to WiFi.
-* **Fetching Weather Data**: Use OpenWeatherMap API to retrieve real-time weather data, requiring an API key.
-* **Parsing JSON Data**: Extract temperature, humidity, pressure, sunrise, and sunset times from the JSON response.
-* **Displaying Data on OLED**: Set up and connect an OLED display, use the ``ssd1306`` library, and update weather data on the screen in a loop.
-* **Powering the Device**: Power the Raspberry Pi Pico W with a Power Pack for portability.
-* **Code Explanation**: Initialize the OLED, connect to WiFi, fetch and display weather data, and set a loop for periodic updates.
-* **Homework Assignment**: Add an RGB LED to indicate weather conditions based on temperature, humidity, or wind speed.
+* **连接 WiFi**：导入库、创建 WLAN 对象并连接 WiFi。
+* **获取天气数据**：使用 OpenWeatherMap API 获取实时天气数据，需要 API Key。
+* **解析 JSON 数据**：从 JSON 响应中提取温度、湿度、气压、日出和日落时间。
+* **在 OLED 上显示数据**：设置并连接 OLED 显示屏，使用 ``ssd1306`` 库，在循环中更新屏幕上的天气数据。
+* **为设备供电**：使用电池盒为 Raspberry Pi Pico W 供电，以便随身携带。
+* **代码解析**：初始化 OLED、连接 WiFi、获取并显示天气数据，并设置循环定时更新。
+* **作业**：添加一个 RGB LED，根据温度、湿度或风速指示天气状况。
 
 
 
-**Video**
+**视频**
 
 .. raw:: html
 

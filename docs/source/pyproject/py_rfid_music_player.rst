@@ -1,60 +1,60 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_music_player:
 
-7.8 RFID Music Player
+7.8 RFID 音乐播放器
 ==========================
 
-In this project, we'll create an **RFID Music Player** using the Raspberry Pi Pico 2 W, an MFRC522 RFID reader, a passive buzzer, and WS2812 RGB LEDs. By writing musical notes to RFID tags, we'll read them back and have the Pico play the corresponding melody while displaying colorful LED effects. This project combines RFID technology with music generation, allowing you to store and share melodies on RFID cards or key fobs.
+在本项目中，我们将使用 Raspberry Pi Pico 2 W、MFRC522 RFID 读写器、无源蜂鸣器和 WS2812 RGB LED 制作一个 **RFID 音乐播放器**。我们把音符写入 RFID 标签，再读回来，让 Pico 播放相应的旋律，同时显示绚丽的 LED 效果。本项目把 RFID 技术与音乐生成结合起来，让你可以把旋律存储在 RFID 卡或钥匙扣上并与人分享。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -63,7 +63,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_transistor`
@@ -74,7 +74,7 @@ You can also buy them separately from the links below.
         - 1(1KΩ)
         - |link_resistor_buy|
     *   - 7
-        - Passive :ref:`cpn_buzzer`
+        - 无源 :ref:`cpn_buzzer`
         - 1
         - |link_passive_buzzer_buy|
     *   - 8
@@ -86,35 +86,35 @@ You can also buy them separately from the links below.
         - 1
         - |link_ws2812_buy|
 
-**Understanding the Components**
+**了解各器件**
 
-* **MFRC522 RFID Reader Module**: A low-cost RFID reader that communicates over SPI. It can read and write data to RFID tags operating at 13.56 MHz.
-* **RFID Tags/Key Fobs**: Passive devices that can store small amounts of data. We'll write musical notes to these tags.
-* **Passive Buzzer**: An electronic component that can produce sound when driven with a PWM signal. We'll use it to play musical notes.
-* **WS2812 RGB LEDs**: Also known as NeoPixels, these LEDs can display a wide range of colors and can be individually controlled over a single data line.
+* **MFRC522 RFID 读写模块**：一款低成本的 RFID 读写器，通过 SPI 通信。它可以读写工作在 13.56 MHz 的 RFID 标签。
+* **RFID 标签/钥匙扣**：可存储少量数据的无源器件。我们将把音符写入这些标签。
+* **无源蜂鸣器**：一种电子器件，在 PWM 信号驱动下可以发声。我们将用它来演奏音符。
+* **WS2812 RGB LED**：也称 NeoPixel，这类 LED 可以显示丰富的颜色，并能通过一根数据线单独控制。
 
-**Schematic**
+**原理图**
 
 |sch_music_player|
 
 
-**Wiring**
+**接线**
 
 |wiring_rfid_music_player| 
 
 
-**Writing the Code**
+**编写代码**
 
-We'll write two scripts:
+我们将编写两个脚本：
 
-* ``6.5_rfid_write.py``: To store the musical notes on the RFID tag.
-* ``7.8_rfid_music_player.py``: To read the stored notes and play the melody.
+* ``6.5_rfid_write.py``：用于把音符存储到 RFID 标签上。
+* ``7.8_rfid_music_player.py``：用于读取已存储的音符并播放旋律。
 
 .. note::
 
-    Here you need to use the libraries in ``mfrc522`` folder, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    这里需要使用 ``mfrc522`` 文件夹中的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
-#. Open the ``6.5_rfid_write.py`` file from ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click “Run Current Script” or simply press F5 to run it.
+#. 打开 ``pico-2w-kit-main/micropython`` 中的 ``6.5_rfid_write.py`` 文件，或把这段代码复制到 Thonny 中，然后点击“Run Current Script”或直接按 F5 运行。
 
    .. code-block:: python
 
@@ -135,9 +135,9 @@ We'll write two scripts:
 
         write_to_tag()
 
-#. After running, type ``EEFGGFEDCCDEEDD EEFGGFEDCCDEDCC`` in the shell, then bring the RFID tag near the reader to store a score of "Ode to Joy". Wait for the confirmation message: "Data written successfully!"
+#. 运行后，在 shell 中输入 ``EEFGGFEDCCDEEDD EEFGGFEDCCDEDCC``，然后把 RFID 标签靠近读写器，即可存入一段《欢乐颂》的乐谱。等待确认消息："Data written successfully!"。
 
-#. Open the ``7.8_rfid_music_player.py`` file from ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click “Run Current Script” or simply press F5 to run it.
+#. 打开 ``pico-2w-kit-main/micropython`` 中的 ``7.8_rfid_music_player.py`` 文件，或把这段代码复制到 Thonny 中，然后点击“Run Current Script”或直接按 F5 运行。
 
    .. code-block:: python
 
@@ -207,78 +207,78 @@ We'll write two scripts:
 
 
 
-#. After running, the console will display: "Place your tag near the reader...".
+#. 运行后，控制台会显示："Place your tag near the reader..."。
 
-   Place the RFID Tag Near the Reader:
+   把 RFID 标签靠近读写器：
    
-   * The Pico reads the data from the tag.
-   * The console displays the tag ID and text.
-   * The buzzer plays the melody corresponding to the notes stored on the tag.
-   * The WS2812 LEDs light up with effects synchronized to the music.
+   * Pico 读取标签中的数据。
+   * 控制台显示标签 ID 和文本。
+   * 蜂鸣器播放与标签上存储的音符对应的旋律。
+   * WS2812 LED 随着与音乐同步的效果亮起。
 
-**Understanding the Code**
+**代码解析**
 
-* RFID Interaction:
+* RFID 交互：
 
-  * The ``SimpleMFRC522`` class simplifies reading and writing to RFID tags.
-  * **Writing Data**: In ``write_to_tag()``, user input is written to the tag.
-  * **Reading Data**: In ``read_and_play()``, data is read from the tag when it's near the reader.
+  * ``SimpleMFRC522`` 类简化了对 RFID 标签的读写。
+  * **写入数据**：在 ``write_to_tag()`` 中，用户输入的内容会被写入标签。
+  * **读取数据**：在 ``read_and_play()`` 中，标签靠近读写器时会从中读取数据。
 
-* Music Playback:
+* 音乐播放：
 
-  * **Notes Dictionary**: Maps ``note`` characters to frequencies.
-  * **Parsing Notes**: The text from the RFID tag is cleaned and iterated character by character.
-  * **Playing Notes**: For each character, the corresponding frequency is played on the buzzer.
+  * **音符字典**：把 ``note`` 字符映射为频率。
+  * **解析音符**：对 RFID 标签上的文本进行清理，并逐字符遍历。
+  * **播放音符**：对每个字符，用蜂鸣器播放相应的频率。
 
-* LED Effects:
+* LED 效果：
 
-  * **WS2812 Control**: The ``ws`` object controls the RGB LEDs.
-  * **Lighting LEDs**: For each note played, an LED lights up with a random color.
+  * **WS2812 控制**：``ws`` 对象控制 RGB LED。
+  * **点亮 LED**：每播放一个音符，就有一颗 LED 以随机颜色亮起。
 
-* Timing:
+* 时序：
 
-  * **Note Duration**: Each note is played for 300 milliseconds.
-  * **Pause Between Notes**: A short pause of 100 milliseconds between notes.
+  * **音符时长**：每个音符播放 300 毫秒。
+  * **音符间停顿**：音符之间短暂停顿 100 毫秒。
 
-**Experimenting Further**
+**拓展实验**
 
-* Create Your Own Melodies:
+* 创作自己的旋律：
 
-  * Write different musical notes to RFID tags.
-  * Use notes C, D, E, F, G, A, B, and N (for rest).
-  * Share your musical RFID tags with friends.
+  * 向 RFID 标签写入不同的音符。
+  * 使用音符 C、D、E、F、G、A、B 以及 N（表示休止）。
+  * 把你的音乐 RFID 标签分享给朋友。
 
-* Extend Note Range:
+* 扩展音域：
 
-  * Add more octaves by defining additional frequencies.
-  * Update the notes dictionary accordingly.
+  * 通过定义更多频率来增加八度。
+  * 相应地更新音符字典。
 
-* Visual Enhancements:
+* 视觉增强：
 
-  * Modify the light_led function to create different LED patterns.
-  * Synchronize LED effects more closely with the music.
+  * 修改 light_led 函数，做出不同的 LED 图案。
+  * 让 LED 效果与音乐配合得更紧密。
 
-* Multiple Tags for Different Songs:
+* 多张标签对应不同歌曲：
 
-  * Program multiple RFID tags with different melodies.
-  * Build a simple RFID-based music library.
+  * 给多张 RFID 标签写入不同的旋律。
+  * 建立一个简单的基于 RFID 的音乐库。
 
-**Understanding Limitations**
+**了解局限性**
 
-* Data Storage on RFID Tags:
+* RFID 标签的数据存储：
 
-  * RFID tags have limited storage capacity (typically up to 48 characters for the MFRC522).
-  * Keep your musical sequences concise.
+  * RFID 标签的存储容量有限（MFRC522 通常最多 48 个字符）。
+  * 让音乐序列尽量简短。
 
-* Audio Quality:
+* 音质：
 
-  * Passive buzzers produce simple tones.
-  * For better sound quality, consider using an active speaker with a DAC output.
+  * 无源蜂鸣器只能产生简单的音调。
+  * 若想获得更好的音质，可以考虑使用带 DAC 输出的有源音箱。
 
-* RFID Tag Compatibility:
+* RFID 标签兼容性：
 
-  Ensure that your RFID tags are compatible with the MFRC522 reader.
+  确保你的 RFID 标签与 MFRC522 读写器兼容。
 
-**Conclusion**
+**小结**
 
-You've successfully created an RFID Music Player using the Raspberry Pi Pico 2 W! This project combines RFID technology, music generation, and LED control to create an interactive and enjoyable experience. By storing melodies on RFID tags, you can easily share and play different tunes.
+你已经成功用 Raspberry Pi Pico 2 W 制作了一个 RFID 音乐播放器！本项目把 RFID 技术、音乐生成和 LED 控制结合起来，带来互动而有趣的体验。通过把旋律存储在 RFID 标签上，你可以轻松分享并播放不同的曲子。

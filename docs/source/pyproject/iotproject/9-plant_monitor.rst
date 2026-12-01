@@ -1,62 +1,61 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _py_iot_sunfounder_controller_plant:
 
-8.9 Plant Monitor in @SunFounder Controller
+8.9 在 @SunFounder Controller 中监测植物
 ================================================
 
-With this project, you will learn how to build a plant watering system using the Sunfounder Controller APP.
+通过本项目，你将学习如何使用 Sunfounder Controller APP 构建一个植物浇水系统。
 
-In the APP, you can check the current temperature and humidity of the environment, as well as the level of water in potted plants.
-To water the plants, you can also click the button on the APP.
+在 APP 中，你可以查看当前环境的温度和湿度，以及盆栽植物的水位。要给植物浇水，你也可以点击 APP 上的按钮。
 
 
-**Required Components**
+**所需器件**
 
-In this project, we need the following components. 
+本项目需要以下器件。
 
-It's definitely convenient to buy a whole kit, here's the link: 
+购买整套套件会更方便，链接如下：
 
 .. list-table::
     :widths: 20 20 20
     :header-rows: 1
 
-    *   - Name	
-        - ITEMS IN THIS KIT
-        - LINK
-    *   - Pico 2 W Starter Kit	
+    *   - 名称
+        - 套件中的物品
+        - 链接
+    *   - Pico 2 W 入门套件
         - 450+
         - |link_pico2w_kit|
 
-You can also buy them separately from the links below.
+也可以在下方链接中单独购买。
 
 .. list-table::
     :widths: 5 20 5 20
     :header-rows: 1
 
-    *   - SN
-        - COMPONENT	
-        - QUANTITY
-        - LINK
+    *   - 序号
+        - 元件
+        - 数量
+        - 链接
 
     *   - 1
         - :ref:`cpn_pico_2w`
         - 1
         - |link_pico2w_buy|
     *   - 2
-        - Micro USB Cable
+        - Micro USB 线
         - 1
         - 
     *   - 3
@@ -65,7 +64,7 @@ You can also buy them separately from the links below.
         - |link_breadboard_buy|
     *   - 4
         - :ref:`cpn_wire`
-        - Several
+        - 若干
         - |link_wires_buy|
     *   - 5
         - :ref:`cpn_dht11`
@@ -84,7 +83,7 @@ You can also buy them separately from the links below.
         - 1
         -  
     *   - 9
-        - Power Pack
+        - 电池盒
         - 1
         -  
     *   - 10
@@ -92,34 +91,34 @@ You can also buy them separately from the links below.
         - 1
         -  
 
-**Steps**
+**步骤**
 
 .. note::
-    It is recommended that you complete the previous project :ref:`py_iot_sunfounder_controller`, as that will help you get to grips with the basic use of the SunFounder Controller.
+    建议你先完成上一个项目 :ref:`py_iot_sunfounder_controller`，这将有助于你掌握 SunFounder Controller 的基本用法。
 
-#. Build the circuit.
+#. 搭建电路。
 
     .. image:: img/wiring/10.sc_2_bb.png
 
-#. Create a new controller, add the following widgets and change their names.
+#. 创建一个新控制器，添加以下控件并修改它们的名称。
 
     .. image:: img/10_plant2.jpg
         :width: 800
 
-#. Open the ``10_plant_monitor.py`` under the path of ``pico-2w-kit-main/micropython/iot``. Click the **Run current script** button or press F5 to run it. After successful connection, you will see the IP of Pico 2 W.
+#. 打开 ``pico-2w-kit-main/micropython/iot`` 路径下的 ``10_plant_monitor.py``。点击 **Run current script** 按钮或按 F5 运行。连接成功后，你将看到 Pico 2 W 的 IP。
 
     .. image:: img/10_plant_monitor.png
 
 
-#. Returning to the SunFounder APP, click Run after connecting to PicoW. On the APP, you will be able to see the temperature and humidity of the environment, as well as the water level of the potted plant. You can click the button to water the potted plant for five seconds if you think it's short of water.
+#. 回到 SunFounder APP，连接 PicoW 后点击 Run。在 APP 上，你将能看到环境的温度和湿度，以及盆栽植物的水位。如果你觉得它缺水，可以点击按钮为盆栽植物浇水五秒。
 
     .. image:: img/10_plant2.jpg
         :width: 800
 
-#. If you want this script to be able to boot up, you can save it to the Raspberry Pi Pico 2 W as ``main.py``.
+#. 如果你希望此脚本能够开机自动运行，可以将其保存为 ``main.py`` 到 Raspberry Pi Pico 2 W 中。
 
-**How it works?**
+**工作原理**
 
-This project works basically the same way as :ref:`py_iot_sunfounder_controller`.
+本项目的工作原理与 :ref:`py_iot_sunfounder_controller` 基本相同。
 
-In addition the project also uses DHT11, pump and water level module, you can see the details of using these components in :ref:`py_dht11` , :ref:`py_pump`, :ref:`py_water`.
+此外，本项目还使用了 DHT11、水泵和水位模块，这些器件的使用详情可在 :ref:`py_dht11`、:ref:`py_pump`、:ref:`py_water` 中查看。

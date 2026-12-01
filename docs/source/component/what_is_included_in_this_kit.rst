@@ -1,30 +1,30 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-What is Included in This Kit
+套件包含哪些器件
 =============================
 
-The following is a list of this kit so you can check the contents of the kit once you receive it.
+下面是本套件的清单，收到套件后可对照检查内容。
 
-There are some components in the kit that are very small and look the same, and staff may miss or send them by mistake when packing the kit. You are welcome to send us the name of the missing or incorrect component if you find one.
+套件中有一些元件非常小且外形相似，工作人员在包装时可能会漏装或装错。如果你发现缺少或装错的元件，欢迎把名称告诉我们。
 
-Here is the email: service@sunfounder.com.
+邮箱：service@sunfounder.com。
 
 |compoents_list|
 
 
-**Basic**
+**基础**
 
 .. toctree::
     :maxdepth: 1
@@ -39,7 +39,7 @@ Here is the email: service@sunfounder.com.
     component_power_module
 
 
-**Chip**
+**芯片**
 
 .. toctree::
     :maxdepth: 1
@@ -47,7 +47,7 @@ Here is the email: service@sunfounder.com.
     component_74hc595
     component_ta6585
 
-**Display**
+**显示**
 
 .. toctree::
     :maxdepth: 1
@@ -61,14 +61,14 @@ Here is the email: service@sunfounder.com.
     component_i2clcd1602
     component_ws2812
 
-**Sound**
+**声音**
 
 .. toctree::
     :maxdepth: 1
 
     component_buzzer
 
-**Actuators**
+**执行器**
 
 .. toctree::
     :maxdepth: 1
@@ -80,7 +80,7 @@ Here is the email: service@sunfounder.com.
 
 
 
-**Controller**
+**控制器**
 
 .. toctree::
     :maxdepth: 1
@@ -95,7 +95,7 @@ Here is the email: service@sunfounder.com.
     component_mpr121
     component_rfid
 
-**Sensor**
+**传感器**
 
 .. toctree::
     :maxdepth: 1

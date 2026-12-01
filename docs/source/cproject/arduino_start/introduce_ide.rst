@@ -1,58 +1,58 @@
 .. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
-1.2 Introduce of Arduino IDE
+1.2 Arduino IDE 简介
 =================================
 
 .. image:: img/sp_ide_2.png
 
-1. **Verify**: Compile your code. Any syntax problem will be prompted with errors.
+1. **Verify**：编译代码。任何语法问题都会以错误提示出来。
 
-2. **Upload**: Upload the code to your board. When you click the button, the RX and TX LEDs on the board will flicker fast and won't stop until the upload is done.
+2. **Upload**：将代码上传到开发板。点击该按钮后，开发板上的 RX 和 TX LED 会快速闪烁，直到上传完成才停止。
 
-3. **Debug**: For line-by-line error checking.
+3. **Debug**：用于逐行检查错误。
 
-4. **Select Board**: Quick setup board and port.
+4. **Select Board**：快速设置开发板和端口。
 
-5. **Serial Plotter**: Check the change of reading value.
+5. **Serial Plotter**：查看读数的变化。
 
-6. **Serial Monitor**: Click the button and a window will appear. It receives the data sent from your control board. It is very useful for debugging.
+6. **Serial Monitor**：点击该按钮会弹出一个窗口，它接收控制板发送的数据，对调试非常有用。
 
-7. **File**: Click the menu and a drop-down list will appear, including file creating, opening, saving, closing, some parameter configuring, etc.
+7. **File**：点击该菜单会弹出下拉列表，包含新建、打开、保存、关闭文件以及一些参数配置等操作。
 
-8. **Edit**: Click the menu. On the drop-down list, there are some editing operations like **Cut**, **Copy**, **Paste**, **Find**, and so on, with their corresponding shortcuts.
+8. **Edit**：点击该菜单，下拉列表中有 **剪切**、**复制**、**粘贴**、**查找** 等编辑操作，以及对应的快捷键。
 
-9. **Sketch**: Includes operations like **Verify**, **Upload**, **Add** files, etc. More important function is **Include Library** - where you can add libraries.
+9. **Sketch**：包含 **验证**、**上传**、**添加** 文件等操作。更重要的功能是 **Include Library**，可以在这里添加库。
 
-10. **Tool**: Includes some tools - the most frequently used Board (the board you use) and Port (the port your board is at). Every time you want to upload the code, you need to select or check them.
+10. **Tool**：包含一些工具，最常用的是 Board（你使用的开发板）和 Port（开发板所在的端口）。每次上传代码时，都需要选择或确认它们。
 
-11. **Help**: If you're a beginner, you may check the options under the menu and get the help you need, including operations in IDE, introduction information, troubleshooting, code explanation, etc.
+11. **Help**：如果你是初学者，可以查看该菜单下的选项，获取所需的帮助，包括 IDE 的操作说明、介绍信息、故障排除、代码讲解等。
 
-12. **Output Bar**: Switch the output tab here.
+12. **Output Bar**：在这里切换输出选项卡。
 
-13. **Output Window**: Print information.
+13. **Output Window**：打印信息。
 
-14. **Board and Port**: Here you can preview the board and port selected for code upload. You can select them again by **Tools** -> **Board** / **Port** if any is incorrect.
+14. **Board and Port**：在这里可以预览为上传代码所选的开发板和端口。如果其中有不正确的，可以通过 **Tools** -> **Board** / **Port** 重新选择。
 
-15. The editing area of the IDE. You can write code here.
+15. IDE 的编辑区。你可以在这里编写代码。
 
-16. **Sketchbook**: For managing sketch files.
+16. **Sketchbook**：用于管理示例程序文件。
 
-17. **Board Manager**: For managing board driver.
+17. **Board Manager**：用于管理开发板驱动。
 
-18. **Library Manager**: For managing your library files.
+18. **Library Manager**：用于管理你的库文件。
 
-19. **Debug**: Help debugging code.
+19. **Debug**：帮助调试代码。
 
-20. **Search**: Search the codes from your sketches.
+20. **Search**：在示例程序中搜索代码。

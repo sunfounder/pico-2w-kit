@@ -1,44 +1,43 @@
 ﻿.. note::
 
-    Hello, welcome to the SunFounder Raspberry Pi & Arduino & ESP32 Enthusiasts Community on Facebook! Dive deeper into Raspberry Pi, Arduino, and ESP32 with fellow enthusiasts.
+    你好，欢迎加入 Facebook 上的 SunFounder Raspberry Pi & Arduino & ESP32 爱好者社区！与同好们一起深入探索 Raspberry Pi、Arduino 和 ESP32。
 
-    **Why Join?**
+    **为什么加入？**
 
-    - **Expert Support**: Solve post-sale issues and technical challenges with help from our community and team.
-    - **Learn & Share**: Exchange tips and tutorials to enhance your skills.
-    - **Exclusive Previews**: Get early access to new product announcements and sneak peeks.
-    - **Special Discounts**: Enjoy exclusive discounts on our newest products.
-    - **Festive Promotions and Giveaways**: Take part in giveaways and holiday promotions.
+    - **专家支持**：在我们的社区和团队帮助下，解决售后问题和技术难题。
+    - **学习与分享**：交流技巧与教程，提升你的技能。
+    - **独家预览**：抢先了解新品发布与内幕消息。
+    - **专属折扣**：享受最新产品的独家优惠。
+    - **节日活动与赠品**：参与赠品发放和节日促销活动。
 
-    👉 Ready to explore and create with us? Click [|link_sf_facebook|] and join today!
+    👉 准备好和我们一起探索与创造了吗？点击 [|link_sf_facebook|] 立即加入！
 
 .. _cpn_water_level:
 
-Water Level Sensor Module
+水位传感器模块
 =================================
 
 |img_water_sensor|
 
-The water level sensor detects the water level and transmits the signal to a controller. The controller’s computer compares the measured water level with the preset value to calculate the deviation. Based on this deviation, it sends "on" or "off" commands to the feedwater valve, ensuring the water level in the vessel reaches the desired setting.
+水位传感器检测水位并将信号传送给控制器。控制器的计算机会把测得的水位与预设值比较，计算出偏差，再根据偏差向补水阀发送“开”或“关”的指令，使容器中的水位达到设定值。
 
-**Design and Functionality**
-The sensor features ten exposed copper traces: five power traces and five sensor traces arranged in an interleaved pattern. When submerged in water, the traces are bridged, allowing current to flow. The circuit board also includes a power indicator LED, which lights up when the sensor is powered.
+**设计与功能** 传感器上有十段裸露的铜走线：五段电源走线和五段传感走线，交错排列。浸入水中时，这些走线被水桥接，电流得以流动。电路板上还有一个电源指示灯 LED，传感器通电时会点亮。
 
-The traces function as a variable resistor, with resistance changing based on water immersion:
+这些走线相当于一个可变电阻，其阻值随浸水程度变化：
 
-- More Water: Increased conductivity lowers the resistance.
-- Less Water: Reduced conductivity raises the resistance.
+- 水更多：导电性增强，阻值下降。
+- 水更少：导电性减弱，阻值上升。
 
-The sensor processes this varying resistance into an output voltage signal, which is sent to a microcontroller. The microcontroller uses this signal to determine the water level accurately.
+传感器把变化的阻值转换为输出电压信号，送到微控制器。微控制器利用该信号准确判断水位。
 
 .. warning:: 
-    The sensor cannot be fully submerged in water, please only leave the part where the ten traces are located in contact with water. In addition, energizing the sensor in a humid environment will speed up the corrosion of the probe and cut the life of the sensor, so we recommend that you only supply power when taking readings.
+    传感器不能完全浸入水中，请只让十段走线所在的部分接触水。此外，在潮湿环境中给传感器通电会加速探头的腐蚀，缩短传感器寿命，因此建议只在读取数据时供电。
 
 
-**Example**
+**示例**
 
-* :ref:`py_water` (For MicroPython User)
-* :ref:`py_iot_sunfounder_controller_plant` (For MicroPython User)
-* :ref:`ar_water` (For Arduino User)
+* :ref:`py_water` （适用于 MicroPython 用户）
+* :ref:`py_iot_sunfounder_controller_plant` （适用于 MicroPython 用户）
+* :ref:`ar_water` （适用于 Arduino 用户）
 
 .. * :ref:`per_water_tank` (For Piper Make User)
