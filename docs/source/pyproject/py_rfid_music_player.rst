@@ -107,14 +107,14 @@
 
 我们将编写两个脚本：
 
-* ``6.5_rfid_write.py``：用于把音符存储到 RFID 标签上。
+* ``7.8_rfid_write.py``：用于把音符存储到 RFID 标签上。
 * ``7.8_rfid_music_player.py``：用于读取已存储的音符并播放旋律。
 
 .. note::
 
-    这里需要使用 ``mfrc522`` 文件夹中的库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
+    这里需要使用 ``mfrc522.py`` 库，请检查它是否已上传到 Pico，详细教程请参考 :ref:`add_libraries_py`。
 
-#. 打开 ``pico-2w-kit-main/micropython`` 中的 ``6.5_rfid_write.py`` 文件，或把这段代码复制到 Thonny 中，然后点击“Run Current Script”或直接按 F5 运行。
+#. 打开 ``pico-2w-kit-main/micropython`` 中的 ``7.8_rfid_write.py`` 文件，或把这段代码复制到 Thonny 中，然后点击“Run Current Script”或直接按 F5 运行。
 
    .. code-block:: python
 
