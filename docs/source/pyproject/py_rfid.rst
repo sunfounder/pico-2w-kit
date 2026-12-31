@@ -93,15 +93,15 @@ RFID技術は、電磁場を利用してタグを自動的に識別・追跡し�
 
 .. note::
 
-    ここでは ``mfrc522`` フォルダ内のライブラリを使用する必要があります。Picoにアップロードされているか確認してください。詳細なチュートリアルについては :ref:`add_libraries_py` を参照してください。
+    ここでは ``mfrc522.py`` ライブラリを使用する必要があります。Picoにアップロードされているか確認してください。詳細なチュートリアルについては :ref:`add_libraries_py` を参照してください。
 
-1. RFIDタグにデータを書き込む:
+1. RFIDタグに個人データを書き込む:
 
-   * ``mfrc522`` ライブラリの ``SimpleMFRC522`` クラスを使用して、RFIDリーダーとのインタラクションを簡略化します。
-   * リーダーは指定されたSPIピンで初期化されます。
-   * ユーザーに書き込むデータの入力を促します。
-   * タグをリーダーの近くに置くよう指示します。
-   * ``reader.write(data)`` を使用してデータをタグに書き込みます。
+   * ``MFRC522`` オブジェクトを作成し、``PCD_Init()`` で初期化します。
+   * ``PICC_IsNewCardPresent()`` でタグを待ち、``PICC_ReadCardSerial()`` でタグを選択します。
+   * ユーザーに姓と名を入力させます。
+   * ``PCD_Authenticate()`` で認証した後、``MIFARE_Write()`` で姓を block 1 と block 2 に、名を block 4 に書き込みます。
+   * 書き込み後、``MIFARE_Read()`` で 3 つの block を読み返し、書き込み結果を確認します。
 
    .. note::
 
@@ -109,87 +109,257 @@ RFID技術は、電磁場を利用してタグを自動的に識別・追跡し�
 
    .. code-block:: python
 
-        from mfrc522 import SimpleMFRC522
+        # Write personal data to a MIFARE card (MFRC522, MicroPython)
+        # Ported from the Arduino example rfid_write_personal_data.ino (MFRC522 library)
+        # Data layout:
+        #   block 1 and 2 = Family name (32 bytes, padded with spaces)
+        #   block 4       = First name  (16 bytes, padded with spaces)
+        # Wiring (SPI0): SDA(CS)=GP17  SCK=GP18  MOSI=GP19  MISO=GP16  RST=GP9
+        #                3.3V -> 3V3 (pin 36)  GND -> GND
+        #
+        # Run the script and type the names in the Thonny Shell (ASCII only), then
+        # press Enter. Blocks 1/2/4 are read back and printed after writing.
+        import time
         from machine import Pin, SPI
+        from mfrc522 import MFRC522
 
-        # RFIDリーダーの初期化
-        reader = SimpleMFRC522(spi_id=0, sck=18, mosi=19, miso=16, cs=17, rst=9)
+        spi = SPI(0, baudrate=1000000, polarity=0, phase=0,
+                  sck=Pin(18), mosi=Pin(19), miso=Pin(16))
+        mfrc522 = MFRC522(spi, Pin(17, Pin.OUT, value=1), Pin(9, Pin.OUT, value=1))
+        mfrc522.PCD_Init()
+        print("Write personal data on a MIFARE PICC ")
+        print("Version:", hex(mfrc522.PCD_GetVersion()))
 
-        def write_to_tag():
-            try:
-                data = input("Enter data to write to the tag: ")
-                print("Place your tag near the reader...")
-                reader.write(data)
-                print("Data written successfully!")
-            finally:
-                pass  # 必要ならクリーンアップ処理
+        key = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
 
-        write_to_tag()
+
+        def wait_card():
+            while True:
+                if mfrc522.PICC_IsNewCardPresent():
+                    if mfrc522.PICC_ReadCardSerial():
+                        return True
+                # A card that was halted by the previous operation ignores REQA;
+                # use WUPA to wake it up again.
+                st, atqa = mfrc522.PICC_WakeupA()
+                if st == mfrc522.STATUS_OK:
+                    if mfrc522.PICC_ReadCardSerial():
+                        return True
+                time.sleep_ms(50)
+
+
+        def write_block(block, data):
+            status = mfrc522.PCD_Authenticate(
+                mfrc522.PICC_CMD_MF_AUTH_KEY_A, block, key, mfrc522.uid)
+            if status != mfrc522.STATUS_OK:
+                print("PCD_Authenticate() failed:", mfrc522.GetStatusCodeName(status))
+                return False
+            status = mfrc522.MIFARE_Write(block, data)
+            if status != mfrc522.STATUS_OK:
+                print("MIFARE_Write() failed:", mfrc522.GetStatusCodeName(status))
+                return False
+            print("MIFARE_Write() success: block", block)
+            return True
+
+
+        def read_block(block):
+            status = mfrc522.PCD_Authenticate(
+                mfrc522.PICC_CMD_MF_AUTH_KEY_A, block, key, mfrc522.uid)
+            if status != mfrc522.STATUS_OK:
+                print("PCD_Authenticate() failed:", mfrc522.GetStatusCodeName(status))
+                return None
+            status, data = mfrc522.MIFARE_Read(block)
+            if status != mfrc522.STATUS_OK:
+                print("MIFARE_Read() failed:", mfrc522.GetStatusCodeName(status))
+                return None
+            return bytes(data[:16])
+
+
+        def ask_text(prompt):
+            while True:
+                text = input(prompt)
+                if "#" in text:
+                    text = text.split("#", 1)[0]
+                try:
+                    data = text.encode("ascii")
+                    break
+                except Exception:
+                    print("Only ASCII letters/digits/spaces are allowed, please retry")
+            return text, data
+
+
+        print("Waiting for card... (place the card on the antenna)")
+        while True:
+            wait_card()
+            print("Card UID:", mfrc522.uid.to_string(),
+                  " PICC type:", mfrc522.PICC_GetTypeName(mfrc522.PICC_GetType(mfrc522.uid.sak)))
+
+            family, family_bytes = ask_text("Type Family name, ending with #")
+            family_bytes = family_bytes[:32]
+            family_bytes += b" " * (32 - len(family_bytes))
+            ok = write_block(1, family_bytes[0:16])
+            if ok:
+                ok = write_block(2, family_bytes[16:32])
+
+            if ok:
+                first, first_bytes = ask_text("Type First name, ending with #")
+                first_bytes = first_bytes[:16]
+                first_bytes += b" " * (16 - len(first_bytes))
+                write_block(4, first_bytes)
+
+            print()
+            print("--- read back ---")
+            for blk in (1, 2, 4):
+                data = read_block(blk)
+                if data is not None:
+                    print("block %d: %r" % (blk, data))
+            print("--- done, waiting for next card ---")
+            mfrc522.PICC_HaltA()
+            mfrc522.PCD_StopCrypto1()
 
    実行後、以下の操作が行われます：
-   
-   * プログラムは次のように表示します：
-   
-     .. code-block::
-   
-       タグに書き込むデータを入力してください:
-   
-   * RFIDタグに書き込みたいテキストを入力し、Enterを押します。
-   * プログラムは次のように表示します：
-   
-     .. code-block::
-       
-       タグをリーダーの近くに置いてください...
-   
-   * RFIDタグをリーダーモジュールの近くに置きます。
-   * データが正常に書き込まれた後、次のように表示されます：
-   
-     .. code-block::
-   
-       データが正常に書き込まれました！
 
-2. RFIDタグからデータを読み取る:
+   * プログラムは次のように表示します：
 
-   * ユーザーにタグをリーダーの近くに置くよう指示します。
-   * ``reader.read()`` を使用してタグのIDと保存されたテキストを読み取ります。
-   * タグのIDとタグから読み取ったデータを表示します。
+     .. code-block::
+
+       Write personal data on a MIFARE PICC
+       Waiting for card... (place the card on the antenna)
+
+   * RFIDタグをリーダーモジュールの近くに置くと、カードの UID と PICC タイプが表示されます。
+   * プログラムは次のように表示します：
+
+     .. code-block::
+
+       Type Family name, ending with #
+
+   * 姓を入力して Enter を押します。プログラムは次のように表示します：
+
+     .. code-block::
+
+       MIFARE_Write() success: block 1
+       MIFARE_Write() success: block 2
+
+   * 次に、プログラムは次のように表示します：
+
+     .. code-block::
+
+       Type First name, ending with #
+
+   * 名を入力して Enter を押します。block 4 に書き込み、3 つの block を読み返します：
+
+     .. code-block::
+
+       --- read back ---
+       block 1: b'Zhang           '
+       block 2: b'                '
+       block 4: b'San             '
+       --- done, waiting for next card ---
+
+   .. note::
+
+       名前には ASCII 文字（英字、数字、スペース）のみ使用できます。入力の最後に ``#`` を付けてもかまいません。``#`` は無視されます。
+
+2. RFIDタグから個人データを読み取る:
+
+   * タグを待って選択します。
+   * デフォルトのキー A で認証した後、``MIFARE_Read()`` で block 4（名）と block 1、block 2（姓）を読み取ります。
+   * カードの UID、SAK、PICC タイプ、名、姓を表示します。
 
    .. note::
 
        ``pico-2w-kit-main/micropython`` から ``6.5_rfid_read.py`` ファイルを開くか、このコードをThonnyにコピーして「Run Current Script」をクリックするか、F5キーを押して実行します。
 
-
    .. code-block:: python
-       
-       from mfrc522 import SimpleMFRC522
-       from machine import Pin, SPI
-       
-       # RFIDリーダーの初期化
-       reader = SimpleMFRC522(spi_id=0, sck=18, mosi=19, miso=16, cs=17, rst=9)
-       
-       def read_from_tag():
-           try:
-               print("Place your tag near the reader...")
-               id, text = reader.read()
-               print("Tag ID: {}".format(id))
-               print("Data: {}".format(text.strip()))
-           finally:
-               pass  # 必要ならクリーンアップ処理
-       
-       read_from_tag()
 
-   実行後、プログラムは「タグをリーダーの近くに置いてください...」というメッセージを表示します。
-   RFIDタグをMFRC522リーダーモジュールの近くに置くと、プログラムは取得した情報をコンソールに表示します。出力は次のようになります：
-   
-   .. code-block:: 
-   
-       Tag ID: 1234567890
-       Data: Your stored message
+        # Read personal data from a MIFARE card (MFRC522, MicroPython)
+        # Ported from the Arduino example rfid_read_personal_data.ino (MFRC522 library)
+        # Data layout (same as 6.5_rfid_write.py):
+        #   block 4        = First name  (padded with spaces to 16 bytes)
+        #   blocks 1 and 2 = Family name (32 bytes, padded with spaces)
+        # Wiring (SPI0): SDA(CS)=GP17  SCK=GP18  MOSI=GP19  MISO=GP16  RST=GP9
+        #                3.3V -> 3V3 (pin 36)  GND -> GND
+        import time
+        from machine import Pin, SPI
+        from mfrc522 import MFRC522
+
+        spi = SPI(0, baudrate=1000000, polarity=0, phase=0,
+                  sck=Pin(18), mosi=Pin(19), miso=Pin(16))
+        mfrc522 = MFRC522(spi, Pin(17, Pin.OUT, value=1), Pin(9, Pin.OUT, value=1))
+        mfrc522.PCD_Init()
+        print("Read personal data on a MIFARE PICC:")
+
+        key = [0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF]
+
+        while True:
+            if not mfrc522.PICC_IsNewCardPresent():
+                time.sleep_ms(20)
+                continue
+            if not mfrc522.PICC_ReadCardSerial():
+                time.sleep_ms(20)
+                continue
+
+            print("**Card Detected:**")
+            mfrc522.PICC_DumpDetailsToSerial(mfrc522.uid)
+
+            # ---- First name: block 4 ----
+            status = mfrc522.PCD_Authenticate(mfrc522.PICC_CMD_MF_AUTH_KEY_A, 4, key, mfrc522.uid)
+            if status != mfrc522.STATUS_OK:
+                print("Authentication failed:", mfrc522.GetStatusCodeName(status))
+                continue
+            status, buffer1 = mfrc522.MIFARE_Read(4)
+            if status != mfrc522.STATUS_OK:
+                print("Reading failed:", mfrc522.GetStatusCodeName(status))
+                continue
+            name = ""
+            for i in range(16):
+                if buffer1[i] != 32:
+                    name += chr(buffer1[i])
+            print("Name: " + name)
+
+            # ---- Family name: blocks 1 and 2 ----
+            status = mfrc522.PCD_Authenticate(mfrc522.PICC_CMD_MF_AUTH_KEY_A, 1, key, mfrc522.uid)
+            if status != mfrc522.STATUS_OK:
+                print("Authentication failed:", mfrc522.GetStatusCodeName(status))
+                continue
+            status, buffer2 = mfrc522.MIFARE_Read(1)
+            if status != mfrc522.STATUS_OK:
+                print("Reading failed:", mfrc522.GetStatusCodeName(status))
+                continue
+            status, buffer3 = mfrc522.MIFARE_Read(2)
+            if status != mfrc522.STATUS_OK:
+                print("Reading failed:", mfrc522.GetStatusCodeName(status))
+                continue
+            last_name = ""
+            for i in range(16):
+                last_name += chr(buffer2[i])
+            for i in range(16):
+                last_name += chr(buffer3[i])
+            print("Last name: " + last_name.strip())
+
+            print("**End Reading**")
+            time.sleep_ms(1000)
+            mfrc522.PICC_HaltA()
+            mfrc522.PCD_StopCrypto1()
+
+   実行後、RFIDタグをMFRC522リーダーモジュールの近くに置くと、プログラムはカード情報と保存された名前をコンソールに表示します。出力は次のようになります：
+
+   .. code-block::
+
+       Read personal data on a MIFARE PICC:
+       **Card Detected:**
+       Card UID: 33 F8 B8 1A
+       Card SAK: 08
+       PICC type: MIFARE 1KB
+       Name: San
+       Last name: Zhang
+       **End Reading**
 
 **コードの理解**
 
 * **RFID通信**: MFRC522モジュールはラジオ波を使用してRFIDタグと通信します。タグが範囲内にあると、リーダーはタグのメモリにデータを読み書きできます。
 * **SPIインターフェース**: モジュールはSPIプロトコルを介してPicoと通信し、高速なデータ転送を可能にします。
+* **認証**: blockを読み書きする前に、``PCD_Authenticate()`` でそのセクターを認証する必要があります。このレッスンでは出荷時のデフォルトのキー A（``0xFFFFFFFFFFFF``）を使用します。
+* **MIFAREブロック**: カードのメモリは16バイトのblockに分かれています。姓はblock 1とblock 2、名はblock 4に保存され、未使用のバイトはスペースで埋められます。
 * **データ保存**: RFIDタグには限られたストレージ容量があり、IDや短いテキストなどの小さなデータを保存するのに適しています。
 
 **応用例**

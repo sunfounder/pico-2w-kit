@@ -107,14 +107,14 @@
 
 二つのスクリプトを作成します：
 
-* ``6.5_rfid_write.py``: RFIDタグに音符を保存するスクリプト
+* ``7.8_rfid_write.py``: RFIDタグに音符を保存するスクリプト
 * ``7.8_rfid_music_player.py``: 保存された音符を読み取り、メロディを再生するスクリプト
 
 .. note::
 
-    ここでは ``mfrc522`` フォルダ内のライブラリを使用する必要があります。Picoにアップロードされているか確認してください。詳細なチュートリアルについては :ref:`add_libraries_py` を参照してください。
+    ここでは ``mfrc522.py`` ライブラリを使用する必要があります。Picoにアップロードされているか確認してください。詳細なチュートリアルについては :ref:`add_libraries_py` を参照してください。
 
-#. ``6.5_rfid_write.py`` ファイルを ``pico-2w-kit-main/micropython`` から開くか、このコードをThonnyにコピーして、「Run Current Script」をクリックするか、F5キーを押して実行します。
+#. ``7.8_rfid_write.py`` ファイルを ``pico-2w-kit-main/micropython`` から開くか、このコードをThonnyにコピーして、「Run Current Script」をクリックするか、F5キーを押して実行します。
 
    .. code-block:: python
 
