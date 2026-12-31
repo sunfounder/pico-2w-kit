@@ -107,14 +107,14 @@ You can also buy them separately from the links below.
 
 We'll write two scripts:
 
-* ``6.5_rfid_write.py``: To store the musical notes on the RFID tag.
+* ``7.8_rfid_write.py``: To store the musical notes on the RFID tag.
 * ``7.8_rfid_music_player.py``: To read the stored notes and play the melody.
 
 .. note::
 
-    Here you need to use the libraries in ``mfrc522`` folder, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
+    Here you need to use the library ``mfrc522.py``, please check if it has been uploaded to Pico, for a detailed tutorial refer to :ref:`add_libraries_py`.
 
-#. Open the ``6.5_rfid_write.py`` file from ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click “Run Current Script” or simply press F5 to run it.
+#. Open the ``7.8_rfid_write.py`` file from ``pico-2w-kit-main/micropython`` or copy this code into Thonny, then click “Run Current Script” or simply press F5 to run it.
 
    .. code-block:: python
 
